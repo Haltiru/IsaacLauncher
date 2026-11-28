@@ -1,5 +1,7 @@
 ﻿// ModmanagerForm.cs
 
+using System.Runtime.InteropServices;
+
 namespace IsaacLauncherGUI
 {
     public partial class ModmanagerForm : Form
@@ -31,6 +33,32 @@ namespace IsaacLauncherGUI
             UIHelper.ApplyHoverEffects(this);
             FontManager.ApplyFont(this);
 
+        }
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+
+            if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000))
+            {
+                int captionColor = ColorTranslator.ToWin32(Color.FromArgb(95, 58, 48));
+                int textColor = ColorTranslator.ToWin32(Color.White);
+                int borderColor = ColorTranslator.ToWin32(Color.FromArgb(60, 60, 70));
+
+                _ = DwmSetWindowAttribute(Handle, 35, ref captionColor, sizeof(int));
+                _ = DwmSetWindowAttribute(Handle, 36, ref textColor, sizeof(int));
+                _ = DwmSetWindowAttribute(Handle, 34, ref borderColor, sizeof(int));
+            }
+            else if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763)) // Windows 10
+            {
+                object value = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize","AppsUseLightTheme",1);
+
+                int useDark = (value is int i && i == 0) ? 1 : 0;
+                int attr = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 18985) ? 20 : 19;
+                _ = DwmSetWindowAttribute(Handle, attr, ref useDark, sizeof(int));
+            }
         }
 
         private void OnThumbnailDownloaded(object sender, ModManager.ThumbnailDownloadedEventArgs e)

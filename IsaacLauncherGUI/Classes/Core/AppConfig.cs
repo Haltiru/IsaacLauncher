@@ -27,6 +27,7 @@ namespace IsaacLauncherGUI
         public bool RepentogonChecked { get; set; } = false;
         public string RepentogonPath { get; set; } = "path to repentogon.exe";
         public string LastRun { get; set; } = string.Empty;
+        public string LastDailyRun { get; set; } = string.Empty;
         public string LastUpdateCheck { get; set; } = string.Empty;
         public int DailyStreak { get; set; } = 0;
         public int Streak { get; set; } = 0;

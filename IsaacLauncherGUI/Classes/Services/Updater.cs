@@ -369,15 +369,18 @@ namespace IsaacLauncherGUI
 
         public void StartNewVersion()
         {
+
             string exePath = Path.Combine(installPath, MainExe);
             if (!File.Exists(exePath)) throw new FileNotFoundException("Launcher missing", exePath);
             string helperDirectory = Path.Combine(workPath, "helper");
             Directory.CreateDirectory(helperDirectory);
             string helperExe = Path.Combine(helperDirectory, MainExe);
             File.Copy(exePath, helperExe, true);
+            string dllConfig = Path.Combine(installPath, "IsaacLauncherGUI.dll.config");
+            if (File.Exists(dllConfig)) File.Copy(dllConfig, Path.Combine(helperDirectory, "IsaacLauncherGUI.dll.config"), true);
+
             // Copy dependencies into helper directory to avoid locking the installed DLLs.
-            foreach (string dependency in Directory.GetFiles(installPath, "*.dll", SearchOption.TopDirectoryOnly))
-                File.Copy(dependency, Path.Combine(helperDirectory, Path.GetFileName(dependency)), true);
+            foreach (string dependency in Directory.GetFiles(installPath, "*.dll", SearchOption.TopDirectoryOnly)) File.Copy(dependency, Path.Combine(helperDirectory, Path.GetFileName(dependency)), true);
             string config = exePath + ".config";
             if (File.Exists(config)) File.Copy(config, helperExe + ".config", true);
             string runtimes = Path.Combine(installPath, "runtimes");

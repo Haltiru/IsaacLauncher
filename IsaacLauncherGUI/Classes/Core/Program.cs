@@ -43,22 +43,27 @@ namespace IsaacLauncherGUI
 
         private bool IsSteamReady()
         {
-            // 1. Csekkoljuk, hogy létezik-e egyáltalán a steam processz a gépén
-            if (!IsSteamProcessRunning()) { return false; }
-
-            //// 2. Kiolvassuk az ActiveUser értéket a registry-ből (alapértelmezett 0, ha nincs)
+            object pidObj = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam\ActiveProcess", "pid", 0);
             object activeUserObj = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam\ActiveProcess", "ActiveUser", 0);
 
-            // 3. Biztonságos castolás: kezeljük a null-t és az esetleges string/int konverziót
+            int regPid = 0;
             int activeUser = 0;
-            if (activeUserObj != null)
-            {
-                // A TryParse megvéd attól, hogy elszálljon, ha valami fura típust ad vissza
-                int.TryParse(activeUserObj.ToString(), out activeUser);
-            }
 
-            // 4. Akkor kész a Steam, ha a processz is fut ÉS az activeUser NEM nulla!
-            return activeUser != 0;
+            if (pidObj != null) int.TryParse(pidObj.ToString(), out regPid);
+            if (activeUserObj != null) int.TryParse(activeUserObj.ToString(), out activeUser);
+
+            if (regPid <= 0 || activeUser == 0) return false;
+
+            Process[] steamProcesses = Process.GetProcessesByName("steam");
+            try
+            {
+                foreach (Process p in steamProcesses) if (p.Id == regPid) return true;
+                return false;
+            }
+            finally
+            {
+                foreach (Process p in steamProcesses) p.Dispose();
+            }
         }
 
 
@@ -97,17 +102,32 @@ namespace IsaacLauncherGUI
             try
             {
                 Stopwatch waitTimer = Stopwatch.StartNew();
+                Stopwatch stableTimer = new Stopwatch();
+                bool ready = false;
 
-                while (!IsSteamReady() && waitTimer.ElapsedMilliseconds < 60000) await Task.Delay(250);
-                bool ready = IsSteamReady();
+                while (waitTimer.ElapsedMilliseconds < 60000)
+                {
+                    if (IsSteamReady())
+                    {
+                        if (!stableTimer.IsRunning) stableTimer.Start();
+                        if (stableTimer.ElapsedMilliseconds >= 2000)
+                        {
+                            ready = true;
+                            break;
+                        }
+                    }
+                    else stableTimer.Reset();
+                    await Task.Delay(250);
+                }
 
+                object regPid = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam\ActiveProcess", "pid", 0);
                 object activeUser = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam\ActiveProcess", "ActiveUser", 0);
 
-                StartupLog.Write($"Steam check END | Ready={ready} | ActiveUser={activeUser} | " + $"Wait={waitTimer.ElapsedMilliseconds}ms | Total={timer.ElapsedMilliseconds}ms");
-
+                StartupLog.Write($"Steam check END | Ready={ready} | RegPid={regPid} | ActiveUser={activeUser} | Wait={waitTimer.ElapsedMilliseconds}ms | Total={timer.ElapsedMilliseconds}ms");
                 if (!ready) return "Timeout: Steam didn't start in time!";
-                StartupLog.Write("Steam ready. Waiting 5 seconds...");
-                await Task.Delay(5000);
+
+                StartupLog.Write("Steam ready. Waiting 3 seconds...");
+                await Task.Delay(3000);
                 StartupLog.Write("Steam initialization delay finished.");
             }
             catch (Exception ex)
@@ -281,46 +301,33 @@ namespace IsaacLauncherGUI
 
         public void StreakChecker(AppSettings settings)
         {
-            DateTime lastRun = DateTime.TryParse(settings.LastRun, null, System.Globalization.DateTimeStyles.RoundtripKind, out DateTime content) ? content : DateTime.MinValue;
-            DateTime today = DateTime.Now.Date;
+            DateTime now = DateTime.Now;
+            bool hasValidLastRun = DateTime.TryParse(settings.LastRun,null,DateTimeStyles.RoundtripKind,out DateTime lastRun);
+            DateTime today = now.Date;
             DateTime yesterday = today.AddDays(-1);
-            if ((content.Date == yesterday) && !string.IsNullOrWhiteSpace(settings.LastRun))
+            if (!hasValidLastRun) settings.Streak = 1;
+            else
             {
-                settings.Streak++;
+                DateTime lastRunDate = lastRun.ToLocalTime().Date;
+                if (lastRunDate == yesterday) settings.Streak++;
+                else if (lastRunDate < yesterday) settings.Streak = 1;
             }
-            else if ((content.Date < yesterday) && !string.IsNullOrWhiteSpace(settings.LastRun))
-            {
-                settings.Streak = 1;
-            }
-            else if ((content.Date == today) && !string.IsNullOrWhiteSpace(settings.LastRun))
-            {
-                settings.LastRun = DateTime.Now.ToString("o");
-                AppConfig.Save(settings);
-                return;
-            }
-            else if (string.IsNullOrWhiteSpace(settings.LastRun))
-            {
-                settings.Streak = 1;
-
-            }
-            settings.LastRun = DateTime.Now.ToString("o");
+            settings.LastRun = now.ToString("o");
             AppConfig.Save(settings);
-            return;
         }
 
         public void SmartStart(bool areModsEnabled, bool isRepentogonEnabled, AppSettings settings)
         {
-            DateTime lastReset = DateTime.Now.Hour >= 12
-             ? new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 12, 0, 0)
-             : new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 12, 0, 0).AddDays(-1);
-            if (!string.IsNullOrWhiteSpace(settings.LastRun) && DateTime.TryParse(settings.LastRun, null, System.Globalization.DateTimeStyles.RoundtripKind, out DateTime content))
+            DateTime utcNow = DateTime.UtcNow;
+            DateTime lastReset = utcNow.Hour >= 10 ? new DateTime(utcNow.Year, utcNow.Month, utcNow.Day, 10, 0, 0, DateTimeKind.Utc) : new DateTime(utcNow.Year, utcNow.Month, utcNow.Day, 10, 0, 0, DateTimeKind.Utc).AddDays(-1);
+            if (!string.IsNullOrWhiteSpace(settings.LastDailyRun) && DateTime.TryParse(settings.LastDailyRun, null, DateTimeStyles.RoundtripKind, out DateTime content))
             {
-                if (content < lastReset)
+                if (content.ToUniversalTime() < lastReset)
                 {
                     // If the last run was before today, disable mods and launch the game
                     AreModsEnabled = false;
                     IsRepentogonEnabled = false;
-                    settings.LastRun = DateTime.Now.ToString("o");
+                    settings.LastDailyRun = utcNow.ToString("o");
                     settings.DailyStreak++;
                     AppConfig.Save(settings);
                 }
@@ -333,7 +340,7 @@ namespace IsaacLauncherGUI
             }
             else
             {
-                settings.LastRun = DateTime.Now.ToString("o");
+                settings.LastDailyRun = utcNow.ToString("o");
                 settings.DailyStreak = 1;
                 AppConfig.Save(settings);
                 AreModsEnabled = false;
@@ -343,8 +350,6 @@ namespace IsaacLauncherGUI
 
         public async Task<string> InitializeAndLaunch(bool fullscreenEnabled, bool areModsEnabled, bool isRepentogonEnabled, AppSettings settings)
         {
-
-
             if (CurrentMode == LaunchMode.Steam)
             {
                 string steamErr = await EnsureSteamRunning();
@@ -359,55 +364,61 @@ namespace IsaacLauncherGUI
 
     internal static class Program
     {
-
         private static void CleanupLegacyFiles()
         {
+            if (!string.IsNullOrEmpty(typeof(Program).Assembly.Location)) return;
             string installDir = AppDomain.CurrentDomain.BaseDirectory;
 
-            string[] legacyFiles =
+            string[] obsoleteFiles =
             {
                 "IsaacLauncherGUI.exe.old",
+                "IsaacLauncherGUI.exe.config",
                 "IsaacLauncherGUI.exe.config.old",
-                "System.Text.Json.dll.old",
-                "System.IO.Pipelines.dll.old",
-                "System.Text.Encodings.Web.dll.old",
-                "Microsoft.Bcl.AsyncInterfaces.dll.old",
-                "ReaLTaiizor.dll.old",
-                "System.Memory.dll.old",
-                "System.Runtime.CompilerServices.Unsafe.dll.old",
-                "System.Threading.Tasks.Extensions.dll.old",
-                "System.Numerics.Vectors.dll.old",
-                "System.Buffers.dll.old",
-                "Microsoft.WindowsAPICodePack.dll.old",
-                "Microsoft.WindowsAPICodePack.Shell.dll.old"
+                "Microsoft.Bcl.AsyncInterfaces.dll",
+                "Microsoft.WindowsAPICodePack.dll",
+                "Microsoft.WindowsAPICodePack.Shell.dll",
+                "NuGet.Versioning.dll",
+                "ReaLTaiizor.dll",
+                "System.Buffers.dll",
+                "System.IO.Pipelines.dll",
+                "System.Memory.dll",
+                "System.Numerics.Vectors.dll",
+                "System.Runtime.CompilerServices.Unsafe.dll",
+                "System.Text.Encodings.Web.dll",
+                "System.Text.Json.dll",
+                "System.Threading.Tasks.Extensions.dll"
             };
 
-            foreach (string file in legacyFiles)
+            foreach (string file in obsoleteFiles)
             {
-                string oldPath = Path.Combine(installDir, file);
-                string currentPath = oldPath.Substring(0, oldPath.Length - 4);
+                TryDeleteFile(Path.Combine(installDir, file));
 
-                try
-                {
-                    if (File.Exists(oldPath) && File.Exists(currentPath) && (File.GetAttributes(oldPath) & FileAttributes.ReparsePoint) == 0)
-                    {
-                        File.Delete(oldPath);
-                        Debug.WriteLine($"Removed legacy file: {file}");
-                    }
-                }
-                catch (IOException ex)
-                {
-                    Debug.WriteLine($"Legacy cleanup IO error: {ex}");
-                }
-                catch (UnauthorizedAccessException ex)
-                {
-                    Debug.WriteLine($"Legacy cleanup access denied: {ex}");
-                }
+                if (!file.EndsWith(".old", StringComparison.OrdinalIgnoreCase)) TryDeleteFile(Path.Combine(installDir, file + ".old"));
             }
         }
+
+        private static void TryDeleteFile(string path)
+        {
+            try
+            {
+                if (File.Exists(path) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) == 0)
+                {
+                    File.Delete(path);
+                    Debug.WriteLine($"Removed legacy file: {Path.GetFileName(path)}");
+                }
+            }
+            catch (IOException ex)
+            {
+                Debug.WriteLine($"Legacy cleanup IO error: {ex}");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Debug.WriteLine($"Legacy cleanup access denied: {ex}");
+            }
+        }
+        
         [STAThread]
         static void Main(string[] args)
-
         {
 
             if (args.Length > 0 && args[0] == "--update")
@@ -421,8 +432,7 @@ namespace IsaacLauncherGUI
                     {
                         using (Process original = Process.GetProcessById(originalPid))
                         {
-                            if (!original.WaitForExit(60000))
-                                throw new TimeoutException("The original launcher did not close within 60 seconds.");
+                            if (!original.WaitForExit(60000)) throw new TimeoutException("The original launcher did not close within 60 seconds.");
                         }
                     }
                     catch (ArgumentException)
@@ -444,8 +454,7 @@ namespace IsaacLauncherGUI
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("The update failed.\n\n" + ex,
-                        "IsaacLauncher updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("The update failed.\n\n" + ex, "IsaacLauncher updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 return;
             }
