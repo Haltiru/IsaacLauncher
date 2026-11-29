@@ -1,4 +1,4 @@
-﻿//Profile_SaveManager.cs
+﻿//SaveManager.cs
 
 namespace IsaacLauncherGUI
 {
@@ -83,9 +83,5 @@ namespace IsaacLauncherGUI
             if (!Directory.Exists(pathToSave)) Directory.CreateDirectory(pathToSave);
             System.Diagnostics.Process.Start("explorer.exe", pathToSave);
         }
-    }
-
-    internal class Profile_SaveManager
-    {
     }
 }

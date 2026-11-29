@@ -1,17 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- 
-    Microsoft ResX Schema 
-    
+  <!--
+    Microsoft ResX Schema
+
     Version 2.0
-    
-    The primary goals of this format is to allow a simple XML format 
-    that is mostly human readable. The generation and parsing of the 
-    various data types are done through the TypeConverter classes 
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
     associated with the data types.
-    
+
     Example:
-    
+
     ... ado.net/XML headers & schema ...
     <resheader name="resmimetype">text/microsoft-resx</resheader>
     <resheader name="version">2.0</resheader>
@@ -26,36 +26,36 @@
         <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
         <comment>This is a comment</comment>
     </data>
-                
-    There are any number of "resheader" rows that contain simple 
+
+    There are any number of "resheader" rows that contain simple
     name/value pairs.
-    
-    Each data row contains a name, and value. The row also contains a 
-    type or mimetype. Type corresponds to a .NET class that support 
-    text/value conversion through the TypeConverter architecture. 
-    Classes that don't support this are serialized and stored with the 
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
     mimetype set.
-    
-    The mimetype is used for serialized objects, and tells the 
-    ResXResourceReader how to depersist the object. This is currently not 
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
     extensible. For a given mimetype the value must be set accordingly:
-    
-    Note - application/x-microsoft.net.object.binary.base64 is the format 
-    that the ResXResourceWriter will generate, however the reader can 
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
     read any of the formats listed below.
-    
+
     mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with 
+    value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with 
+    value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
             : and then encoded with base64 encoding.
 
     mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array 
+    value   : The object must be serialized into a byte array
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
@@ -161,7 +161,7 @@
         AAAAAElFTkSuQmCC
 </value>
   </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="launcherButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Stretch</value>
   </data>
@@ -191,13 +191,13 @@
     <value>launcherButton</value>
   </data>
   <data name="&gt;&gt;launcherButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;launcherButton.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;launcherButton.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="settingsButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -270,13 +270,13 @@
     <value>settingsButton</value>
   </data>
   <data name="&gt;&gt;settingsButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;settingsButton.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;settingsButton.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="toolsButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -349,13 +349,13 @@
     <value>toolsButton</value>
   </data>
   <data name="&gt;&gt;toolsButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolsButton.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;toolsButton.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="label7.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -385,13 +385,13 @@
     <value>label7</value>
   </data>
   <data name="&gt;&gt;label7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label7.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <metadata name="notifyIcon1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
@@ -424,7 +424,7 @@
     <value>menu</value>
   </data>
   <data name="&gt;&gt;menu.Type" xml:space="preserve">
-    <value>ReaLTaiizor.Controls.CrownContextMenuStrip, ReaLTaiizor, Version=3.8.2.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>ReaLTaiizor.Controls.CrownContextMenuStrip, ReaLTaiizor, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="notifyIcon1.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -7348,13 +7348,13 @@
     <value>aboutButton</value>
   </data>
   <data name="&gt;&gt;aboutButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;aboutButton.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;aboutButton.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="tabControl1.Appearance" type="System.Windows.Forms.TabAppearance, System.Windows.Forms">
     <value>FlatButtons</value>
@@ -10907,6 +10907,706 @@
   <data name="panel1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="ProfileNameTextBox.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Comic Sans MS, 18pt</value>
+  </data>
+  <data name="ProfileNameTextBox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 45</value>
+  </data>
+  <data name="ProfileNameTextBox.MaxLength" type="System.Int32, mscorlib">
+    <value>27</value>
+  </data>
+  <data name="ProfileNameTextBox.PlaceholderText" xml:space="preserve">
+    <value>Enter profile name...</value>
+  </data>
+  <data name="ProfileNameTextBox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>326, 34</value>
+  </data>
+  <data name="ProfileNameTextBox.TabIndex" type="System.Int32, mscorlib">
+    <value>34</value>
+  </data>
+  <data name="ProfileNameTextBox.WordWrap" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;ProfileNameTextBox.Name" xml:space="preserve">
+    <value>ProfileNameTextBox</value>
+  </data>
+  <data name="&gt;&gt;ProfileNameTextBox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ProfileNameTextBox.Parent" xml:space="preserve">
+    <value>NewProfilePanel</value>
+  </data>
+  <data name="&gt;&gt;ProfileNameTextBox.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="createProfileButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        AAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="createProfileButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="createProfileButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="createProfileButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 15.75pt</value>
+  </data>
+  <data name="createProfileButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="createProfileButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>175, 88</value>
+  </data>
+  <data name="createProfileButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>125, 37</value>
+  </data>
+  <data name="createProfileButton.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="createProfileButton.Text" xml:space="preserve">
+    <value>Create </value>
+  </data>
+  <data name="&gt;&gt;createProfileButton.Name" xml:space="preserve">
+    <value>createProfileButton</value>
+  </data>
+  <data name="&gt;&gt;createProfileButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;createProfileButton.Parent" xml:space="preserve">
+    <value>NewProfilePanel</value>
+  </data>
+  <data name="&gt;&gt;createProfileButton.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label20.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
+  </data>
+  <data name="label20.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label20.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 8</value>
+  </data>
+  <data name="label20.Size" type="System.Drawing.Size, System.Drawing">
+    <value>303, 26</value>
+  </data>
+  <data name="label20.TabIndex" type="System.Int32, mscorlib">
+    <value>33</value>
+  </data>
+  <data name="label20.Text" xml:space="preserve">
+    <value>New Profile</value>
+  </data>
+  <data name="label20.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="&gt;&gt;label20.Name" xml:space="preserve">
+    <value>label20</value>
+  </data>
+  <data name="&gt;&gt;label20.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label20.Parent" xml:space="preserve">
+    <value>NewProfilePanel</value>
+  </data>
+  <data name="&gt;&gt;label20.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="cancellProfileButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        AAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="cancellProfileButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="cancellProfileButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="cancellProfileButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 15.75pt</value>
+  </data>
+  <data name="cancellProfileButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="cancellProfileButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 87</value>
+  </data>
+  <data name="cancellProfileButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>125, 37</value>
+  </data>
+  <data name="cancellProfileButton.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="cancellProfileButton.Text" xml:space="preserve">
+    <value>cancel</value>
+  </data>
+  <data name="&gt;&gt;cancellProfileButton.Name" xml:space="preserve">
+    <value>cancellProfileButton</value>
+  </data>
+  <data name="&gt;&gt;cancellProfileButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cancellProfileButton.Parent" xml:space="preserve">
+    <value>NewProfilePanel</value>
+  </data>
+  <data name="&gt;&gt;cancellProfileButton.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="panel13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 78</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="panel13.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="panel13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>326, 2</value>
+  </data>
+  <data name="panel13.TabIndex" type="System.Int32, mscorlib">
+    <value>31</value>
+  </data>
+  <data name="panel13.Text" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;panel13.Name" xml:space="preserve">
+    <value>panel13</value>
+  </data>
+  <data name="&gt;&gt;panel13.Type" xml:space="preserve">
+    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;panel13.Parent" xml:space="preserve">
+    <value>NewProfilePanel</value>
+  </data>
+  <data name="&gt;&gt;panel13.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="NewProfilePanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 218</value>
+  </data>
+  <data name="NewProfilePanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>338, 137</value>
+  </data>
+  <data name="NewProfilePanel.TabIndex" type="System.Int32, mscorlib">
+    <value>25</value>
+  </data>
+  <data name="NewProfilePanel.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;NewProfilePanel.Name" xml:space="preserve">
+    <value>NewProfilePanel</value>
+  </data>
+  <data name="&gt;&gt;NewProfilePanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;NewProfilePanel.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;NewProfilePanel.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="ProfileSelection.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Comic Sans MS, 10pt</value>
+  </data>
+  <data name="ProfileSelection.Location" type="System.Drawing.Point, System.Drawing">
+    <value>75, 227</value>
+  </data>
+  <data name="ProfileSelection.Size" type="System.Drawing.Size, System.Drawing">
+    <value>200, 26</value>
+  </data>
+  <data name="ProfileSelection.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="&gt;&gt;ProfileSelection.Name" xml:space="preserve">
+    <value>ProfileSelection</value>
+  </data>
+  <data name="&gt;&gt;ProfileSelection.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ProfileSelection.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;ProfileSelection.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="smartStartTooltip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="smartStartTooltip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="smartStartTooltip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>230, 134</value>
+  </data>
+  <data name="smartStartTooltip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>15, 20</value>
+  </data>
+  <data name="smartStartTooltip.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;smartStartTooltip.Name" xml:space="preserve">
+    <value>smartStartTooltip</value>
+  </data>
+  <data name="&gt;&gt;smartStartTooltip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;smartStartTooltip.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;smartStartTooltip.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="repentogonToolTip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="repentogonToolTip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="repentogonToolTip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>303, 88</value>
+  </data>
+  <data name="repentogonToolTip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>15, 20</value>
+  </data>
+  <data name="repentogonToolTip.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="&gt;&gt;repentogonToolTip.Name" xml:space="preserve">
+    <value>repentogonToolTip</value>
+  </data>
+  <data name="&gt;&gt;repentogonToolTip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;repentogonToolTip.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;repentogonToolTip.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="modsToolTip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="modsToolTip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="modsToolTip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>230, 43</value>
+  </data>
+  <data name="modsToolTip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>15, 20</value>
+  </data>
+  <data name="modsToolTip.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="&gt;&gt;modsToolTip.Name" xml:space="preserve">
+    <value>modsToolTip</value>
+  </data>
+  <data name="&gt;&gt;modsToolTip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;modsToolTip.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;modsToolTip.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="label3.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
+  </data>
+  <data name="label3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>356, 33</value>
+  </data>
+  <data name="label3.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>Launch Options</value>
+  </data>
+  <data name="label3.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;label3.Name" xml:space="preserve">
+    <value>label3</value>
+  </data>
+  <data name="&gt;&gt;label3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label3.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="borderlessFullscreenTooltip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="borderlessFullscreenTooltip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="borderlessFullscreenTooltip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>303, 177</value>
+  </data>
+  <data name="borderlessFullscreenTooltip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>15, 20</value>
+  </data>
+  <data name="borderlessFullscreenTooltip.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;borderlessFullscreenTooltip.Name" xml:space="preserve">
+    <value>borderlessFullscreenTooltip</value>
+  </data>
+  <data name="&gt;&gt;borderlessFullscreenTooltip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;borderlessFullscreenTooltip.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;borderlessFullscreenTooltip.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="playButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        AAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="playButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="playButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="playButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 20.25pt</value>
+  </data>
+  <data name="playButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="playButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>75, 264</value>
+  </data>
+  <data name="playButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>200, 44</value>
+  </data>
+  <data name="playButton.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="playButton.Text" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="&gt;&gt;playButton.Name" xml:space="preserve">
+    <value>playButton</value>
+  </data>
+  <data name="&gt;&gt;playButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;playButton.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;playButton.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="borderless.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="borderless.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="borderless.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 18pt</value>
+  </data>
+  <data name="borderless.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="borderless.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 186</value>
+  </data>
+  <data name="borderless.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="borderless.Size" type="System.Drawing.Size, System.Drawing">
+    <value>318, 42</value>
+  </data>
+  <data name="borderless.TabIndex" type="System.Int32, mscorlib">
+    <value>15</value>
+  </data>
+  <data name="borderless.Text" xml:space="preserve">
+    <value>Borderless Fullscreen</value>
+  </data>
+  <data name="&gt;&gt;borderless.Name" xml:space="preserve">
+    <value>borderless</value>
+  </data>
+  <data name="&gt;&gt;borderless.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;borderless.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;borderless.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="repentogonCheckbox.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="repentogonCheckbox.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="repentogonCheckbox.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 18pt</value>
+  </data>
+  <data name="repentogonCheckbox.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="repentogonCheckbox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 92</value>
+  </data>
+  <data name="repentogonCheckbox.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="repentogonCheckbox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>318, 42</value>
+  </data>
+  <data name="repentogonCheckbox.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="repentogonCheckbox.Text" xml:space="preserve">
+    <value>start with repentogon</value>
+  </data>
+  <data name="&gt;&gt;repentogonCheckbox.Name" xml:space="preserve">
+    <value>repentogonCheckbox</value>
+  </data>
+  <data name="&gt;&gt;repentogonCheckbox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;repentogonCheckbox.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;repentogonCheckbox.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="smart.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="smart.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="smart.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 18pt</value>
+  </data>
+  <data name="smart.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="smart.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 139</value>
+  </data>
+  <data name="smart.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="smart.Size" type="System.Drawing.Size, System.Drawing">
+    <value>318, 42</value>
+  </data>
+  <data name="smart.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="smart.Text" xml:space="preserve">
+    <value>Auto Start Daily</value>
+  </data>
+  <data name="&gt;&gt;smart.Name" xml:space="preserve">
+    <value>smart</value>
+  </data>
+  <data name="&gt;&gt;smart.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;smart.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;smart.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="mods.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="mods.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="mods.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 18pt</value>
+  </data>
+  <data name="mods.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="mods.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="mods.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 45</value>
+  </data>
+  <data name="mods.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="mods.Size" type="System.Drawing.Size, System.Drawing">
+    <value>318, 42</value>
+  </data>
+  <data name="mods.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="mods.Text" xml:space="preserve">
+    <value>Start with mods</value>
+  </data>
+  <data name="&gt;&gt;mods.Name" xml:space="preserve">
+    <value>mods</value>
+  </data>
+  <data name="&gt;&gt;mods.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;mods.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;mods.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>31, 46</value>
+  </data>
+  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>356, 356</value>
+  </data>
+  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="panel9.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Stretch</value>
   </data>
@@ -10935,7 +11635,7 @@
     <value>label26</value>
   </data>
   <data name="&gt;&gt;label26.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label26.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -10971,7 +11671,7 @@
     <value>label9</value>
   </data>
   <data name="&gt;&gt;label9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label9.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11007,7 +11707,7 @@
     <value>label10</value>
   </data>
   <data name="&gt;&gt;label10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label10.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11034,7 +11734,7 @@
     <value>panel12</value>
   </data>
   <data name="&gt;&gt;panel12.Type" xml:space="preserve">
-    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Version=3.8.2.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;panel12.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11043,7 +11743,7 @@
     <value>3</value>
   </data>
   <data name="label25.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 14.2499981pt</value>
+    <value>Upheaval TT (BRK), 14.249998pt</value>
   </data>
   <data name="label25.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -11067,7 +11767,7 @@
     <value>label25</value>
   </data>
   <data name="&gt;&gt;label25.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label25.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11076,7 +11776,7 @@
     <value>4</value>
   </data>
   <data name="label1.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 14.2499981pt</value>
+    <value>Upheaval TT (BRK), 14.249998pt</value>
   </data>
   <data name="label1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -11100,7 +11800,7 @@
     <value>label1</value>
   </data>
   <data name="&gt;&gt;label1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label1.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11133,7 +11833,7 @@
     <value>label24</value>
   </data>
   <data name="&gt;&gt;label24.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label24.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11142,7 +11842,7 @@
     <value>6</value>
   </data>
   <data name="label23.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 14.2499981pt</value>
+    <value>Upheaval TT (BRK), 14.249998pt</value>
   </data>
   <data name="label23.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -11166,7 +11866,7 @@
     <value>label23</value>
   </data>
   <data name="&gt;&gt;label23.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label23.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11199,7 +11899,7 @@
     <value>label22</value>
   </data>
   <data name="&gt;&gt;label22.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label22.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11208,7 +11908,7 @@
     <value>8</value>
   </data>
   <data name="totalTime.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 14.2499981pt</value>
+    <value>Upheaval TT (BRK), 14.249998pt</value>
   </data>
   <data name="totalTime.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -11232,7 +11932,7 @@
     <value>totalTime</value>
   </data>
   <data name="&gt;&gt;totalTime.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;totalTime.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11241,7 +11941,7 @@
     <value>9</value>
   </data>
   <data name="sessionTime.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 14.2499981pt</value>
+    <value>Upheaval TT (BRK), 14.249998pt</value>
   </data>
   <data name="sessionTime.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -11265,7 +11965,7 @@
     <value>sessionTime</value>
   </data>
   <data name="&gt;&gt;sessionTime.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;sessionTime.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11298,7 +11998,7 @@
     <value>label19</value>
   </data>
   <data name="&gt;&gt;label19.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label19.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11331,7 +12031,7 @@
     <value>label18</value>
   </data>
   <data name="&gt;&gt;label18.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label18.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11358,7 +12058,7 @@
     <value>panel11</value>
   </data>
   <data name="&gt;&gt;panel11.Type" xml:space="preserve">
-    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Version=3.8.2.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;panel11.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11367,7 +12067,7 @@
     <value>13</value>
   </data>
   <data name="label17.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 14.2499981pt</value>
+    <value>Upheaval TT (BRK), 14.249998pt</value>
   </data>
   <data name="label17.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -11391,7 +12091,7 @@
     <value>label17</value>
   </data>
   <data name="&gt;&gt;label17.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label17.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11400,7 +12100,7 @@
     <value>14</value>
   </data>
   <data name="label15.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 14.2499981pt</value>
+    <value>Upheaval TT (BRK), 14.249998pt</value>
   </data>
   <data name="label15.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -11424,7 +12124,7 @@
     <value>label15</value>
   </data>
   <data name="&gt;&gt;label15.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label15.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -11445,7 +12145,7 @@
     <value>panel9</value>
   </data>
   <data name="&gt;&gt;panel9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel9.Parent" xml:space="preserve">
     <value>panel3</value>
@@ -11478,7 +12178,7 @@
     <value>label11</value>
   </data>
   <data name="&gt;&gt;label11.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label11.Parent" xml:space="preserve">
     <value>panel3</value>
@@ -11557,7 +12257,7 @@
     <value>button2</value>
   </data>
   <data name="&gt;&gt;button2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;button2.Parent" xml:space="preserve">
     <value>panel3</value>
@@ -11578,412 +12278,12 @@
     <value>panel3</value>
   </data>
   <data name="&gt;&gt;panel3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel3.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
   <data name="&gt;&gt;panel3.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="smartStartTooltip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="smartStartTooltip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="smartStartTooltip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>230, 134</value>
-  </data>
-  <data name="smartStartTooltip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 20</value>
-  </data>
-  <data name="smartStartTooltip.TabIndex" type="System.Int32, mscorlib">
-    <value>17</value>
-  </data>
-  <data name="&gt;&gt;smartStartTooltip.Name" xml:space="preserve">
-    <value>smartStartTooltip</value>
-  </data>
-  <data name="&gt;&gt;smartStartTooltip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;smartStartTooltip.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;smartStartTooltip.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="repentogonToolTip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="repentogonToolTip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="repentogonToolTip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>303, 88</value>
-  </data>
-  <data name="repentogonToolTip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 20</value>
-  </data>
-  <data name="repentogonToolTip.TabIndex" type="System.Int32, mscorlib">
-    <value>20</value>
-  </data>
-  <data name="&gt;&gt;repentogonToolTip.Name" xml:space="preserve">
-    <value>repentogonToolTip</value>
-  </data>
-  <data name="&gt;&gt;repentogonToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;repentogonToolTip.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;repentogonToolTip.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="modsToolTip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="modsToolTip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="modsToolTip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>230, 43</value>
-  </data>
-  <data name="modsToolTip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 20</value>
-  </data>
-  <data name="modsToolTip.TabIndex" type="System.Int32, mscorlib">
-    <value>16</value>
-  </data>
-  <data name="&gt;&gt;modsToolTip.Name" xml:space="preserve">
-    <value>modsToolTip</value>
-  </data>
-  <data name="&gt;&gt;modsToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;modsToolTip.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;modsToolTip.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="label3.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
-  </data>
-  <data name="label3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>356, 33</value>
-  </data>
-  <data name="label3.TabIndex" type="System.Int32, mscorlib">
-    <value>13</value>
-  </data>
-  <data name="label3.Text" xml:space="preserve">
-    <value>Launch Options</value>
-  </data>
-  <data name="label3.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
-  <data name="&gt;&gt;label3.Name" xml:space="preserve">
-    <value>label3</value>
-  </data>
-  <data name="&gt;&gt;label3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label3.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="borderlessFullscreenTooltip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="borderlessFullscreenTooltip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="borderlessFullscreenTooltip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>303, 177</value>
-  </data>
-  <data name="borderlessFullscreenTooltip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 20</value>
-  </data>
-  <data name="borderlessFullscreenTooltip.TabIndex" type="System.Int32, mscorlib">
-    <value>18</value>
-  </data>
-  <data name="&gt;&gt;borderlessFullscreenTooltip.Name" xml:space="preserve">
-    <value>borderlessFullscreenTooltip</value>
-  </data>
-  <data name="&gt;&gt;borderlessFullscreenTooltip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;borderlessFullscreenTooltip.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;borderlessFullscreenTooltip.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="playButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        AAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="playButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
-  </data>
-  <data name="playButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="playButton.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 20.25pt</value>
-  </data>
-  <data name="playButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="playButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>78, 241</value>
-  </data>
-  <data name="playButton.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 44</value>
-  </data>
-  <data name="playButton.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="playButton.Text" xml:space="preserve">
-    <value>Play</value>
-  </data>
-  <data name="&gt;&gt;playButton.Name" xml:space="preserve">
-    <value>playButton</value>
-  </data>
-  <data name="&gt;&gt;playButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;playButton.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;playButton.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="borderless.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>None</value>
-  </data>
-  <data name="borderless.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="borderless.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 18pt</value>
-  </data>
-  <data name="borderless.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="borderless.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 187</value>
-  </data>
-  <data name="borderless.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
-    <value>No</value>
-  </data>
-  <data name="borderless.Size" type="System.Drawing.Size, System.Drawing">
-    <value>318, 42</value>
-  </data>
-  <data name="borderless.TabIndex" type="System.Int32, mscorlib">
-    <value>15</value>
-  </data>
-  <data name="borderless.Text" xml:space="preserve">
-    <value>Borderless Fullscreen</value>
-  </data>
-  <data name="&gt;&gt;borderless.Name" xml:space="preserve">
-    <value>borderless</value>
-  </data>
-  <data name="&gt;&gt;borderless.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;borderless.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;borderless.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="repentogonCheckbox.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>None</value>
-  </data>
-  <data name="repentogonCheckbox.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="repentogonCheckbox.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 18pt</value>
-  </data>
-  <data name="repentogonCheckbox.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="repentogonCheckbox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 91</value>
-  </data>
-  <data name="repentogonCheckbox.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
-    <value>No</value>
-  </data>
-  <data name="repentogonCheckbox.Size" type="System.Drawing.Size, System.Drawing">
-    <value>318, 42</value>
-  </data>
-  <data name="repentogonCheckbox.TabIndex" type="System.Int32, mscorlib">
-    <value>19</value>
-  </data>
-  <data name="repentogonCheckbox.Text" xml:space="preserve">
-    <value>start with repentogon</value>
-  </data>
-  <data name="&gt;&gt;repentogonCheckbox.Name" xml:space="preserve">
-    <value>repentogonCheckbox</value>
-  </data>
-  <data name="&gt;&gt;repentogonCheckbox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;repentogonCheckbox.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;repentogonCheckbox.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="smart.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>None</value>
-  </data>
-  <data name="smart.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="smart.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 18pt</value>
-  </data>
-  <data name="smart.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="smart.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 139</value>
-  </data>
-  <data name="smart.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
-    <value>No</value>
-  </data>
-  <data name="smart.Size" type="System.Drawing.Size, System.Drawing">
-    <value>318, 42</value>
-  </data>
-  <data name="smart.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="smart.Text" xml:space="preserve">
-    <value>Auto Start Daily</value>
-  </data>
-  <data name="&gt;&gt;smart.Name" xml:space="preserve">
-    <value>smart</value>
-  </data>
-  <data name="&gt;&gt;smart.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;smart.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;smart.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
-  <data name="mods.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>None</value>
-  </data>
-  <data name="mods.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="mods.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 18pt</value>
-  </data>
-  <data name="mods.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="mods.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="mods.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 43</value>
-  </data>
-  <data name="mods.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
-    <value>No</value>
-  </data>
-  <data name="mods.Size" type="System.Drawing.Size, System.Drawing">
-    <value>318, 42</value>
-  </data>
-  <data name="mods.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="mods.Text" xml:space="preserve">
-    <value>Start with mods</value>
-  </data>
-  <data name="&gt;&gt;mods.Name" xml:space="preserve">
-    <value>mods</value>
-  </data>
-  <data name="&gt;&gt;mods.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;mods.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;mods.ZOrder" xml:space="preserve">
-    <value>9</value>
-  </data>
-  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 46</value>
-  </data>
-  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>356, 308</value>
-  </data>
-  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
-  </data>
-  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
   <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
@@ -11993,7 +12293,7 @@
     <value>261, 65</value>
   </data>
   <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>810, 394</value>
+    <value>810, 405</value>
   </data>
   <data name="panel1.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -12002,7 +12302,7 @@
     <value>panel1</value>
   </data>
   <data name="&gt;&gt;panel1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
     <value>launcherPage</value>
@@ -12026,7 +12326,7 @@
     <value>launcherPage</value>
   </data>
   <data name="&gt;&gt;launcherPage.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;launcherPage.Parent" xml:space="preserve">
     <value>tabControl1</value>
@@ -15595,7 +15895,7 @@
     <value>repentogonPathToolTip</value>
   </data>
   <data name="&gt;&gt;repentogonPathToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;repentogonPathToolTip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15622,7 +15922,7 @@
     <value>pathLine2</value>
   </data>
   <data name="&gt;&gt;pathLine2.Type" xml:space="preserve">
-    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Version=3.8.2.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;pathLine2.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15655,7 +15955,7 @@
     <value>repentogonPathText</value>
   </data>
   <data name="&gt;&gt;repentogonPathText.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;repentogonPathText.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15688,7 +15988,7 @@
     <value>repentogonExePathLabel</value>
   </data>
   <data name="&gt;&gt;repentogonExePathLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;repentogonExePathLabel.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15715,7 +16015,7 @@
     <value>gamePathToolTip</value>
   </data>
   <data name="&gt;&gt;gamePathToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gamePathToolTip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15748,7 +16048,7 @@
     <value>gameExeLabel</value>
   </data>
   <data name="&gt;&gt;gameExeLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gameExeLabel.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15775,7 +16075,7 @@
     <value>ghostModeTooltip</value>
   </data>
   <data name="&gt;&gt;ghostModeTooltip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ghostModeTooltip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15814,7 +16114,7 @@
     <value>ghost</value>
   </data>
   <data name="&gt;&gt;ghost.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ghost.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15841,7 +16141,7 @@
     <value>startInSystemTrayToolTip</value>
   </data>
   <data name="&gt;&gt;startInSystemTrayToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;startInSystemTrayToolTip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15868,7 +16168,7 @@
     <value>systemTrayToolTip</value>
   </data>
   <data name="&gt;&gt;systemTrayToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;systemTrayToolTip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15895,7 +16195,7 @@
     <value>instantLaunchToolTip</value>
   </data>
   <data name="&gt;&gt;instantLaunchToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;instantLaunchToolTip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15922,7 +16222,7 @@
     <value>portableToolTip</value>
   </data>
   <data name="&gt;&gt;portableToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;portableToolTip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15949,7 +16249,7 @@
     <value>customToolTip</value>
   </data>
   <data name="&gt;&gt;customToolTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;customToolTip.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -15988,7 +16288,7 @@
     <value>startTray</value>
   </data>
   <data name="&gt;&gt;startTray.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;startTray.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16027,7 +16327,7 @@
     <value>trayBox</value>
   </data>
   <data name="&gt;&gt;trayBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;trayBox.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16060,7 +16360,7 @@
     <value>label8</value>
   </data>
   <data name="&gt;&gt;label8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label8.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16099,7 +16399,7 @@
     <value>portable</value>
   </data>
   <data name="&gt;&gt;portable.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;portable.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16138,7 +16438,7 @@
     <value>instantLaunch</value>
   </data>
   <data name="&gt;&gt;instantLaunch.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;instantLaunch.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16171,7 +16471,7 @@
     <value>label4</value>
   </data>
   <data name="&gt;&gt;label4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16198,7 +16498,7 @@
     <value>pathLine</value>
   </data>
   <data name="&gt;&gt;pathLine.Type" xml:space="preserve">
-    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Version=3.8.2.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>ReaLTaiizor.Controls.Panel, ReaLTaiizor, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;pathLine.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16237,7 +16537,7 @@
     <value>custom</value>
   </data>
   <data name="&gt;&gt;custom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;custom.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16270,7 +16570,7 @@
     <value>pathText</value>
   </data>
   <data name="&gt;&gt;pathText.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;pathText.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -16291,7 +16591,7 @@
     <value>panel4</value>
   </data>
   <data name="&gt;&gt;panel4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel4.Parent" xml:space="preserve">
     <value>settingsPage</value>
@@ -16315,7 +16615,7 @@
     <value>settingsPage</value>
   </data>
   <data name="&gt;&gt;settingsPage.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;settingsPage.Parent" xml:space="preserve">
     <value>tabControl1</value>
@@ -19872,7 +20172,7 @@
     <value>NoControl</value>
   </data>
   <data name="backupBeforePlayToolip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>312, 215</value>
+    <value>310, 214</value>
   </data>
   <data name="backupBeforePlayToolip.Size" type="System.Drawing.Size, System.Drawing">
     <value>15, 20</value>
@@ -19884,7 +20184,7 @@
     <value>backupBeforePlayToolip</value>
   </data>
   <data name="&gt;&gt;backupBeforePlayToolip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;backupBeforePlayToolip.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -19905,13 +20205,13 @@
     <value>NoControl</value>
   </data>
   <data name="backupBeforePlayCheckbox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>65, 215</value>
+    <value>56, 215</value>
   </data>
   <data name="backupBeforePlayCheckbox.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
     <value>No</value>
   </data>
   <data name="backupBeforePlayCheckbox.Size" type="System.Drawing.Size, System.Drawing">
-    <value>318, 42</value>
+    <value>300, 42</value>
   </data>
   <data name="backupBeforePlayCheckbox.TabIndex" type="System.Int32, mscorlib">
     <value>21</value>
@@ -19923,7 +20223,7 @@
     <value>backupBeforePlayCheckbox</value>
   </data>
   <data name="&gt;&gt;backupBeforePlayCheckbox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;backupBeforePlayCheckbox.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -19987,7 +20287,7 @@
     <value>NoControl</value>
   </data>
   <data name="button1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>73, 139</value>
+    <value>56, 138</value>
   </data>
   <data name="button1.Size" type="System.Drawing.Size, System.Drawing">
     <value>300, 53</value>
@@ -20002,7 +20302,7 @@
     <value>button1</value>
   </data>
   <data name="&gt;&gt;button1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;button1.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -20066,7 +20366,7 @@
     <value>NoControl</value>
   </data>
   <data name="backupButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>73, 62</value>
+    <value>56, 62</value>
   </data>
   <data name="backupButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>300, 53</value>
@@ -20081,7 +20381,7 @@
     <value>backupButton</value>
   </data>
   <data name="&gt;&gt;backupButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;backupButton.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -20099,13 +20399,13 @@
     <value>-5, 0</value>
   </data>
   <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>457, 39</value>
+    <value>390, 39</value>
   </data>
   <data name="label2.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
-    <value>saves and profile manager</value>
+    <value>save manager</value>
   </data>
   <data name="label2.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
@@ -20114,7 +20414,7 @@
     <value>label2</value>
   </data>
   <data name="&gt;&gt;label2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label2.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -20178,7 +20478,7 @@
     <value>NoControl</value>
   </data>
   <data name="portableCreate.Location" type="System.Drawing.Point, System.Drawing">
-    <value>458, 62</value>
+    <value>444, 58</value>
   </data>
   <data name="portableCreate.Size" type="System.Drawing.Size, System.Drawing">
     <value>259, 53</value>
@@ -20193,7 +20493,7 @@
     <value>portableCreate</value>
   </data>
   <data name="&gt;&gt;portableCreate.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;portableCreate.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -20208,10 +20508,10 @@
     <value>NoControl</value>
   </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>458, 0</value>
+    <value>391, 0</value>
   </data>
   <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>259, 39</value>
+    <value>365, 39</value>
   </data>
   <data name="label6.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -20226,7 +20526,7 @@
     <value>label6</value>
   </data>
   <data name="&gt;&gt;label6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label6.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -20247,7 +20547,7 @@
     <value>panel6</value>
   </data>
   <data name="&gt;&gt;panel6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel6.Parent" xml:space="preserve">
     <value>toolsPage</value>
@@ -20283,7 +20583,7 @@
     <value>label5</value>
   </data>
   <data name="&gt;&gt;label5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label5.Parent" xml:space="preserve">
     <value>toolsPage</value>
@@ -20304,7 +20604,7 @@
     <value>toolsPage</value>
   </data>
   <data name="&gt;&gt;toolsPage.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolsPage.Parent" xml:space="preserve">
     <value>tabControl1</value>
@@ -23885,7 +24185,7 @@
     <value>label14</value>
   </data>
   <data name="&gt;&gt;label14.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label14.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -23918,7 +24218,7 @@
     <value>label13</value>
   </data>
   <data name="&gt;&gt;label13.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label13.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -23997,7 +24297,7 @@
     <value>button6</value>
   </data>
   <data name="&gt;&gt;button6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;button6.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -24076,7 +24376,7 @@
     <value>button5</value>
   </data>
   <data name="&gt;&gt;button5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;button5.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -24109,7 +24409,7 @@
     <value>label12</value>
   </data>
   <data name="&gt;&gt;label12.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label12.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -24188,7 +24488,7 @@
     <value>button3</value>
   </data>
   <data name="&gt;&gt;button3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;button3.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -24209,7 +24509,7 @@
     <value>panel8</value>
   </data>
   <data name="&gt;&gt;panel8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel8.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -24242,7 +24542,7 @@
     <value>label27</value>
   </data>
   <data name="&gt;&gt;label27.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label27.Parent" xml:space="preserve">
     <value>panel10</value>
@@ -24284,7 +24584,7 @@
     <value>BetaReleaseCheckbox</value>
   </data>
   <data name="&gt;&gt;BetaReleaseCheckbox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;BetaReleaseCheckbox.Parent" xml:space="preserve">
     <value>panel10</value>
@@ -24317,7 +24617,7 @@
     <value>label16</value>
   </data>
   <data name="&gt;&gt;label16.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label16.Parent" xml:space="preserve">
     <value>panel10</value>
@@ -24396,7 +24696,7 @@
     <value>checkForUpdatesButton</value>
   </data>
   <data name="&gt;&gt;checkForUpdatesButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;checkForUpdatesButton.Parent" xml:space="preserve">
     <value>panel10</value>
@@ -24417,7 +24717,7 @@
     <value>panel10</value>
   </data>
   <data name="&gt;&gt;panel10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel10.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -24441,7 +24741,7 @@
     <value>panel7</value>
   </data>
   <data name="&gt;&gt;panel7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel7.Parent" xml:space="preserve">
     <value>aboutPage</value>
@@ -24462,7 +24762,7 @@
     <value>aboutPage</value>
   </data>
   <data name="&gt;&gt;aboutPage.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;aboutPage.Parent" xml:space="preserve">
     <value>tabControl1</value>
@@ -24489,13 +24789,13 @@
     <value>tabControl1</value>
   </data>
   <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
-    <value>IsaacLauncherGUI.NoBorderTabControl, IsaacLauncherGUI, Version=0.11.2.0, Culture=neutral, PublicKeyToken=null</value>
+    <value>IsaacLauncherGUI.NoBorderTabControl, IsaacLauncherGUI, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -31376,30 +31676,30 @@
     <value>notifyIcon1</value>
   </data>
   <data name="&gt;&gt;notifyIcon1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NotifyIcon, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.NotifyIcon, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Play.Name" xml:space="preserve">
     <value>Play</value>
   </data>
   <data name="&gt;&gt;Play.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;showToolStripMenuItem.Name" xml:space="preserve">
     <value>showToolStripMenuItem</value>
   </data>
   <data name="&gt;&gt;showToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;closeToolStripMenuItem.Name" xml:space="preserve">
     <value>closeToolStripMenuItem</value>
   </data>
   <data name="&gt;&gt;closeToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>IsaacLauncher</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

@@ -28,7 +28,7 @@
 
             mods.Checked = _settings.Mods;
             smart.Checked = _settings.SmartStart;
-            pathText.Text = _settings.GamePath;
+            pathText.Text = GamePathChecker.IsValidGamePath(_settings.GamePath) ? _settings.GamePath : GamePathChecker.GetGamePathFromSteam() ?? "";
             custom.Checked = _settings.Custom;
             borderless.Checked = _settings.Borderless;
             instantLaunch.Checked = _settings.InstantLaunch;

@@ -1,6 +1,7 @@
 ﻿//Form1.cs
 using System.Runtime.InteropServices;
 using static IsaacLauncherGUI.Launcher;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace IsaacLauncherGUI
 {
@@ -14,9 +15,13 @@ namespace IsaacLauncherGUI
 
         private const int SW_RESTORE = 9;
         private bool _loadingSettings = false;
+        private bool _isUpdatingProfileComboBox = false;
+        private ProfileManager _profileManager = new ProfileManager();
+        private Profile _activeProfile = null;
         private ModmanagerForm _modManagerForm = null;
+        private ModManager _modManager;
         private bool _updatingModeUI = false;
-
+        private int _lastProfileIndex = 0;
         private UpdateManager _updateManager;
         private Dictionary<Button, TabPage> buttonTabPages = new Dictionary<Button, TabPage>();
         ToolTip mainToolTip = new ToolTip();
@@ -129,11 +134,24 @@ namespace IsaacLauncherGUI
                 return;
             }
 
-            if (!Visible)Show();
-            if (WindowState == FormWindowState.Minimized)ShowWindow(Handle, SW_RESTORE);
+            if (!Visible) Show();
+            if (WindowState == FormWindowState.Minimized) ShowWindow(Handle, SW_RESTORE);
 
             SetForegroundWindow(Handle);
             Activate();
+        }
+
+        private void EnsureModManager()
+        {
+            string targetPath = portable.Checked ? Path.Combine(Application.StartupPath, "portable-saac") : pathText.Text;
+
+            if (string.IsNullOrWhiteSpace(targetPath) || !Directory.Exists(targetPath)) return;
+            bool needsReload = _modManager == null || !string.Equals(_modManager.GamePath, targetPath, StringComparison.OrdinalIgnoreCase);
+            if (needsReload)
+            {
+                _modManager = new ModManager(targetPath);
+                _modManager.SortMods();
+            }
         }
 
         private void SessionTimer_Tick(object sender, EventArgs e)
@@ -366,11 +384,10 @@ namespace IsaacLauncherGUI
         private async Task<bool> CheckForErrors(string errorMessage)
         {
             if (string.IsNullOrEmpty(errorMessage)) return false;
-            {
-                ShowMainWindow();
-                await PopupManager.ShowAsync(this, "LAUNCH ERROR", errorMessage, "OK", null, null, SystemSounds.Hand);
-                return true;
-            }
+            ShowMainWindow();
+            await PopupManager.ShowAsync(this, "LAUNCH ERROR", errorMessage, "OK", null, null, SystemSounds.Hand);
+            return true;
+
         }
 
         public async Task StartGame(Launcher launcher)
@@ -540,20 +557,6 @@ namespace IsaacLauncherGUI
                 repentogonPathText.Text = _settings.RepentogonPath;
             }
         }
-        private void OpenModManagerButton_Click(object sender, EventArgs e)
-        {
-            string targetPath = pathText.Text;
-            if (portable.Checked) targetPath = Path.Combine(Application.StartupPath, "portable-saac");
-
-            // Ha még nincs nyitva, VAGY bezárták (IsDisposed), akkor újat nyitunk:
-            if (_modManagerForm == null || _modManagerForm.IsDisposed)
-            {
-                _modManagerForm = new ModmanagerForm(targetPath);
-                _modManagerForm.Show();
-            }
-            // Ha már nyitva van, csak fókuszba rakjuk és előrehozzuk!
-            else WindowActivationManager.TryBringToForeground(_modManagerForm);
-        }
 
         private void OpenLinkOnClick(object sender, EventArgs e)
         {
@@ -570,6 +573,114 @@ namespace IsaacLauncherGUI
             try { await _updateManager.CheckForUpdateAsync(false); }
             catch (Exception ex) { await PopupManager.ShowAsync(this, "ERROR", $"An unexpected error occurred while checking for updates: {ex.Message}", "OK", null, null, SystemSounds.Hand); }
             finally { checkForUpdatesButton.Enabled = true; }
+        }
+
+        private void ApplyProfile(Profile profile)
+        {
+            if (profile == null) return;
+            mods.Checked = profile.ModsEnabled;
+            smart.Checked = profile.SmartStartEnabled;
+            if (profile.RepentogonEnabled && GetLaunchMode() == LaunchMode.Steam) repentogonCheckbox.Checked = true;
+            else repentogonCheckbox.Checked = false;
+            EnsureModManager();
+            if (_modManager == null) return;
+            foreach (var mod in _modManager.Mods)
+            {
+                var savedMod = profile.ModList.FirstOrDefault(m => string.Equals(m.FolderName, mod.FolderName, StringComparison.OrdinalIgnoreCase));
+                if (savedMod != null) _modManager.SetModState(mod, savedMod.IsEnabled);
+                else _modManager.SetModState(mod, false);
+            }
+            if (_modManagerForm != null && !_modManagerForm.IsDisposed)
+            {
+                _modManagerForm.RefreshLists();
+            }
+        }
+
+        private void ProfileComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingProfileComboBox) return;
+            int selectedIndex = ProfileSelection.SelectedIndex;
+            if (selectedIndex == 0)
+            {
+                _lastProfileIndex = 0;
+                _activeProfile = null;
+                return;
+            }
+            else if (selectedIndex != ProfileSelection.Items.Count - 1)
+            {
+                _lastProfileIndex = selectedIndex;
+                _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
+                ApplyProfile(_activeProfile);
+                return;
+            }
+            else
+            {
+                NewProfileCreate_click();
+            }
+        }
+
+        private void cancellProfileButton_Click(object sender, EventArgs e)
+        {
+            _isUpdatingProfileComboBox = true;
+            NewProfilePanel.Visible = false;
+            ProfileSelection.SelectedIndex = _lastProfileIndex;
+            _isUpdatingProfileComboBox = false;
+        }
+
+        private async void createProfileButton_Click(object sender, EventArgs e)
+        {
+            EnsureModManager();
+            string profileName = ProfileNameTextBox.Text.Trim();
+            bool modsEnabled = mods.Checked;
+            bool smartStartEnabled = smart.Checked;
+            bool repentogonEnabled = repentogonCheckbox.Checked;
+            _profileManager.TryCreate(profileName, modsEnabled, smartStartEnabled, repentogonEnabled, _modManager?.Mods ?? Enumerable.Empty<ModItem>(), out Profile profile, out string error);
+            if (error != null)
+            {
+                await PopupManager.ShowAsync(this, "PROFILE CREATION ERROR", error, "OK", null, null, SystemSounds.Hand);
+                return;
+            }
+            if (_profileManager.AddProfile(profile, out error))
+            {
+                _activeProfile = profile;
+                NewProfilePanel.Visible = false;
+                int insertIndex = ProfileSelection.Items.Count - 1;
+                ProfileSelection.Items.Insert(insertIndex, profile.Name);
+                _isUpdatingProfileComboBox = true;
+                ProfileSelection.SelectedIndex = insertIndex;
+                _isUpdatingProfileComboBox = false;
+                _lastProfileIndex = insertIndex;
+            }
+            else await PopupManager.ShowAsync(this, "PROFILE CREATION ERROR", error, "OK", null, null, SystemSounds.Hand);
+            ProfileConfig.Save(_profileManager.Profiles);
+        }
+
+        private void NewProfileCreate_click()
+        {
+            createProfileButton.Enabled = false;
+            NewProfilePanel.Visible = true;
+            ProfileNameTextBox.Clear();
+            ProfileNameTextBox.Focus();
+        }
+
+        private void ProfileNameTextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(ProfileNameTextBox.Text)) createProfileButton.Enabled = true;
+            else createProfileButton.Enabled = false;
+        }
+
+        private void ProfileNameBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                createProfileButton_Click(sender, e);
+            }
+            else if (e.KeyCode == Keys.Escape)
+            {
+                e.SuppressKeyPress = true;
+                cancellProfileButton_Click(sender, e);
+            }
         }
 
         private async void betaUpdatesCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -619,6 +730,22 @@ namespace IsaacLauncherGUI
             notifyIcon1.Visible = true;
             notifyIcon1.ShowBalloonTip(1000, "Isaac Launcher", "The launcher is still running in the background.", ToolTipIcon.Info);
         }
+        private async void OpenModManagerButton_Click(object sender, EventArgs e)
+        {
+            EnsureModManager();
+            if (_modManager == null)
+            {
+                await PopupManager.ShowAsync(this, "MOD MANAGER ERROR", "Mod Manager could not be initialized. Please check your game path.", "OK", null, null, SystemSounds.Hand);
+                return;
+            }
+            if (_modManagerForm == null || _modManagerForm.IsDisposed)
+            {
+                _modManagerForm = new ModmanagerForm(_modManager);
+                _modManagerForm.Show();
+            }
+            else WindowActivationManager.TryBringToForeground(_modManagerForm);
+        }
+
         private void IsaacLauncher_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (trayBox.Checked && !exit)
@@ -642,6 +769,20 @@ namespace IsaacLauncherGUI
 
         private void IsaacLauncher_Load(object sender, EventArgs e)
         {
+            ProfileSelection.Items.Clear();
+            var loadedProfiles = ProfileConfig.Load();
+            foreach (var item in loadedProfiles)
+            {
+                string error = null;
+                _profileManager.AddProfile(item, out error);
+                if (!string.IsNullOrEmpty(error)) MessageBox.Show($"Error adding profile: {error}", "Profile Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            ProfileSelection.Items.Insert(0, "No profile selected");
+            ProfileSelection.Items.AddRange(_profileManager.Profiles.Select(p => p.Name).ToArray());
+            ProfileSelection.Items.Insert(ProfileSelection.Items.Count, "Create a new profile...");
+            ProfileSelection.SelectedIndex = 0;
+
+
             string version = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
             label7.Text = "Made by Haltiru - v" + version;
             var _ = ghostModeTooltip.Handle;

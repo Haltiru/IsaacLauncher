@@ -28,1019 +28,1059 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IsaacLauncher));
-            this.launcherButton = new System.Windows.Forms.Button();
-            this.settingsButton = new System.Windows.Forms.Button();
-            this.toolsButton = new System.Windows.Forms.Button();
-            this.label7 = new System.Windows.Forms.Label();
-            this.notifyIcon1 = new System.Windows.Forms.NotifyIcon(this.components);
-            this.menu = new ReaLTaiizor.Controls.CrownContextMenuStrip();
-            this.Play = new System.Windows.Forms.ToolStripMenuItem();
-            this.showToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.closeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.aboutButton = new System.Windows.Forms.Button();
-            this.tabControl1 = new IsaacLauncherGUI.NoBorderTabControl();
-            this.launcherPage = new System.Windows.Forms.TabPage();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.label26 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.panel12 = new ReaLTaiizor.Controls.Panel();
-            this.label25 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
-            this.totalTime = new System.Windows.Forms.Label();
-            this.sessionTime = new System.Windows.Forms.Label();
-            this.label19 = new System.Windows.Forms.Label();
-            this.label18 = new System.Windows.Forms.Label();
-            this.panel11 = new ReaLTaiizor.Controls.Panel();
-            this.label17 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.button2 = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.smartStartTooltip = new System.Windows.Forms.PictureBox();
-            this.repentogonToolTip = new System.Windows.Forms.PictureBox();
-            this.modsToolTip = new System.Windows.Forms.PictureBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.borderlessFullscreenTooltip = new System.Windows.Forms.PictureBox();
-            this.playButton = new System.Windows.Forms.Button();
-            this.borderless = new System.Windows.Forms.CheckBox();
-            this.repentogonCheckbox = new System.Windows.Forms.CheckBox();
-            this.smart = new System.Windows.Forms.CheckBox();
-            this.mods = new System.Windows.Forms.CheckBox();
-            this.settingsPage = new System.Windows.Forms.TabPage();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.repentogonPathToolTip = new System.Windows.Forms.PictureBox();
-            this.pathLine2 = new ReaLTaiizor.Controls.Panel();
-            this.repentogonPathText = new System.Windows.Forms.Label();
-            this.repentogonExePathLabel = new System.Windows.Forms.Label();
-            this.gamePathToolTip = new System.Windows.Forms.PictureBox();
-            this.gameExeLabel = new System.Windows.Forms.Label();
-            this.ghostModeTooltip = new System.Windows.Forms.PictureBox();
-            this.ghost = new System.Windows.Forms.CheckBox();
-            this.startInSystemTrayToolTip = new System.Windows.Forms.PictureBox();
-            this.systemTrayToolTip = new System.Windows.Forms.PictureBox();
-            this.instantLaunchToolTip = new System.Windows.Forms.PictureBox();
-            this.portableToolTip = new System.Windows.Forms.PictureBox();
-            this.customToolTip = new System.Windows.Forms.PictureBox();
-            this.startTray = new System.Windows.Forms.CheckBox();
-            this.trayBox = new System.Windows.Forms.CheckBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.portable = new System.Windows.Forms.CheckBox();
-            this.instantLaunch = new System.Windows.Forms.CheckBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.pathLine = new ReaLTaiizor.Controls.Panel();
-            this.custom = new System.Windows.Forms.CheckBox();
-            this.pathText = new System.Windows.Forms.Label();
-            this.toolsPage = new System.Windows.Forms.TabPage();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.backupBeforePlayToolip = new System.Windows.Forms.PictureBox();
-            this.backupBeforePlayCheckbox = new System.Windows.Forms.CheckBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.backupButton = new System.Windows.Forms.Button();
-            this.label2 = new System.Windows.Forms.Label();
-            this.portableCreate = new System.Windows.Forms.Button();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.aboutPage = new System.Windows.Forms.TabPage();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.label12 = new System.Windows.Forms.Label();
-            this.button3 = new System.Windows.Forms.Button();
-            this.panel10 = new System.Windows.Forms.Panel();
-            this.label27 = new System.Windows.Forms.Label();
-            this.BetaReleaseCheckbox = new System.Windows.Forms.CheckBox();
-            this.label16 = new System.Windows.Forms.Label();
-            this.checkForUpdatesButton = new System.Windows.Forms.Button();
-            this.menu.SuspendLayout();
-            this.tabControl1.SuspendLayout();
-            this.launcherPage.SuspendLayout();
-            this.panel1.SuspendLayout();
-            this.panel3.SuspendLayout();
-            this.panel9.SuspendLayout();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.smartStartTooltip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repentogonToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.modsToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.borderlessFullscreenTooltip)).BeginInit();
-            this.settingsPage.SuspendLayout();
-            this.panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.repentogonPathToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gamePathToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ghostModeTooltip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.startInSystemTrayToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.systemTrayToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.instantLaunchToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.portableToolTip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.customToolTip)).BeginInit();
-            this.toolsPage.SuspendLayout();
-            this.panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.backupBeforePlayToolip)).BeginInit();
-            this.aboutPage.SuspendLayout();
-            this.panel7.SuspendLayout();
-            this.panel8.SuspendLayout();
-            this.panel10.SuspendLayout();
-            this.SuspendLayout();
+            components = new Container();
+            ComponentResourceManager resources = new ComponentResourceManager(typeof(IsaacLauncher));
+            launcherButton = new Button();
+            settingsButton = new Button();
+            toolsButton = new Button();
+            label7 = new Label();
+            notifyIcon1 = new NotifyIcon(components);
+            menu = new ReaLTaiizor.Controls.CrownContextMenuStrip();
+            Play = new ToolStripMenuItem();
+            showToolStripMenuItem = new ToolStripMenuItem();
+            closeToolStripMenuItem = new ToolStripMenuItem();
+            aboutButton = new Button();
+            tabControl1 = new NoBorderTabControl();
+            launcherPage = new TabPage();
+            panel1 = new Panel();
+            panel2 = new Panel();
+            NewProfilePanel = new Panel();
+            ProfileNameTextBox = new TextBox();
+            createProfileButton = new Button();
+            label20 = new Label();
+            cancellProfileButton = new Button();
+            panel13 = new ReaLTaiizor.Controls.Panel();
+            ProfileSelection = new ComboBox();
+            smartStartTooltip = new PictureBox();
+            repentogonToolTip = new PictureBox();
+            modsToolTip = new PictureBox();
+            label3 = new Label();
+            borderlessFullscreenTooltip = new PictureBox();
+            playButton = new Button();
+            borderless = new CheckBox();
+            repentogonCheckbox = new CheckBox();
+            smart = new CheckBox();
+            mods = new CheckBox();
+            panel3 = new Panel();
+            panel9 = new Panel();
+            label26 = new Label();
+            label9 = new Label();
+            label10 = new Label();
+            panel12 = new ReaLTaiizor.Controls.Panel();
+            label25 = new Label();
+            label1 = new Label();
+            label24 = new Label();
+            label23 = new Label();
+            label22 = new Label();
+            totalTime = new Label();
+            sessionTime = new Label();
+            label19 = new Label();
+            label18 = new Label();
+            panel11 = new ReaLTaiizor.Controls.Panel();
+            label17 = new Label();
+            label15 = new Label();
+            label11 = new Label();
+            button2 = new Button();
+            settingsPage = new TabPage();
+            panel4 = new Panel();
+            repentogonPathToolTip = new PictureBox();
+            pathLine2 = new ReaLTaiizor.Controls.Panel();
+            repentogonPathText = new Label();
+            repentogonExePathLabel = new Label();
+            gamePathToolTip = new PictureBox();
+            gameExeLabel = new Label();
+            ghostModeTooltip = new PictureBox();
+            ghost = new CheckBox();
+            startInSystemTrayToolTip = new PictureBox();
+            systemTrayToolTip = new PictureBox();
+            instantLaunchToolTip = new PictureBox();
+            portableToolTip = new PictureBox();
+            customToolTip = new PictureBox();
+            startTray = new CheckBox();
+            trayBox = new CheckBox();
+            label8 = new Label();
+            portable = new CheckBox();
+            instantLaunch = new CheckBox();
+            label4 = new Label();
+            pathLine = new ReaLTaiizor.Controls.Panel();
+            custom = new CheckBox();
+            pathText = new Label();
+            toolsPage = new TabPage();
+            panel6 = new Panel();
+            backupBeforePlayToolip = new PictureBox();
+            backupBeforePlayCheckbox = new CheckBox();
+            button1 = new Button();
+            backupButton = new Button();
+            label2 = new Label();
+            portableCreate = new Button();
+            label6 = new Label();
+            label5 = new Label();
+            aboutPage = new TabPage();
+            panel7 = new Panel();
+            label14 = new Label();
+            label13 = new Label();
+            panel8 = new Panel();
+            button6 = new Button();
+            button5 = new Button();
+            label12 = new Label();
+            button3 = new Button();
+            panel10 = new Panel();
+            label27 = new Label();
+            BetaReleaseCheckbox = new CheckBox();
+            label16 = new Label();
+            checkForUpdatesButton = new Button();
+            menu.SuspendLayout();
+            tabControl1.SuspendLayout();
+            launcherPage.SuspendLayout();
+            panel1.SuspendLayout();
+            panel2.SuspendLayout();
+            NewProfilePanel.SuspendLayout();
+            ((ISupportInitialize)smartStartTooltip).BeginInit();
+            ((ISupportInitialize)repentogonToolTip).BeginInit();
+            ((ISupportInitialize)modsToolTip).BeginInit();
+            ((ISupportInitialize)borderlessFullscreenTooltip).BeginInit();
+            panel3.SuspendLayout();
+            panel9.SuspendLayout();
+            settingsPage.SuspendLayout();
+            panel4.SuspendLayout();
+            ((ISupportInitialize)repentogonPathToolTip).BeginInit();
+            ((ISupportInitialize)gamePathToolTip).BeginInit();
+            ((ISupportInitialize)ghostModeTooltip).BeginInit();
+            ((ISupportInitialize)startInSystemTrayToolTip).BeginInit();
+            ((ISupportInitialize)systemTrayToolTip).BeginInit();
+            ((ISupportInitialize)instantLaunchToolTip).BeginInit();
+            ((ISupportInitialize)portableToolTip).BeginInit();
+            ((ISupportInitialize)customToolTip).BeginInit();
+            toolsPage.SuspendLayout();
+            panel6.SuspendLayout();
+            ((ISupportInitialize)backupBeforePlayToolip).BeginInit();
+            aboutPage.SuspendLayout();
+            panel7.SuspendLayout();
+            panel8.SuspendLayout();
+            panel10.SuspendLayout();
+            SuspendLayout();
             // 
             // launcherButton
             // 
-            this.launcherButton.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.launcherButton, "launcherButton");
-            this.launcherButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.launcherButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.launcherButton.FlatAppearance.BorderSize = 0;
-            this.launcherButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.launcherButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.launcherButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.launcherButton.Name = "launcherButton";
-            this.launcherButton.UseVisualStyleBackColor = false;
-            this.launcherButton.Click += new System.EventHandler(this.NavigationButton_Click);
+            launcherButton.BackColor = Color.Transparent;
+            resources.ApplyResources(launcherButton, "launcherButton");
+            launcherButton.DialogResult = DialogResult.Cancel;
+            launcherButton.FlatAppearance.BorderSize = 0;
+            launcherButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            launcherButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            launcherButton.ForeColor = Color.FromArgb(84, 76, 74);
+            launcherButton.Name = "launcherButton";
+            launcherButton.UseVisualStyleBackColor = false;
+            launcherButton.Click += NavigationButton_Click;
             // 
             // settingsButton
             // 
-            this.settingsButton.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.settingsButton, "settingsButton");
-            this.settingsButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.settingsButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.settingsButton.FlatAppearance.BorderSize = 0;
-            this.settingsButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.settingsButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.settingsButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.settingsButton.Name = "settingsButton";
-            this.settingsButton.UseVisualStyleBackColor = false;
-            this.settingsButton.Click += new System.EventHandler(this.NavigationButton_Click);
+            settingsButton.BackColor = Color.Transparent;
+            resources.ApplyResources(settingsButton, "settingsButton");
+            settingsButton.DialogResult = DialogResult.Cancel;
+            settingsButton.FlatAppearance.BorderSize = 0;
+            settingsButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            settingsButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            settingsButton.ForeColor = Color.FromArgb(84, 76, 74);
+            settingsButton.Name = "settingsButton";
+            settingsButton.UseVisualStyleBackColor = false;
+            settingsButton.Click += NavigationButton_Click;
             // 
             // toolsButton
             // 
-            this.toolsButton.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.toolsButton, "toolsButton");
-            this.toolsButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.toolsButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.toolsButton.FlatAppearance.BorderSize = 0;
-            this.toolsButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.toolsButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.toolsButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.toolsButton.Name = "toolsButton";
-            this.toolsButton.UseVisualStyleBackColor = false;
-            this.toolsButton.Click += new System.EventHandler(this.NavigationButton_Click);
+            toolsButton.BackColor = Color.Transparent;
+            resources.ApplyResources(toolsButton, "toolsButton");
+            toolsButton.DialogResult = DialogResult.Cancel;
+            toolsButton.FlatAppearance.BorderSize = 0;
+            toolsButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            toolsButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            toolsButton.ForeColor = Color.FromArgb(84, 76, 74);
+            toolsButton.Name = "toolsButton";
+            toolsButton.UseVisualStyleBackColor = false;
+            toolsButton.Click += NavigationButton_Click;
             // 
             // label7
             // 
-            resources.ApplyResources(this.label7, "label7");
-            this.label7.ForeColor = System.Drawing.Color.Gold;
-            this.label7.Name = "label7";
+            resources.ApplyResources(label7, "label7");
+            label7.ForeColor = Color.Gold;
+            label7.Name = "label7";
             // 
             // notifyIcon1
             // 
-            this.notifyIcon1.ContextMenuStrip = this.menu;
-            resources.ApplyResources(this.notifyIcon1, "notifyIcon1");
-            this.notifyIcon1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.ShowApp);
+            notifyIcon1.ContextMenuStrip = menu;
+            resources.ApplyResources(notifyIcon1, "notifyIcon1");
+            notifyIcon1.MouseClick += ShowApp;
             // 
             // menu
             // 
-            this.menu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(63)))), ((int)(((byte)(65)))));
-            this.menu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
-            this.menu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Play,
-            this.showToolStripMenuItem,
-            this.closeToolStripMenuItem});
-            this.menu.Name = "menu";
-            resources.ApplyResources(this.menu, "menu");
-            this.menu.MouseClick += new System.Windows.Forms.MouseEventHandler(this.ShowApp);
+            menu.BackColor = Color.FromArgb(60, 63, 65);
+            menu.ForeColor = Color.FromArgb(220, 220, 220);
+            menu.Items.AddRange(new ToolStripItem[] { Play, showToolStripMenuItem, closeToolStripMenuItem });
+            menu.Name = "menu";
+            resources.ApplyResources(menu, "menu");
+            menu.MouseClick += ShowApp;
             // 
             // Play
             // 
-            this.Play.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(63)))), ((int)(((byte)(65)))));
-            this.Play.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
-            this.Play.Name = "Play";
-            resources.ApplyResources(this.Play, "Play");
-            this.Play.Click += new System.EventHandler(this.PlayButton_Click);
+            Play.BackColor = Color.FromArgb(60, 63, 65);
+            Play.ForeColor = Color.FromArgb(220, 220, 220);
+            Play.Name = "Play";
+            resources.ApplyResources(Play, "Play");
+            Play.Click += PlayButton_Click;
             // 
             // showToolStripMenuItem
             // 
-            this.showToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(63)))), ((int)(((byte)(65)))));
-            this.showToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
-            this.showToolStripMenuItem.Name = "showToolStripMenuItem";
-            resources.ApplyResources(this.showToolStripMenuItem, "showToolStripMenuItem");
-            this.showToolStripMenuItem.Click += new System.EventHandler(this.ShowApp);
+            showToolStripMenuItem.BackColor = Color.FromArgb(60, 63, 65);
+            showToolStripMenuItem.ForeColor = Color.FromArgb(220, 220, 220);
+            showToolStripMenuItem.Name = "showToolStripMenuItem";
+            resources.ApplyResources(showToolStripMenuItem, "showToolStripMenuItem");
+            showToolStripMenuItem.Click += ShowApp;
             // 
             // closeToolStripMenuItem
             // 
-            this.closeToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(63)))), ((int)(((byte)(65)))));
-            this.closeToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
-            this.closeToolStripMenuItem.Name = "closeToolStripMenuItem";
-            resources.ApplyResources(this.closeToolStripMenuItem, "closeToolStripMenuItem");
-            this.closeToolStripMenuItem.Click += new System.EventHandler(this.Close_Click);
+            closeToolStripMenuItem.BackColor = Color.FromArgb(60, 63, 65);
+            closeToolStripMenuItem.ForeColor = Color.FromArgb(220, 220, 220);
+            closeToolStripMenuItem.Name = "closeToolStripMenuItem";
+            resources.ApplyResources(closeToolStripMenuItem, "closeToolStripMenuItem");
+            closeToolStripMenuItem.Click += Close_Click;
             // 
             // aboutButton
             // 
-            this.aboutButton.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.aboutButton, "aboutButton");
-            this.aboutButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.aboutButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.aboutButton.FlatAppearance.BorderSize = 0;
-            this.aboutButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.aboutButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.aboutButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.aboutButton.Name = "aboutButton";
-            this.aboutButton.UseVisualStyleBackColor = false;
-            this.aboutButton.Click += new System.EventHandler(this.NavigationButton_Click);
+            aboutButton.BackColor = Color.Transparent;
+            resources.ApplyResources(aboutButton, "aboutButton");
+            aboutButton.DialogResult = DialogResult.Cancel;
+            aboutButton.FlatAppearance.BorderSize = 0;
+            aboutButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            aboutButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            aboutButton.ForeColor = Color.FromArgb(84, 76, 74);
+            aboutButton.Name = "aboutButton";
+            aboutButton.UseVisualStyleBackColor = false;
+            aboutButton.Click += NavigationButton_Click;
             // 
             // tabControl1
             // 
-            resources.ApplyResources(this.tabControl1, "tabControl1");
-            this.tabControl1.Controls.Add(this.launcherPage);
-            this.tabControl1.Controls.Add(this.settingsPage);
-            this.tabControl1.Controls.Add(this.toolsPage);
-            this.tabControl1.Controls.Add(this.aboutPage);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            resources.ApplyResources(tabControl1, "tabControl1");
+            tabControl1.Controls.Add(launcherPage);
+            tabControl1.Controls.Add(settingsPage);
+            tabControl1.Controls.Add(toolsPage);
+            tabControl1.Controls.Add(aboutPage);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.SizeMode = TabSizeMode.Fixed;
             // 
             // launcherPage
             // 
-            this.launcherPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            resources.ApplyResources(this.launcherPage, "launcherPage");
-            this.launcherPage.Controls.Add(this.panel1);
-            this.launcherPage.ForeColor = System.Drawing.Color.Transparent;
-            this.launcherPage.Name = "launcherPage";
+            launcherPage.BackColor = Color.FromArgb(109, 67, 56);
+            resources.ApplyResources(launcherPage, "launcherPage");
+            launcherPage.Controls.Add(panel1);
+            launcherPage.ForeColor = Color.Transparent;
+            launcherPage.Name = "launcherPage";
             // 
             // panel1
             // 
-            resources.ApplyResources(this.panel1, "panel1");
-            this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.Controls.Add(this.panel3);
-            this.panel1.Controls.Add(this.panel2);
-            this.panel1.Name = "panel1";
-            // 
-            // panel3
-            // 
-            this.panel3.Controls.Add(this.panel9);
-            this.panel3.Controls.Add(this.label11);
-            this.panel3.Controls.Add(this.button2);
-            resources.ApplyResources(this.panel3, "panel3");
-            this.panel3.Name = "panel3";
-            // 
-            // panel9
-            // 
-            this.panel9.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.button;
-            resources.ApplyResources(this.panel9, "panel9");
-            this.panel9.Controls.Add(this.label26);
-            this.panel9.Controls.Add(this.label9);
-            this.panel9.Controls.Add(this.label10);
-            this.panel9.Controls.Add(this.panel12);
-            this.panel9.Controls.Add(this.label25);
-            this.panel9.Controls.Add(this.label1);
-            this.panel9.Controls.Add(this.label24);
-            this.panel9.Controls.Add(this.label23);
-            this.panel9.Controls.Add(this.label22);
-            this.panel9.Controls.Add(this.totalTime);
-            this.panel9.Controls.Add(this.sessionTime);
-            this.panel9.Controls.Add(this.label19);
-            this.panel9.Controls.Add(this.label18);
-            this.panel9.Controls.Add(this.panel11);
-            this.panel9.Controls.Add(this.label17);
-            this.panel9.Controls.Add(this.label15);
-            this.panel9.Name = "panel9";
-            // 
-            // label26
-            // 
-            resources.ApplyResources(this.label26, "label26");
-            this.label26.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label26.Name = "label26";
-            // 
-            // label9
-            // 
-            resources.ApplyResources(this.label9, "label9");
-            this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label9.Name = "label9";
-            // 
-            // label10
-            // 
-            resources.ApplyResources(this.label10, "label10");
-            this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label10.Name = "label10";
-            // 
-            // panel12
-            // 
-            this.panel12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.panel12.EdgeColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.panel12, "panel12");
-            this.panel12.Name = "panel12";
-            this.panel12.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            // 
-            // label25
-            // 
-            resources.ApplyResources(this.label25, "label25");
-            this.label25.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label25.Name = "label25";
-            // 
-            // label1
-            // 
-            resources.ApplyResources(this.label1, "label1");
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label1.Name = "label1";
-            // 
-            // label24
-            // 
-            resources.ApplyResources(this.label24, "label24");
-            this.label24.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label24.Name = "label24";
-            // 
-            // label23
-            // 
-            resources.ApplyResources(this.label23, "label23");
-            this.label23.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label23.Name = "label23";
-            // 
-            // label22
-            // 
-            resources.ApplyResources(this.label22, "label22");
-            this.label22.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label22.Name = "label22";
-            // 
-            // totalTime
-            // 
-            resources.ApplyResources(this.totalTime, "totalTime");
-            this.totalTime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.totalTime.Name = "totalTime";
-            // 
-            // sessionTime
-            // 
-            resources.ApplyResources(this.sessionTime, "sessionTime");
-            this.sessionTime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.sessionTime.Name = "sessionTime";
-            // 
-            // label19
-            // 
-            resources.ApplyResources(this.label19, "label19");
-            this.label19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label19.Name = "label19";
-            // 
-            // label18
-            // 
-            resources.ApplyResources(this.label18, "label18");
-            this.label18.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label18.Name = "label18";
-            // 
-            // panel11
-            // 
-            this.panel11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.panel11.EdgeColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.panel11, "panel11");
-            this.panel11.Name = "panel11";
-            this.panel11.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-            // 
-            // label17
-            // 
-            resources.ApplyResources(this.label17, "label17");
-            this.label17.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label17.Name = "label17";
-            // 
-            // label15
-            // 
-            resources.ApplyResources(this.label15, "label15");
-            this.label15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.label15.Name = "label15";
-            // 
-            // label11
-            // 
-            resources.ApplyResources(this.label11, "label11");
-            this.label11.ForeColor = System.Drawing.Color.Gold;
-            this.label11.Name = "label11";
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.button2, "button2");
-            this.button2.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button2.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button2.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.button2.Name = "button2";
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.OpenModManagerButton_Click);
+            resources.ApplyResources(panel1, "panel1");
+            panel1.BackColor = Color.Transparent;
+            panel1.Controls.Add(panel2);
+            panel1.Controls.Add(panel3);
+            panel1.Name = "panel1";
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.smartStartTooltip);
-            this.panel2.Controls.Add(this.repentogonToolTip);
-            this.panel2.Controls.Add(this.modsToolTip);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.borderlessFullscreenTooltip);
-            this.panel2.Controls.Add(this.playButton);
-            this.panel2.Controls.Add(this.borderless);
-            this.panel2.Controls.Add(this.repentogonCheckbox);
-            this.panel2.Controls.Add(this.smart);
-            this.panel2.Controls.Add(this.mods);
-            resources.ApplyResources(this.panel2, "panel2");
-            this.panel2.Name = "panel2";
+            panel2.Controls.Add(NewProfilePanel);
+            panel2.Controls.Add(ProfileSelection);
+            panel2.Controls.Add(smartStartTooltip);
+            panel2.Controls.Add(repentogonToolTip);
+            panel2.Controls.Add(modsToolTip);
+            panel2.Controls.Add(label3);
+            panel2.Controls.Add(borderlessFullscreenTooltip);
+            panel2.Controls.Add(playButton);
+            panel2.Controls.Add(borderless);
+            panel2.Controls.Add(repentogonCheckbox);
+            panel2.Controls.Add(smart);
+            panel2.Controls.Add(mods);
+            resources.ApplyResources(panel2, "panel2");
+            panel2.Name = "panel2";
+            // 
+            // NewProfilePanel
+            // 
+            NewProfilePanel.Controls.Add(ProfileNameTextBox);
+            NewProfilePanel.Controls.Add(createProfileButton);
+            NewProfilePanel.Controls.Add(label20);
+            NewProfilePanel.Controls.Add(cancellProfileButton);
+            NewProfilePanel.Controls.Add(panel13);
+            resources.ApplyResources(NewProfilePanel, "NewProfilePanel");
+            NewProfilePanel.Name = "NewProfilePanel";
+            // 
+            // ProfileNameTextBox
+            // 
+            ProfileNameTextBox.BackColor = Color.FromArgb(109, 67, 56);
+            ProfileNameTextBox.BorderStyle = BorderStyle.None;
+            resources.ApplyResources(ProfileNameTextBox, "ProfileNameTextBox");
+            ProfileNameTextBox.ForeColor = Color.White;
+            ProfileNameTextBox.Name = "ProfileNameTextBox";
+            ProfileNameTextBox.Tag = "KeepComic";
+            ProfileNameTextBox.TextChanged += ProfileNameTextChanged;
+            ProfileNameTextBox.KeyDown += ProfileNameBox_KeyDown;
+            // 
+            // createProfileButton
+            // 
+            createProfileButton.BackColor = Color.Transparent;
+            resources.ApplyResources(createProfileButton, "createProfileButton");
+            createProfileButton.DialogResult = DialogResult.Cancel;
+            createProfileButton.FlatAppearance.BorderSize = 0;
+            createProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            createProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            createProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
+            createProfileButton.Name = "createProfileButton";
+            createProfileButton.UseVisualStyleBackColor = false;
+            createProfileButton.Click += createProfileButton_Click;
+            // 
+            // label20
+            // 
+            resources.ApplyResources(label20, "label20");
+            label20.ForeColor = Color.Gold;
+            label20.Name = "label20";
+            // 
+            // cancellProfileButton
+            // 
+            cancellProfileButton.BackColor = Color.Transparent;
+            resources.ApplyResources(cancellProfileButton, "cancellProfileButton");
+            cancellProfileButton.DialogResult = DialogResult.Cancel;
+            cancellProfileButton.FlatAppearance.BorderSize = 0;
+            cancellProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            cancellProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            cancellProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
+            cancellProfileButton.Name = "cancellProfileButton";
+            cancellProfileButton.UseVisualStyleBackColor = false;
+            cancellProfileButton.Click += cancellProfileButton_Click;
+            // 
+            // panel13
+            // 
+            panel13.BackColor = Color.FromArgb(233, 218, 223);
+            panel13.EdgeColor = Color.Transparent;
+            resources.ApplyResources(panel13, "panel13");
+            panel13.Name = "panel13";
+            panel13.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            // 
+            // ProfileSelection
+            // 
+            ProfileSelection.DropDownStyle = ComboBoxStyle.DropDownList;
+            resources.ApplyResources(ProfileSelection, "ProfileSelection");
+            ProfileSelection.Name = "ProfileSelection";
+            ProfileSelection.Tag = "KeepComic";
+            ProfileSelection.SelectedIndexChanged += ProfileComboBox_SelectedIndexChanged;
             // 
             // smartStartTooltip
             // 
-            this.smartStartTooltip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.smartStartTooltip, "smartStartTooltip");
-            this.smartStartTooltip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.smartStartTooltip.Name = "smartStartTooltip";
-            this.smartStartTooltip.TabStop = false;
+            smartStartTooltip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(smartStartTooltip, "smartStartTooltip");
+            smartStartTooltip.Name = "smartStartTooltip";
+            smartStartTooltip.TabStop = false;
             // 
             // repentogonToolTip
             // 
-            this.repentogonToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.repentogonToolTip, "repentogonToolTip");
-            this.repentogonToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.repentogonToolTip.Name = "repentogonToolTip";
-            this.repentogonToolTip.TabStop = false;
+            repentogonToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(repentogonToolTip, "repentogonToolTip");
+            repentogonToolTip.Name = "repentogonToolTip";
+            repentogonToolTip.TabStop = false;
             // 
             // modsToolTip
             // 
-            this.modsToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.modsToolTip, "modsToolTip");
-            this.modsToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.modsToolTip.Name = "modsToolTip";
-            this.modsToolTip.TabStop = false;
+            modsToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(modsToolTip, "modsToolTip");
+            modsToolTip.Name = "modsToolTip";
+            modsToolTip.TabStop = false;
             // 
             // label3
             // 
-            resources.ApplyResources(this.label3, "label3");
-            this.label3.ForeColor = System.Drawing.Color.Gold;
-            this.label3.Name = "label3";
+            resources.ApplyResources(label3, "label3");
+            label3.ForeColor = Color.Gold;
+            label3.Name = "label3";
             // 
             // borderlessFullscreenTooltip
             // 
-            this.borderlessFullscreenTooltip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.borderlessFullscreenTooltip, "borderlessFullscreenTooltip");
-            this.borderlessFullscreenTooltip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.borderlessFullscreenTooltip.Name = "borderlessFullscreenTooltip";
-            this.borderlessFullscreenTooltip.TabStop = false;
+            borderlessFullscreenTooltip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(borderlessFullscreenTooltip, "borderlessFullscreenTooltip");
+            borderlessFullscreenTooltip.Name = "borderlessFullscreenTooltip";
+            borderlessFullscreenTooltip.TabStop = false;
             // 
             // playButton
             // 
-            this.playButton.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.playButton, "playButton");
-            this.playButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.playButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.playButton.FlatAppearance.BorderSize = 0;
-            this.playButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.playButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.playButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.playButton.Name = "playButton";
-            this.playButton.UseVisualStyleBackColor = false;
-            this.playButton.Click += new System.EventHandler(this.PlayButton_Click);
+            playButton.BackColor = Color.Transparent;
+            resources.ApplyResources(playButton, "playButton");
+            playButton.DialogResult = DialogResult.Cancel;
+            playButton.FlatAppearance.BorderSize = 0;
+            playButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            playButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            playButton.ForeColor = Color.FromArgb(84, 76, 74);
+            playButton.Name = "playButton";
+            playButton.UseVisualStyleBackColor = false;
+            playButton.Click += PlayButton_Click;
             // 
             // borderless
             // 
-            resources.ApplyResources(this.borderless, "borderless");
-            this.borderless.Cursor = System.Windows.Forms.Cursors.Arrow;
-            this.borderless.FlatAppearance.BorderSize = 100;
-            this.borderless.ForeColor = System.Drawing.Color.White;
-            this.borderless.Name = "borderless";
-            this.borderless.UseVisualStyleBackColor = true;
+            resources.ApplyResources(borderless, "borderless");
+            borderless.FlatAppearance.BorderSize = 100;
+            borderless.ForeColor = Color.White;
+            borderless.Name = "borderless";
+            borderless.UseVisualStyleBackColor = true;
             // 
             // repentogonCheckbox
             // 
-            resources.ApplyResources(this.repentogonCheckbox, "repentogonCheckbox");
-            this.repentogonCheckbox.Cursor = System.Windows.Forms.Cursors.Arrow;
-            this.repentogonCheckbox.FlatAppearance.BorderSize = 100;
-            this.repentogonCheckbox.ForeColor = System.Drawing.Color.White;
-            this.repentogonCheckbox.Name = "repentogonCheckbox";
-            this.repentogonCheckbox.UseVisualStyleBackColor = true;
-            this.repentogonCheckbox.CheckedChanged += new System.EventHandler(this.CheckBox_CheckedChanged);
+            resources.ApplyResources(repentogonCheckbox, "repentogonCheckbox");
+            repentogonCheckbox.FlatAppearance.BorderSize = 100;
+            repentogonCheckbox.ForeColor = Color.White;
+            repentogonCheckbox.Name = "repentogonCheckbox";
+            repentogonCheckbox.UseVisualStyleBackColor = true;
+            repentogonCheckbox.CheckedChanged += CheckBox_CheckedChanged;
             // 
             // smart
             // 
-            resources.ApplyResources(this.smart, "smart");
-            this.smart.Cursor = System.Windows.Forms.Cursors.Arrow;
-            this.smart.FlatAppearance.BorderSize = 100;
-            this.smart.ForeColor = System.Drawing.Color.White;
-            this.smart.Name = "smart";
-            this.smart.UseVisualStyleBackColor = true;
-            this.smart.CheckedChanged += new System.EventHandler(this.CheckBox_CheckedChanged);
+            resources.ApplyResources(smart, "smart");
+            smart.FlatAppearance.BorderSize = 100;
+            smart.ForeColor = Color.White;
+            smart.Name = "smart";
+            smart.UseVisualStyleBackColor = true;
+            smart.CheckedChanged += CheckBox_CheckedChanged;
             // 
             // mods
             // 
-            resources.ApplyResources(this.mods, "mods");
-            this.mods.Cursor = System.Windows.Forms.Cursors.Arrow;
-            this.mods.FlatAppearance.BorderSize = 100;
-            this.mods.ForeColor = System.Drawing.Color.White;
-            this.mods.Name = "mods";
-            this.mods.UseVisualStyleBackColor = true;
-            this.mods.CheckedChanged += new System.EventHandler(this.CheckBox_CheckedChanged);
+            resources.ApplyResources(mods, "mods");
+            mods.FlatAppearance.BorderSize = 100;
+            mods.ForeColor = Color.White;
+            mods.Name = "mods";
+            mods.UseVisualStyleBackColor = true;
+            mods.CheckedChanged += CheckBox_CheckedChanged;
+            // 
+            // panel3
+            // 
+            panel3.Controls.Add(panel9);
+            panel3.Controls.Add(label11);
+            panel3.Controls.Add(button2);
+            resources.ApplyResources(panel3, "panel3");
+            panel3.Name = "panel3";
+            // 
+            // panel9
+            // 
+            panel9.BackgroundImage = Properties.Resources.button;
+            resources.ApplyResources(panel9, "panel9");
+            panel9.Controls.Add(label26);
+            panel9.Controls.Add(label9);
+            panel9.Controls.Add(label10);
+            panel9.Controls.Add(panel12);
+            panel9.Controls.Add(label25);
+            panel9.Controls.Add(label1);
+            panel9.Controls.Add(label24);
+            panel9.Controls.Add(label23);
+            panel9.Controls.Add(label22);
+            panel9.Controls.Add(totalTime);
+            panel9.Controls.Add(sessionTime);
+            panel9.Controls.Add(label19);
+            panel9.Controls.Add(label18);
+            panel9.Controls.Add(panel11);
+            panel9.Controls.Add(label17);
+            panel9.Controls.Add(label15);
+            panel9.Name = "panel9";
+            // 
+            // label26
+            // 
+            resources.ApplyResources(label26, "label26");
+            label26.ForeColor = Color.FromArgb(84, 76, 74);
+            label26.Name = "label26";
+            // 
+            // label9
+            // 
+            resources.ApplyResources(label9, "label9");
+            label9.ForeColor = Color.FromArgb(84, 76, 74);
+            label9.Name = "label9";
+            // 
+            // label10
+            // 
+            resources.ApplyResources(label10, "label10");
+            label10.ForeColor = Color.FromArgb(84, 76, 74);
+            label10.Name = "label10";
+            // 
+            // panel12
+            // 
+            panel12.BackColor = Color.FromArgb(84, 76, 74);
+            panel12.EdgeColor = Color.Transparent;
+            resources.ApplyResources(panel12, "panel12");
+            panel12.Name = "panel12";
+            panel12.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            // 
+            // label25
+            // 
+            resources.ApplyResources(label25, "label25");
+            label25.ForeColor = Color.FromArgb(84, 76, 74);
+            label25.Name = "label25";
+            // 
+            // label1
+            // 
+            resources.ApplyResources(label1, "label1");
+            label1.ForeColor = Color.FromArgb(84, 76, 74);
+            label1.Name = "label1";
+            // 
+            // label24
+            // 
+            resources.ApplyResources(label24, "label24");
+            label24.ForeColor = Color.FromArgb(84, 76, 74);
+            label24.Name = "label24";
+            // 
+            // label23
+            // 
+            resources.ApplyResources(label23, "label23");
+            label23.ForeColor = Color.FromArgb(84, 76, 74);
+            label23.Name = "label23";
+            // 
+            // label22
+            // 
+            resources.ApplyResources(label22, "label22");
+            label22.ForeColor = Color.FromArgb(84, 76, 74);
+            label22.Name = "label22";
+            // 
+            // totalTime
+            // 
+            resources.ApplyResources(totalTime, "totalTime");
+            totalTime.ForeColor = Color.FromArgb(84, 76, 74);
+            totalTime.Name = "totalTime";
+            // 
+            // sessionTime
+            // 
+            resources.ApplyResources(sessionTime, "sessionTime");
+            sessionTime.ForeColor = Color.FromArgb(84, 76, 74);
+            sessionTime.Name = "sessionTime";
+            // 
+            // label19
+            // 
+            resources.ApplyResources(label19, "label19");
+            label19.ForeColor = Color.FromArgb(84, 76, 74);
+            label19.Name = "label19";
+            // 
+            // label18
+            // 
+            resources.ApplyResources(label18, "label18");
+            label18.ForeColor = Color.FromArgb(84, 76, 74);
+            label18.Name = "label18";
+            // 
+            // panel11
+            // 
+            panel11.BackColor = Color.FromArgb(84, 76, 74);
+            panel11.EdgeColor = Color.Transparent;
+            resources.ApplyResources(panel11, "panel11");
+            panel11.Name = "panel11";
+            panel11.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            // 
+            // label17
+            // 
+            resources.ApplyResources(label17, "label17");
+            label17.ForeColor = Color.FromArgb(84, 76, 74);
+            label17.Name = "label17";
+            // 
+            // label15
+            // 
+            resources.ApplyResources(label15, "label15");
+            label15.ForeColor = Color.FromArgb(84, 76, 74);
+            label15.Name = "label15";
+            // 
+            // label11
+            // 
+            resources.ApplyResources(label11, "label11");
+            label11.ForeColor = Color.Gold;
+            label11.Name = "label11";
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.Transparent;
+            resources.ApplyResources(button2, "button2");
+            button2.DialogResult = DialogResult.Cancel;
+            button2.FlatAppearance.BorderSize = 0;
+            button2.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button2.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button2.ForeColor = Color.FromArgb(84, 76, 74);
+            button2.Name = "button2";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += OpenModManagerButton_Click;
             // 
             // settingsPage
             // 
-            this.settingsPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            resources.ApplyResources(this.settingsPage, "settingsPage");
-            this.settingsPage.Controls.Add(this.panel4);
-            this.settingsPage.ForeColor = System.Drawing.Color.Transparent;
-            this.settingsPage.Name = "settingsPage";
+            settingsPage.BackColor = Color.FromArgb(109, 67, 56);
+            resources.ApplyResources(settingsPage, "settingsPage");
+            settingsPage.Controls.Add(panel4);
+            settingsPage.ForeColor = Color.Transparent;
+            settingsPage.Name = "settingsPage";
             // 
             // panel4
             // 
-            this.panel4.BackColor = System.Drawing.Color.Transparent;
-            this.panel4.Controls.Add(this.repentogonPathToolTip);
-            this.panel4.Controls.Add(this.pathLine2);
-            this.panel4.Controls.Add(this.repentogonPathText);
-            this.panel4.Controls.Add(this.repentogonExePathLabel);
-            this.panel4.Controls.Add(this.gamePathToolTip);
-            this.panel4.Controls.Add(this.gameExeLabel);
-            this.panel4.Controls.Add(this.ghostModeTooltip);
-            this.panel4.Controls.Add(this.ghost);
-            this.panel4.Controls.Add(this.startInSystemTrayToolTip);
-            this.panel4.Controls.Add(this.systemTrayToolTip);
-            this.panel4.Controls.Add(this.instantLaunchToolTip);
-            this.panel4.Controls.Add(this.portableToolTip);
-            this.panel4.Controls.Add(this.customToolTip);
-            this.panel4.Controls.Add(this.startTray);
-            this.panel4.Controls.Add(this.trayBox);
-            this.panel4.Controls.Add(this.label8);
-            this.panel4.Controls.Add(this.portable);
-            this.panel4.Controls.Add(this.instantLaunch);
-            this.panel4.Controls.Add(this.label4);
-            this.panel4.Controls.Add(this.pathLine);
-            this.panel4.Controls.Add(this.custom);
-            this.panel4.Controls.Add(this.pathText);
-            resources.ApplyResources(this.panel4, "panel4");
-            this.panel4.Name = "panel4";
+            panel4.BackColor = Color.Transparent;
+            panel4.Controls.Add(repentogonPathToolTip);
+            panel4.Controls.Add(pathLine2);
+            panel4.Controls.Add(repentogonPathText);
+            panel4.Controls.Add(repentogonExePathLabel);
+            panel4.Controls.Add(gamePathToolTip);
+            panel4.Controls.Add(gameExeLabel);
+            panel4.Controls.Add(ghostModeTooltip);
+            panel4.Controls.Add(ghost);
+            panel4.Controls.Add(startInSystemTrayToolTip);
+            panel4.Controls.Add(systemTrayToolTip);
+            panel4.Controls.Add(instantLaunchToolTip);
+            panel4.Controls.Add(portableToolTip);
+            panel4.Controls.Add(customToolTip);
+            panel4.Controls.Add(startTray);
+            panel4.Controls.Add(trayBox);
+            panel4.Controls.Add(label8);
+            panel4.Controls.Add(portable);
+            panel4.Controls.Add(instantLaunch);
+            panel4.Controls.Add(label4);
+            panel4.Controls.Add(pathLine);
+            panel4.Controls.Add(custom);
+            panel4.Controls.Add(pathText);
+            resources.ApplyResources(panel4, "panel4");
+            panel4.Name = "panel4";
             // 
             // repentogonPathToolTip
             // 
-            this.repentogonPathToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.repentogonPathToolTip, "repentogonPathToolTip");
-            this.repentogonPathToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.repentogonPathToolTip.Name = "repentogonPathToolTip";
-            this.repentogonPathToolTip.TabStop = false;
+            repentogonPathToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(repentogonPathToolTip, "repentogonPathToolTip");
+            repentogonPathToolTip.Name = "repentogonPathToolTip";
+            repentogonPathToolTip.TabStop = false;
             // 
             // pathLine2
             // 
-            this.pathLine2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(233)))), ((int)(((byte)(218)))), ((int)(((byte)(223)))));
-            this.pathLine2.EdgeColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.pathLine2, "pathLine2");
-            this.pathLine2.Name = "pathLine2";
-            this.pathLine2.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            pathLine2.BackColor = Color.FromArgb(233, 218, 223);
+            pathLine2.EdgeColor = Color.Transparent;
+            resources.ApplyResources(pathLine2, "pathLine2");
+            pathLine2.Name = "pathLine2";
+            pathLine2.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             // 
             // repentogonPathText
             // 
-            this.repentogonPathText.AutoEllipsis = true;
-            this.repentogonPathText.Cursor = System.Windows.Forms.Cursors.IBeam;
-            resources.ApplyResources(this.repentogonPathText, "repentogonPathText");
-            this.repentogonPathText.ForeColor = System.Drawing.Color.White;
-            this.repentogonPathText.Name = "repentogonPathText";
-            this.repentogonPathText.Tag = "KeepComic";
-            this.repentogonPathText.Click += new System.EventHandler(this.BrowseRepentogonPath);
+            repentogonPathText.AutoEllipsis = true;
+            repentogonPathText.Cursor = Cursors.IBeam;
+            resources.ApplyResources(repentogonPathText, "repentogonPathText");
+            repentogonPathText.ForeColor = Color.White;
+            repentogonPathText.Name = "repentogonPathText";
+            repentogonPathText.Tag = "KeepComic";
+            repentogonPathText.Click += BrowseRepentogonPath;
             // 
             // repentogonExePathLabel
             // 
-            resources.ApplyResources(this.repentogonExePathLabel, "repentogonExePathLabel");
-            this.repentogonExePathLabel.ForeColor = System.Drawing.Color.Gold;
-            this.repentogonExePathLabel.Name = "repentogonExePathLabel";
+            resources.ApplyResources(repentogonExePathLabel, "repentogonExePathLabel");
+            repentogonExePathLabel.ForeColor = Color.Gold;
+            repentogonExePathLabel.Name = "repentogonExePathLabel";
             // 
             // gamePathToolTip
             // 
-            this.gamePathToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.gamePathToolTip, "gamePathToolTip");
-            this.gamePathToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.gamePathToolTip.Name = "gamePathToolTip";
-            this.gamePathToolTip.TabStop = false;
+            gamePathToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(gamePathToolTip, "gamePathToolTip");
+            gamePathToolTip.Name = "gamePathToolTip";
+            gamePathToolTip.TabStop = false;
             // 
             // gameExeLabel
             // 
-            resources.ApplyResources(this.gameExeLabel, "gameExeLabel");
-            this.gameExeLabel.ForeColor = System.Drawing.Color.Gold;
-            this.gameExeLabel.Name = "gameExeLabel";
+            resources.ApplyResources(gameExeLabel, "gameExeLabel");
+            gameExeLabel.ForeColor = Color.Gold;
+            gameExeLabel.Name = "gameExeLabel";
             // 
             // ghostModeTooltip
             // 
-            this.ghostModeTooltip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.ghostModeTooltip, "ghostModeTooltip");
-            this.ghostModeTooltip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.ghostModeTooltip.Name = "ghostModeTooltip";
-            this.ghostModeTooltip.TabStop = false;
+            ghostModeTooltip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(ghostModeTooltip, "ghostModeTooltip");
+            ghostModeTooltip.Name = "ghostModeTooltip";
+            ghostModeTooltip.TabStop = false;
             // 
             // ghost
             // 
-            resources.ApplyResources(this.ghost, "ghost");
-            this.ghost.Cursor = System.Windows.Forms.Cursors.Default;
-            this.ghost.FlatAppearance.BorderSize = 100;
-            this.ghost.ForeColor = System.Drawing.Color.White;
-            this.ghost.Name = "ghost";
-            this.ghost.UseVisualStyleBackColor = true;
-            this.ghost.CheckedChanged += new System.EventHandler(this.ghost_CheckedChanged);
+            resources.ApplyResources(ghost, "ghost");
+            ghost.FlatAppearance.BorderSize = 100;
+            ghost.ForeColor = Color.White;
+            ghost.Name = "ghost";
+            ghost.UseVisualStyleBackColor = true;
+            ghost.CheckedChanged += ghost_CheckedChanged;
             // 
             // startInSystemTrayToolTip
             // 
-            this.startInSystemTrayToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.startInSystemTrayToolTip, "startInSystemTrayToolTip");
-            this.startInSystemTrayToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.startInSystemTrayToolTip.Name = "startInSystemTrayToolTip";
-            this.startInSystemTrayToolTip.TabStop = false;
+            startInSystemTrayToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(startInSystemTrayToolTip, "startInSystemTrayToolTip");
+            startInSystemTrayToolTip.Name = "startInSystemTrayToolTip";
+            startInSystemTrayToolTip.TabStop = false;
             // 
             // systemTrayToolTip
             // 
-            this.systemTrayToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.systemTrayToolTip, "systemTrayToolTip");
-            this.systemTrayToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.systemTrayToolTip.Name = "systemTrayToolTip";
-            this.systemTrayToolTip.TabStop = false;
+            systemTrayToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(systemTrayToolTip, "systemTrayToolTip");
+            systemTrayToolTip.Name = "systemTrayToolTip";
+            systemTrayToolTip.TabStop = false;
             // 
             // instantLaunchToolTip
             // 
-            this.instantLaunchToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.instantLaunchToolTip, "instantLaunchToolTip");
-            this.instantLaunchToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.instantLaunchToolTip.Name = "instantLaunchToolTip";
-            this.instantLaunchToolTip.TabStop = false;
+            instantLaunchToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(instantLaunchToolTip, "instantLaunchToolTip");
+            instantLaunchToolTip.Name = "instantLaunchToolTip";
+            instantLaunchToolTip.TabStop = false;
             // 
             // portableToolTip
             // 
-            this.portableToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.portableToolTip, "portableToolTip");
-            this.portableToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.portableToolTip.Name = "portableToolTip";
-            this.portableToolTip.TabStop = false;
+            portableToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(portableToolTip, "portableToolTip");
+            portableToolTip.Name = "portableToolTip";
+            portableToolTip.TabStop = false;
             // 
             // customToolTip
             // 
-            this.customToolTip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.customToolTip, "customToolTip");
-            this.customToolTip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.customToolTip.Name = "customToolTip";
-            this.customToolTip.TabStop = false;
+            customToolTip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(customToolTip, "customToolTip");
+            customToolTip.Name = "customToolTip";
+            customToolTip.TabStop = false;
             // 
             // startTray
             // 
-            resources.ApplyResources(this.startTray, "startTray");
-            this.startTray.Cursor = System.Windows.Forms.Cursors.Default;
-            this.startTray.FlatAppearance.BorderSize = 100;
-            this.startTray.ForeColor = System.Drawing.Color.White;
-            this.startTray.Name = "startTray";
-            this.startTray.UseVisualStyleBackColor = true;
+            resources.ApplyResources(startTray, "startTray");
+            startTray.FlatAppearance.BorderSize = 100;
+            startTray.ForeColor = Color.White;
+            startTray.Name = "startTray";
+            startTray.UseVisualStyleBackColor = true;
             // 
             // trayBox
             // 
-            resources.ApplyResources(this.trayBox, "trayBox");
-            this.trayBox.Cursor = System.Windows.Forms.Cursors.Default;
-            this.trayBox.FlatAppearance.BorderSize = 100;
-            this.trayBox.ForeColor = System.Drawing.Color.White;
-            this.trayBox.Name = "trayBox";
-            this.trayBox.UseVisualStyleBackColor = true;
+            resources.ApplyResources(trayBox, "trayBox");
+            trayBox.FlatAppearance.BorderSize = 100;
+            trayBox.ForeColor = Color.White;
+            trayBox.Name = "trayBox";
+            trayBox.UseVisualStyleBackColor = true;
             // 
             // label8
             // 
-            resources.ApplyResources(this.label8, "label8");
-            this.label8.ForeColor = System.Drawing.Color.Gold;
-            this.label8.Name = "label8";
+            resources.ApplyResources(label8, "label8");
+            label8.ForeColor = Color.Gold;
+            label8.Name = "label8";
             // 
             // portable
             // 
-            resources.ApplyResources(this.portable, "portable");
-            this.portable.Cursor = System.Windows.Forms.Cursors.Default;
-            this.portable.FlatAppearance.BorderSize = 100;
-            this.portable.ForeColor = System.Drawing.Color.White;
-            this.portable.Name = "portable";
-            this.portable.UseVisualStyleBackColor = true;
-            this.portable.CheckedChanged += new System.EventHandler(this.CheckBox_CheckedChanged);
+            resources.ApplyResources(portable, "portable");
+            portable.FlatAppearance.BorderSize = 100;
+            portable.ForeColor = Color.White;
+            portable.Name = "portable";
+            portable.UseVisualStyleBackColor = true;
+            portable.CheckedChanged += CheckBox_CheckedChanged;
             // 
             // instantLaunch
             // 
-            resources.ApplyResources(this.instantLaunch, "instantLaunch");
-            this.instantLaunch.Cursor = System.Windows.Forms.Cursors.Default;
-            this.instantLaunch.FlatAppearance.BorderSize = 100;
-            this.instantLaunch.ForeColor = System.Drawing.Color.White;
-            this.instantLaunch.Name = "instantLaunch";
-            this.instantLaunch.UseVisualStyleBackColor = true;
+            resources.ApplyResources(instantLaunch, "instantLaunch");
+            instantLaunch.FlatAppearance.BorderSize = 100;
+            instantLaunch.ForeColor = Color.White;
+            instantLaunch.Name = "instantLaunch";
+            instantLaunch.UseVisualStyleBackColor = true;
             // 
             // label4
             // 
-            resources.ApplyResources(this.label4, "label4");
-            this.label4.ForeColor = System.Drawing.Color.Gold;
-            this.label4.Name = "label4";
+            resources.ApplyResources(label4, "label4");
+            label4.ForeColor = Color.Gold;
+            label4.Name = "label4";
             // 
             // pathLine
             // 
-            this.pathLine.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(233)))), ((int)(((byte)(218)))), ((int)(((byte)(223)))));
-            this.pathLine.EdgeColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.pathLine, "pathLine");
-            this.pathLine.Name = "pathLine";
-            this.pathLine.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            pathLine.BackColor = Color.FromArgb(233, 218, 223);
+            pathLine.EdgeColor = Color.Transparent;
+            resources.ApplyResources(pathLine, "pathLine");
+            pathLine.Name = "pathLine";
+            pathLine.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             // 
             // custom
             // 
-            resources.ApplyResources(this.custom, "custom");
-            this.custom.Cursor = System.Windows.Forms.Cursors.Default;
-            this.custom.FlatAppearance.BorderSize = 100;
-            this.custom.ForeColor = System.Drawing.Color.White;
-            this.custom.Name = "custom";
-            this.custom.UseVisualStyleBackColor = true;
-            this.custom.CheckedChanged += new System.EventHandler(this.CheckBox_CheckedChanged);
+            resources.ApplyResources(custom, "custom");
+            custom.FlatAppearance.BorderSize = 100;
+            custom.ForeColor = Color.White;
+            custom.Name = "custom";
+            custom.UseVisualStyleBackColor = true;
+            custom.CheckedChanged += CheckBox_CheckedChanged;
             // 
             // pathText
             // 
-            this.pathText.AutoEllipsis = true;
-            this.pathText.Cursor = System.Windows.Forms.Cursors.IBeam;
-            resources.ApplyResources(this.pathText, "pathText");
-            this.pathText.ForeColor = System.Drawing.Color.White;
-            this.pathText.Name = "pathText";
-            this.pathText.Tag = "KeepComic";
-            this.pathText.Click += new System.EventHandler(this.BrowseGamePath);
+            pathText.AutoEllipsis = true;
+            pathText.Cursor = Cursors.IBeam;
+            resources.ApplyResources(pathText, "pathText");
+            pathText.ForeColor = Color.White;
+            pathText.Name = "pathText";
+            pathText.Tag = "KeepComic";
+            pathText.Click += BrowseGamePath;
             // 
             // toolsPage
             // 
-            this.toolsPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            resources.ApplyResources(this.toolsPage, "toolsPage");
-            this.toolsPage.Controls.Add(this.panel6);
-            this.toolsPage.Controls.Add(this.label5);
-            this.toolsPage.ForeColor = System.Drawing.Color.Transparent;
-            this.toolsPage.Name = "toolsPage";
+            toolsPage.BackColor = Color.FromArgb(109, 67, 56);
+            resources.ApplyResources(toolsPage, "toolsPage");
+            toolsPage.Controls.Add(panel6);
+            toolsPage.Controls.Add(label5);
+            toolsPage.ForeColor = Color.Transparent;
+            toolsPage.Name = "toolsPage";
             // 
             // panel6
             // 
-            this.panel6.BackColor = System.Drawing.Color.Transparent;
-            this.panel6.Controls.Add(this.backupBeforePlayToolip);
-            this.panel6.Controls.Add(this.backupBeforePlayCheckbox);
-            this.panel6.Controls.Add(this.button1);
-            this.panel6.Controls.Add(this.backupButton);
-            this.panel6.Controls.Add(this.label2);
-            this.panel6.Controls.Add(this.portableCreate);
-            this.panel6.Controls.Add(this.label6);
-            resources.ApplyResources(this.panel6, "panel6");
-            this.panel6.Name = "panel6";
+            panel6.BackColor = Color.Transparent;
+            panel6.Controls.Add(backupBeforePlayToolip);
+            panel6.Controls.Add(backupBeforePlayCheckbox);
+            panel6.Controls.Add(button1);
+            panel6.Controls.Add(backupButton);
+            panel6.Controls.Add(label2);
+            panel6.Controls.Add(portableCreate);
+            panel6.Controls.Add(label6);
+            resources.ApplyResources(panel6, "panel6");
+            panel6.Name = "panel6";
             // 
             // backupBeforePlayToolip
             // 
-            this.backupBeforePlayToolip.BackgroundImage = global::IsaacLauncherGUI.Properties.Resources.hdsecretroom;
-            resources.ApplyResources(this.backupBeforePlayToolip, "backupBeforePlayToolip");
-            this.backupBeforePlayToolip.Cursor = System.Windows.Forms.Cursors.Default;
-            this.backupBeforePlayToolip.Name = "backupBeforePlayToolip";
-            this.backupBeforePlayToolip.TabStop = false;
+            backupBeforePlayToolip.BackgroundImage = Properties.Resources.hdsecretroom;
+            resources.ApplyResources(backupBeforePlayToolip, "backupBeforePlayToolip");
+            backupBeforePlayToolip.Name = "backupBeforePlayToolip";
+            backupBeforePlayToolip.TabStop = false;
             // 
             // backupBeforePlayCheckbox
             // 
-            resources.ApplyResources(this.backupBeforePlayCheckbox, "backupBeforePlayCheckbox");
-            this.backupBeforePlayCheckbox.Cursor = System.Windows.Forms.Cursors.Arrow;
-            this.backupBeforePlayCheckbox.FlatAppearance.BorderSize = 100;
-            this.backupBeforePlayCheckbox.ForeColor = System.Drawing.Color.White;
-            this.backupBeforePlayCheckbox.Name = "backupBeforePlayCheckbox";
-            this.backupBeforePlayCheckbox.UseVisualStyleBackColor = true;
+            resources.ApplyResources(backupBeforePlayCheckbox, "backupBeforePlayCheckbox");
+            backupBeforePlayCheckbox.FlatAppearance.BorderSize = 100;
+            backupBeforePlayCheckbox.ForeColor = Color.White;
+            backupBeforePlayCheckbox.Name = "backupBeforePlayCheckbox";
+            backupBeforePlayCheckbox.UseVisualStyleBackColor = true;
             // 
             // button1
             // 
-            this.button1.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.button1, "button1");
-            this.button1.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button1.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.button1.Name = "button1";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.OpenBackupFolderButton);
+            button1.BackColor = Color.Transparent;
+            resources.ApplyResources(button1, "button1");
+            button1.DialogResult = DialogResult.Cancel;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button1.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button1.ForeColor = Color.FromArgb(84, 76, 74);
+            button1.Name = "button1";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += OpenBackupFolderButton;
             // 
             // backupButton
             // 
-            this.backupButton.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.backupButton, "backupButton");
-            this.backupButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.backupButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.backupButton.FlatAppearance.BorderSize = 0;
-            this.backupButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.backupButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.backupButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.backupButton.Name = "backupButton";
-            this.backupButton.UseVisualStyleBackColor = false;
-            this.backupButton.Click += new System.EventHandler(this.BackupButton_Click);
+            backupButton.BackColor = Color.Transparent;
+            resources.ApplyResources(backupButton, "backupButton");
+            backupButton.DialogResult = DialogResult.Cancel;
+            backupButton.FlatAppearance.BorderSize = 0;
+            backupButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            backupButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            backupButton.ForeColor = Color.FromArgb(84, 76, 74);
+            backupButton.Name = "backupButton";
+            backupButton.UseVisualStyleBackColor = false;
+            backupButton.Click += BackupButton_Click;
             // 
             // label2
             // 
-            resources.ApplyResources(this.label2, "label2");
-            this.label2.ForeColor = System.Drawing.Color.Gold;
-            this.label2.Name = "label2";
+            resources.ApplyResources(label2, "label2");
+            label2.ForeColor = Color.Gold;
+            label2.Name = "label2";
             // 
             // portableCreate
             // 
-            this.portableCreate.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.portableCreate, "portableCreate");
-            this.portableCreate.Cursor = System.Windows.Forms.Cursors.Default;
-            this.portableCreate.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.portableCreate.FlatAppearance.BorderSize = 0;
-            this.portableCreate.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.portableCreate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.portableCreate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.portableCreate.Name = "portableCreate";
-            this.portableCreate.UseVisualStyleBackColor = false;
+            portableCreate.BackColor = Color.Transparent;
+            resources.ApplyResources(portableCreate, "portableCreate");
+            portableCreate.DialogResult = DialogResult.Cancel;
+            portableCreate.FlatAppearance.BorderSize = 0;
+            portableCreate.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            portableCreate.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            portableCreate.ForeColor = Color.FromArgb(84, 76, 74);
+            portableCreate.Name = "portableCreate";
+            portableCreate.UseVisualStyleBackColor = false;
             // 
             // label6
             // 
-            resources.ApplyResources(this.label6, "label6");
-            this.label6.ForeColor = System.Drawing.Color.Gold;
-            this.label6.Name = "label6";
+            resources.ApplyResources(label6, "label6");
+            label6.ForeColor = Color.Gold;
+            label6.Name = "label6";
             // 
             // label5
             // 
-            resources.ApplyResources(this.label5, "label5");
-            this.label5.Name = "label5";
+            resources.ApplyResources(label5, "label5");
+            label5.Name = "label5";
             // 
             // aboutPage
             // 
-            this.aboutPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            resources.ApplyResources(this.aboutPage, "aboutPage");
-            this.aboutPage.Controls.Add(this.panel7);
-            this.aboutPage.Name = "aboutPage";
+            aboutPage.BackColor = Color.FromArgb(109, 67, 56);
+            resources.ApplyResources(aboutPage, "aboutPage");
+            aboutPage.Controls.Add(panel7);
+            aboutPage.Name = "aboutPage";
             // 
             // panel7
             // 
-            resources.ApplyResources(this.panel7, "panel7");
-            this.panel7.BackColor = System.Drawing.Color.Transparent;
-            this.panel7.Controls.Add(this.label14);
-            this.panel7.Controls.Add(this.label13);
-            this.panel7.Controls.Add(this.panel8);
-            this.panel7.Controls.Add(this.panel10);
-            this.panel7.Name = "panel7";
+            resources.ApplyResources(panel7, "panel7");
+            panel7.BackColor = Color.Transparent;
+            panel7.Controls.Add(label14);
+            panel7.Controls.Add(label13);
+            panel7.Controls.Add(panel8);
+            panel7.Controls.Add(panel10);
+            panel7.Name = "panel7";
             // 
             // label14
             // 
-            resources.ApplyResources(this.label14, "label14");
-            this.label14.ForeColor = System.Drawing.Color.White;
-            this.label14.Name = "label14";
-            this.label14.Tag = "KeepComic";
+            resources.ApplyResources(label14, "label14");
+            label14.ForeColor = Color.White;
+            label14.Name = "label14";
+            label14.Tag = "KeepComic";
             // 
             // label13
             // 
-            resources.ApplyResources(this.label13, "label13");
-            this.label13.ForeColor = System.Drawing.Color.Gold;
-            this.label13.Name = "label13";
+            resources.ApplyResources(label13, "label13");
+            label13.ForeColor = Color.Gold;
+            label13.Name = "label13";
             // 
             // panel8
             // 
-            this.panel8.Controls.Add(this.button6);
-            this.panel8.Controls.Add(this.button5);
-            this.panel8.Controls.Add(this.label12);
-            this.panel8.Controls.Add(this.button3);
-            resources.ApplyResources(this.panel8, "panel8");
-            this.panel8.Name = "panel8";
+            panel8.Controls.Add(button6);
+            panel8.Controls.Add(button5);
+            panel8.Controls.Add(label12);
+            panel8.Controls.Add(button3);
+            resources.ApplyResources(panel8, "panel8");
+            panel8.Name = "panel8";
             // 
             // button6
             // 
-            this.button6.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.button6, "button6");
-            this.button6.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button6.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button6.FlatAppearance.BorderSize = 0;
-            this.button6.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button6.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.button6.Name = "button6";
-            this.button6.Tag = "https://ko-fi.com/haltiru";
-            this.button6.UseVisualStyleBackColor = false;
-            this.button6.Click += new System.EventHandler(this.OpenLinkOnClick);
+            button6.BackColor = Color.Transparent;
+            resources.ApplyResources(button6, "button6");
+            button6.DialogResult = DialogResult.Cancel;
+            button6.FlatAppearance.BorderSize = 0;
+            button6.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button6.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button6.ForeColor = Color.FromArgb(84, 76, 74);
+            button6.Name = "button6";
+            button6.Tag = "https://ko-fi.com/haltiru";
+            button6.UseVisualStyleBackColor = false;
+            button6.Click += OpenLinkOnClick;
             // 
             // button5
             // 
-            this.button5.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.button5, "button5");
-            this.button5.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button5.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button5.FlatAppearance.BorderSize = 0;
-            this.button5.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button5.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.button5.Name = "button5";
-            this.button5.Tag = "https://github.com/Haltiru/IsaacLauncher/issues/new/choose";
-            this.button5.UseVisualStyleBackColor = false;
-            this.button5.Click += new System.EventHandler(this.OpenLinkOnClick);
+            button5.BackColor = Color.Transparent;
+            resources.ApplyResources(button5, "button5");
+            button5.DialogResult = DialogResult.Cancel;
+            button5.FlatAppearance.BorderSize = 0;
+            button5.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button5.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button5.ForeColor = Color.FromArgb(84, 76, 74);
+            button5.Name = "button5";
+            button5.Tag = "https://github.com/Haltiru/IsaacLauncher/issues/new/choose";
+            button5.UseVisualStyleBackColor = false;
+            button5.Click += OpenLinkOnClick;
             // 
             // label12
             // 
-            resources.ApplyResources(this.label12, "label12");
-            this.label12.ForeColor = System.Drawing.Color.Gold;
-            this.label12.Name = "label12";
+            resources.ApplyResources(label12, "label12");
+            label12.ForeColor = Color.Gold;
+            label12.Name = "label12";
             // 
             // button3
             // 
-            this.button3.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.button3, "button3");
-            this.button3.Cursor = System.Windows.Forms.Cursors.Default;
-            this.button3.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.button3.Name = "button3";
-            this.button3.Tag = "https://github.com/Haltiru/IsaacLauncher";
-            this.button3.UseVisualStyleBackColor = false;
-            this.button3.Click += new System.EventHandler(this.OpenLinkOnClick);
+            button3.BackColor = Color.Transparent;
+            resources.ApplyResources(button3, "button3");
+            button3.DialogResult = DialogResult.Cancel;
+            button3.FlatAppearance.BorderSize = 0;
+            button3.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button3.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button3.ForeColor = Color.FromArgb(84, 76, 74);
+            button3.Name = "button3";
+            button3.Tag = "https://github.com/Haltiru/IsaacLauncher";
+            button3.UseVisualStyleBackColor = false;
+            button3.Click += OpenLinkOnClick;
             // 
             // panel10
             // 
-            this.panel10.Controls.Add(this.label27);
-            this.panel10.Controls.Add(this.BetaReleaseCheckbox);
-            this.panel10.Controls.Add(this.label16);
-            this.panel10.Controls.Add(this.checkForUpdatesButton);
-            resources.ApplyResources(this.panel10, "panel10");
-            this.panel10.Name = "panel10";
+            panel10.Controls.Add(label27);
+            panel10.Controls.Add(BetaReleaseCheckbox);
+            panel10.Controls.Add(label16);
+            panel10.Controls.Add(checkForUpdatesButton);
+            resources.ApplyResources(panel10, "panel10");
+            panel10.Name = "panel10";
             // 
             // label27
             // 
-            resources.ApplyResources(this.label27, "label27");
-            this.label27.ForeColor = System.Drawing.Color.OrangeRed;
-            this.label27.Name = "label27";
-            this.label27.Tag = "KeepComic";
+            resources.ApplyResources(label27, "label27");
+            label27.ForeColor = Color.OrangeRed;
+            label27.Name = "label27";
+            label27.Tag = "KeepComic";
             // 
             // BetaReleaseCheckbox
             // 
-            resources.ApplyResources(this.BetaReleaseCheckbox, "BetaReleaseCheckbox");
-            this.BetaReleaseCheckbox.Cursor = System.Windows.Forms.Cursors.Arrow;
-            this.BetaReleaseCheckbox.FlatAppearance.BorderSize = 100;
-            this.BetaReleaseCheckbox.ForeColor = System.Drawing.Color.White;
-            this.BetaReleaseCheckbox.Name = "BetaReleaseCheckbox";
-            this.BetaReleaseCheckbox.UseVisualStyleBackColor = true;
-            this.BetaReleaseCheckbox.CheckedChanged += new System.EventHandler(this.betaUpdatesCheckBox_CheckedChanged);
+            resources.ApplyResources(BetaReleaseCheckbox, "BetaReleaseCheckbox");
+            BetaReleaseCheckbox.FlatAppearance.BorderSize = 100;
+            BetaReleaseCheckbox.ForeColor = Color.White;
+            BetaReleaseCheckbox.Name = "BetaReleaseCheckbox";
+            BetaReleaseCheckbox.UseVisualStyleBackColor = true;
+            BetaReleaseCheckbox.CheckedChanged += betaUpdatesCheckBox_CheckedChanged;
             // 
             // label16
             // 
-            resources.ApplyResources(this.label16, "label16");
-            this.label16.ForeColor = System.Drawing.Color.Gold;
-            this.label16.Name = "label16";
+            resources.ApplyResources(label16, "label16");
+            label16.ForeColor = Color.Gold;
+            label16.Name = "label16";
             // 
             // checkForUpdatesButton
             // 
-            this.checkForUpdatesButton.BackColor = System.Drawing.Color.Transparent;
-            resources.ApplyResources(this.checkForUpdatesButton, "checkForUpdatesButton");
-            this.checkForUpdatesButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.checkForUpdatesButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.checkForUpdatesButton.FlatAppearance.BorderSize = 0;
-            this.checkForUpdatesButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.checkForUpdatesButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.checkForUpdatesButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.checkForUpdatesButton.Name = "checkForUpdatesButton";
-            this.checkForUpdatesButton.UseVisualStyleBackColor = false;
-            this.checkForUpdatesButton.Click += new System.EventHandler(this.CheckForUpdatesButton_Click);
+            checkForUpdatesButton.BackColor = Color.Transparent;
+            resources.ApplyResources(checkForUpdatesButton, "checkForUpdatesButton");
+            checkForUpdatesButton.DialogResult = DialogResult.Cancel;
+            checkForUpdatesButton.FlatAppearance.BorderSize = 0;
+            checkForUpdatesButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            checkForUpdatesButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            checkForUpdatesButton.ForeColor = Color.FromArgb(84, 76, 74);
+            checkForUpdatesButton.Name = "checkForUpdatesButton";
+            checkForUpdatesButton.UseVisualStyleBackColor = false;
+            checkForUpdatesButton.Click += CheckForUpdatesButton_Click;
             // 
             // IsaacLauncher
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            AutoScaleMode = AutoScaleMode.None;
             resources.ApplyResources(this, "$this");
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            this.Controls.Add(this.aboutButton);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.toolsButton);
-            this.Controls.Add(this.settingsButton);
-            this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.launcherButton);
-            this.DoubleBuffered = true;
-            this.ForeColor = System.Drawing.Color.Transparent;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
-            this.MaximizeBox = false;
-            this.Name = "IsaacLauncher";
-            this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.IsaacLauncher_FormClosing);
-            this.Load += new System.EventHandler(this.IsaacLauncher_Load);
-            this.Shown += new System.EventHandler(this.IsaacLauncher_Shown);
-            this.menu.ResumeLayout(false);
-            this.tabControl1.ResumeLayout(false);
-            this.launcherPage.ResumeLayout(false);
-            this.launcherPage.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel3.ResumeLayout(false);
-            this.panel9.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.smartStartTooltip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.repentogonToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.modsToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.borderlessFullscreenTooltip)).EndInit();
-            this.settingsPage.ResumeLayout(false);
-            this.panel4.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.repentogonPathToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gamePathToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ghostModeTooltip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.startInSystemTrayToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.systemTrayToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.instantLaunchToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.portableToolTip)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.customToolTip)).EndInit();
-            this.toolsPage.ResumeLayout(false);
-            this.toolsPage.PerformLayout();
-            this.panel6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.backupBeforePlayToolip)).EndInit();
-            this.aboutPage.ResumeLayout(false);
-            this.aboutPage.PerformLayout();
-            this.panel7.ResumeLayout(false);
-            this.panel8.ResumeLayout(false);
-            this.panel10.ResumeLayout(false);
-            this.ResumeLayout(false);
+            BackColor = Color.FromArgb(109, 67, 56);
+            Controls.Add(aboutButton);
+            Controls.Add(label7);
+            Controls.Add(toolsButton);
+            Controls.Add(settingsButton);
+            Controls.Add(tabControl1);
+            Controls.Add(launcherButton);
+            DoubleBuffered = true;
+            ForeColor = Color.Transparent;
+            FormBorderStyle = FormBorderStyle.Fixed3D;
+            MaximizeBox = false;
+            Name = "IsaacLauncher";
+            SizeGripStyle = SizeGripStyle.Hide;
+            FormClosing += IsaacLauncher_FormClosing;
+            Load += IsaacLauncher_Load;
+            Shown += IsaacLauncher_Shown;
+            menu.ResumeLayout(false);
+            tabControl1.ResumeLayout(false);
+            launcherPage.ResumeLayout(false);
+            launcherPage.PerformLayout();
+            panel1.ResumeLayout(false);
+            panel2.ResumeLayout(false);
+            NewProfilePanel.ResumeLayout(false);
+            NewProfilePanel.PerformLayout();
+            ((ISupportInitialize)smartStartTooltip).EndInit();
+            ((ISupportInitialize)repentogonToolTip).EndInit();
+            ((ISupportInitialize)modsToolTip).EndInit();
+            ((ISupportInitialize)borderlessFullscreenTooltip).EndInit();
+            panel3.ResumeLayout(false);
+            panel9.ResumeLayout(false);
+            settingsPage.ResumeLayout(false);
+            panel4.ResumeLayout(false);
+            ((ISupportInitialize)repentogonPathToolTip).EndInit();
+            ((ISupportInitialize)gamePathToolTip).EndInit();
+            ((ISupportInitialize)ghostModeTooltip).EndInit();
+            ((ISupportInitialize)startInSystemTrayToolTip).EndInit();
+            ((ISupportInitialize)systemTrayToolTip).EndInit();
+            ((ISupportInitialize)instantLaunchToolTip).EndInit();
+            ((ISupportInitialize)portableToolTip).EndInit();
+            ((ISupportInitialize)customToolTip).EndInit();
+            toolsPage.ResumeLayout(false);
+            toolsPage.PerformLayout();
+            panel6.ResumeLayout(false);
+            ((ISupportInitialize)backupBeforePlayToolip).EndInit();
+            aboutPage.ResumeLayout(false);
+            aboutPage.PerformLayout();
+            panel7.ResumeLayout(false);
+            panel8.ResumeLayout(false);
+            panel10.ResumeLayout(false);
+            ResumeLayout(false);
 
         }
 
@@ -1137,6 +1177,13 @@
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.CheckBox BetaReleaseCheckbox;
         private System.Windows.Forms.Label label27;
+        private ComboBox ProfileSelection;
+        private Panel NewProfilePanel;
+        private TextBox ProfileNameTextBox;
+        private Label label20;
+        private ReaLTaiizor.Controls.Panel panel13;
+        private Button createProfileButton;
+        private Button cancellProfileButton;
     }
 }
 

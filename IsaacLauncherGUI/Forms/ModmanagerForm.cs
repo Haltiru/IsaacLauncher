@@ -9,13 +9,13 @@ namespace IsaacLauncherGUI
         private string _gamePath;
         private string _modsFolderPath;
         private ModItem _selectedMod;
-        private ModItem[] _CachedMods;
+        private IReadOnlyList<ModItem> _CachedMods;
         private bool _isSelecting = false;
         private MemoryStream _gifStream;
         private readonly BBCodeRenderer _bbCodeRenderer = new BBCodeRenderer();
         private ModManager _modManager;
 
-        public ModmanagerForm(string gamePath)
+        public ModmanagerForm(ModManager modManager)
         {
             InitializeComponent();
 #if DEBUG
@@ -23,10 +23,10 @@ namespace IsaacLauncherGUI
 #endif
 
 
-            _gamePath = gamePath;
-            _modsFolderPath = Path.Combine(_gamePath, "mods");
+            _modManager = modManager;
+            _gamePath = _modManager.GamePath;
+            _modsFolderPath = _modManager.ModsPath;
 
-            _modManager = new ModManager(_gamePath);
             _modManager.ThumbnailDownloaded += OnThumbnailDownloaded;
             this.Icon = Properties.Resources.IsaacLauncher_Icon;
 
@@ -77,12 +77,6 @@ namespace IsaacLauncherGUI
             }));
         }
 
-        public ModItem[] GetModItems()
-        {
-            var modItems = _modManager.SortMods();
-            return modItems;
-        }
-
         public void RefreshLists()
         {
             int enabledTop = enabledModsListBox.TopIndex;
@@ -120,7 +114,7 @@ namespace IsaacLauncherGUI
         {
             enabledMods.Text = $"Enabled Mods ({enabledModsListBox.Items.Count})";
             disabledMods.Text = $"Disabled Mods ({disabledModsListBox.Items.Count})";
-            totalMods.Text = $"Total Mods {_CachedMods.Length}";
+            totalMods.Text = $"Total Mods {_CachedMods.Count}";
         }
 
         private void Close_Click(object sender, EventArgs e)
@@ -130,7 +124,7 @@ namespace IsaacLauncherGUI
 
         private void ModManagerShown(object sender, EventArgs e)
         {
-            _CachedMods = GetModItems();
+            _CachedMods = _modManager.Mods;
             RefreshLists();
             var firstMod = _CachedMods.FirstOrDefault(m => m.IsEnabled);
 

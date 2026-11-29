@@ -1,16 +1,18 @@
-﻿//ModManagerClass.cs
+﻿//ModManager.cs
+using System.Diagnostics.Eventing.Reader;
+using System.Text.Json.Serialization;
 
 namespace IsaacLauncherGUI
 {
     public class ModItem
     {
         public string FolderName { get; set; }
-        public string DisplayName { get; set; }
-        public string Description { get; set; }
-        public string ImagePath { get; set; }
-        public string WorkShopId { get; set; }
-        public string WorkShopLink { get; set; }
         public bool IsEnabled { get; set; } = true;
+        [JsonIgnore] public string DisplayName { get; set; }
+        [JsonIgnore] public string WorkShopId { get; set; }
+        [JsonIgnore] public string Description { get; set; }
+        [JsonIgnore] public string ImagePath { get; set; }
+        [JsonIgnore] public string WorkShopLink { get; set; }
 
         public override string ToString()
         {
@@ -18,12 +20,14 @@ namespace IsaacLauncherGUI
         }
     }
 
-    class ModManager
+    public class ModManager
     {
         public string GamePath { get; set; }
         public string ModsPath { get; set; }
         public string thumbPath { get; set; }
         public event EventHandler<ThumbnailDownloadedEventArgs> ThumbnailDownloaded;
+        private List<ModItem> _mods = new List<ModItem>();
+        public IReadOnlyList<ModItem> Mods => _mods;
 
         public ModManager(string gamePath)
         {
@@ -71,7 +75,7 @@ namespace IsaacLauncherGUI
                 ConvertWebpToPNG(filePath);
             }
 
-            List<ModItem> modItems = new List<ModItem>();
+            _mods.Clear();
             List<string> missingThumbnailIds = new List<string>();
 
             try
@@ -134,10 +138,10 @@ namespace IsaacLauncherGUI
                         WorkShopLink = string.IsNullOrEmpty(WorkshopId) ? "" : $"https://steamcommunity.com/sharedfiles/filedetails/?id={WorkshopId}",
                         IsEnabled = !File.Exists(disabledMod)
                     };
-                    modItems.Add(modItem);
+                    _mods.Add(modItem);
                 }
                 if (missingThumbnailIds.Count > 0) Task.Run(() => DownloadMissingThumbnailsAsync(missingThumbnailIds));
-                return modItems.ToArray();
+                return _mods.ToArray();
             }
             catch
             {
@@ -318,6 +322,28 @@ namespace IsaacLauncherGUI
             catch
             {
                 MessageBox.Show("Error toggling all mods. Please check your game path and permissions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        public void SetModState(ModItem mod, bool enabled)
+        {
+            if (mod.IsEnabled == enabled) return;
+            string disabledModPath = Path.Combine(ModsPath, mod.FolderName, "disable.it");
+            try
+            {
+                if (enabled)
+                {
+                    if (File.Exists(disabledModPath)) File.Delete(disabledModPath);
+                }
+                else
+                {
+                    if (!File.Exists(disabledModPath)) File.Create(disabledModPath).Dispose();
+                }
+                mod.IsEnabled = enabled;
+            }
+            catch
+            {
+                MessageBox.Show("Error setting mod state. Please check your game path and permissions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
