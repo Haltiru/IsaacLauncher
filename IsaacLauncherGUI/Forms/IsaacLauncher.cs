@@ -612,6 +612,7 @@ namespace IsaacLauncherGUI
         {
             if (_isUpdatingProfileComboBox) return;
             int selectedIndex = ProfileSelection.SelectedIndex;
+            UpdateDeleteProfileButton();
             if (selectedIndex == 0)
             {
                 _lastProfileIndex = 0;
@@ -623,7 +624,6 @@ namespace IsaacLauncherGUI
                 _lastProfileIndex = selectedIndex;
                 _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
                 ApplyProfile(_activeProfile);
-                UpdateDeleteProfileButton(); 
                 return;
             }
             else
@@ -683,10 +683,10 @@ namespace IsaacLauncherGUI
                     await PopupManager.ShowAsync(this, "PROFILE DELETE ERROR", error, "OK", null, null, SystemSounds.Hand);
                     return;
                 }
-                UpdateDeleteProfileButton();
                 _isUpdatingProfileComboBox = true;
                 ProfileSelection.Items.Remove(name);
                 ProfileSelection.SelectedIndex = 0;
+                UpdateDeleteProfileButton();
                 _isUpdatingProfileComboBox = false;
 
                 _activeProfile = null;
@@ -835,7 +835,11 @@ namespace IsaacLauncherGUI
             _loadingSettings = true;
             try { LoadSettings(); }
             finally { _loadingSettings = false; }
-            UpdateDeleteProfileButton();
+            if (ProfileSelection.SelectedIndex > 0 && ProfileSelection.SelectedIndex < ProfileSelection.Items.Count - 1)
+            {
+                _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
+                ApplyProfile(_activeProfile);
+            }
             _updateManager = new UpdateManager(_settings, this);
             UpdateUI();
         }

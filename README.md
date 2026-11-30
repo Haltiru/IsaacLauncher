@@ -2,32 +2,34 @@
 
 **A feature-rich Windows launcher for The Binding of Isaac: Repentance+.**
 
-IsaacLauncherGUI is an unofficial, fan-made Windows application that makes it easier to launch *The Binding of Isaac: Repentance+*, manage mods, back up saves, and customize how the game starts.
+IsaacLauncherGUI is an unofficial, fan-made Windows application that makes it easier to launch *The Binding of Isaac: Repentance+*, manage mods, manage profiles, back up saves, and customize how the game starts.
 
-**Latest stable version: `v0.11.2` — Stability & Quality Improvements**
+**Latest stable version: `v0.12.0` — Profile Manager**
 
 [📥 Download Latest Stable Release](https://github.com/Haltiru/IsaacLauncher/releases/latest) · [🧪 All Releases (including Betas)](https://github.com/Haltiru/IsaacLauncher/releases) · [🐛 Report a Bug](https://github.com/Haltiru/IsaacLauncher/issues) · [💡 Suggest a Feature](https://github.com/Haltiru/IsaacLauncher/issues)
 
 ---
 
-## What's New in v0.11.2
+## What's New in v0.12.0
 
-This maintenance release focuses on reliability, visual consistency, and cleaner internal architecture without changing existing features.
+This release introduces the Profile Manager, which lets you save, switch between and delete mod configurations directly from the launcher.
 
-- Fixed incorrect custom fonts in update dialogs and dynamically generated popups.
-- Popup backgrounds now render the launcher window directly instead of capturing the screen, preventing other applications from appearing in the background.
-- Corrected popup background alignment and removed unnecessary rendering delays.
-- Improved foreground activation and restoration of the launcher and Mod Manager.
-- Reworked internal update management and simplified system tray, game status, and file selection logic.
+- **Profile Manager**: Create, select and delete profiles from the launcher.
+- **Profile Creation**: Save your current mod configuration, along with your Mods, SmartStart and Repentogon settings.
+- **Profile Selection**: Switch profiles from the dropdown. The selected profile is applied immediately.
+- **Profile Deletion**: A confirmation prompt appears before a profile is removed.
+- **Last Profile Memory**: The launcher remembers the last selected profile after a restart.
+- **Mod Manager**: Mod errors are shown in a single popup instead of one per mod.
+- Migrated to .NET 10.
 
-See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.11.2) for more details.
+See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.0) for more details.
 
 ---
 
 ## 📸 Screenshots
 
-### 🎮 Launcher — Game Controls & Live Status
-![Launcher tab showing game options and live game status](docs/screenshots/launcher-tab.png)
+### 🎮 Launcher — Game Controls, Profiles & Live Status
+![Launcher tab showing game options, profile selection and live game status](docs/screenshots/launcher-tab.png)
 
 ### ⚙️ Settings — Launch Preferences
 ![Settings tab with launch mode and system tray preferences](docs/screenshots/settings-tab.png)
@@ -39,7 +41,6 @@ See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0
 ![About tab showing beta update option and project links](docs/screenshots/about-tab.png)
 
 ### 🧩 Mod Manager
-
 ![Mod Manager showing a mod thumbnail, formatted description, enabled and disabled mod lists](docs/screenshots/mod-manager.png)
 
 ---
@@ -59,12 +60,19 @@ See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0
 - **Session timer & total playtime** — Track the current session and accumulated launcher-tracked playtime.
 - **Play/Stop controls** — Monitor and stop the running game from the launcher.
 
+### 👤 Profile Manager
+
+- Create profiles that save your current mod configuration and launch options.
+- Switch between profiles from the launcher's dropdown.
+- Delete profiles you no longer need, with a confirmation prompt.
+- The launcher remembers the last selected profile between sessions.
+
 ### 🧩 Mod Manager
 
 - Browse installed mods and their descriptions.
 - Search mods by name or description.
 - View enabled and disabled mods separately.
-- Enable or disable individual mods or multiple filtered results.
+- Enable or disable individual mods, or all mods matching the current search.
 - View mod thumbnails, including downloaded thumbnails when available.
 - View formatted mod descriptions with BBCode support.
 - Open Steam Workshop pages when available.
@@ -123,7 +131,7 @@ To try prereleases, enable **Receive Beta Updates** on the **About** tab.
 | Requirement | Details |
 |---|---|
 | Operating system | Windows |
-| Framework | .NET Framework 4.8 |
+| Framework | .NET 10 (Windows Desktop) |
 | Game | The Binding of Isaac: Repentance+ |
 | Steam | Required for Steam launch mode |
 | REPENTOGON | Optional |
@@ -134,7 +142,7 @@ To try prereleases, enable **Receive Beta Updates** on the **About** tab.
 ## 🛠️ Build from Source
 
 1. Clone the repository: `git clone https://github.com/Haltiru/IsaacLauncher.git`
-2. Open `IsaacLauncherGUI.sln` in Visual Studio.
+2. Open `IsaacLauncherGUI.sln` in Visual Studio (2022 or newer, with the .NET 10 SDK installed).
 3. Restore NuGet packages.
 4. Select the **Release** configuration and build.
 
@@ -164,6 +172,12 @@ Improved update installation, recovery, configuration reliability, window positi
 - Reworked update management and simplified internal UI logic.
 - Reduced duplicated code to improve maintainability.
 
+### ✅ v0.12.0 — Profile Manager
+- Profile creation, selection and deletion from the launcher.
+- Last selected profile is remembered between sessions.
+- Unified Mod Manager error reporting.
+- Migrated to .NET 10.
+
 ### 🔧 Future v0.x Releases
 - [ ] Bug fixes and reliability improvements
 - [ ] Performance optimizations
@@ -172,7 +186,7 @@ Improved update installation, recovery, configuration reliability, window positi
 - [ ] Investigate administrator privilege requirements and request elevation only where necessary
 
 ### 🎯 v1.0.0 — Major Milestone
-- [ ] **Profile Manager** for gameplay configurations.
+- [ ] Extend the Profile Manager with further profile features.
 - [ ] Complete major bug fixes and reliability improvements.
 - [ ] Optimize and polish the application and UI.
 - [ ] Thoroughly test the finished release.
