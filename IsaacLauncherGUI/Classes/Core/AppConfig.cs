@@ -17,6 +17,7 @@ namespace IsaacLauncherGUI
         public int? OpenY { get; set; }
         public long LastSessionSeconds { get; set; } = 0;
         public long LauncherPlaytimeSeconds { get; set; } = 0;
+        public string SelectedProfile { get; set; } = "No profile selected";
         //settings
         public UpdateChannel UpdateChannel { get; set; } = UpdateChannel.Stable;
         public bool InstantLaunch { get; set; } = false;

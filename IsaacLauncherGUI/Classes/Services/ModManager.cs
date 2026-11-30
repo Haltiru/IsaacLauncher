@@ -53,8 +53,9 @@ namespace IsaacLauncherGUI
             ThumbnailDownloaded?.Invoke(this, new ThumbnailDownloadedEventArgs(workshopId, imagePath));
         }
 
-        private string[] GetInstalledMods()
+        private string[] GetInstalledMods(out string message)
         {
+            message = null;
             try
             {
                 if (!Directory.Exists(ModsPath)) Directory.CreateDirectory(ModsPath);
@@ -62,25 +63,23 @@ namespace IsaacLauncherGUI
             }
             catch
             {
-                MessageBox.Show("Error accessing the mods directory. Please check your game path and permissions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                message = "Error accessing the mods directory. Please check your game path and permissions.";
                 return new string[] { };
             }
         }
 
-        public ModItem[] SortMods()
+        public ModItem[] SortMods(out string message)
         {
+            message = null;
             NormalizeThumbnailCache();
-            foreach (string filePath in Directory.GetFiles(thumbPath, "*.webp"))
-            {
-                ConvertWebpToPNG(filePath);
-            }
-
+            foreach (string filePath in Directory.GetFiles(thumbPath, "*.webp")) ConvertWebpToPNG(filePath);
             _mods.Clear();
             List<string> missingThumbnailIds = new List<string>();
 
             try
             {
-                foreach (var mod in GetInstalledMods())
+
+                foreach (var mod in GetInstalledMods(out message))
                 {
                     string modFolderName = Path.Combine(ModsPath, mod);
                     string disabledMod = Path.Combine(modFolderName, "disable.it");
@@ -125,6 +124,7 @@ namespace IsaacLauncherGUI
                         }
                         catch
                         {
+
                         }
                     }
 
@@ -145,7 +145,7 @@ namespace IsaacLauncherGUI
             }
             catch
             {
-                MessageBox.Show("Error sorting mods. Please check your game path and permissions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                message = "Error sorting mods. Please check your game path and permissions.";
                 return new ModItem[] { };
             }
         }
@@ -275,8 +275,9 @@ namespace IsaacLauncherGUI
             }
         }
 
-        public void ToggleModState(ModItem mod)
+        public void ToggleModState(ModItem mod, out string message)
         {
+            message = null;
             string modFolderPath = Path.Combine(ModsPath, mod.FolderName);
             string disabledModPath = Path.Combine(modFolderPath, "disable.it");
             try
@@ -299,12 +300,13 @@ namespace IsaacLauncherGUI
             }
             catch
             {
-                MessageBox.Show("Error toggling mod state. Please check your game path and permissions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                message = "Error toggling mod state. Please check your game path and permissions.";
             }
         }
 
-        public void ToggleAllMods(ModItem[] mods)
+        public void ToggleAllMods(ModItem[] mods, out string message)
         {
+            message = null;
             try
             {
                 foreach (var mod in mods)
@@ -321,12 +323,13 @@ namespace IsaacLauncherGUI
             }
             catch
             {
-                MessageBox.Show("Error toggling all mods. Please check your game path and permissions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                message = "Error toggling all mods. Please check your game path and permissions.";
             }
         }
 
-        public void SetModState(ModItem mod, bool enabled)
+        public void SetModState(ModItem mod, bool enabled, out string message)
         {
+            message = null;
             if (mod.IsEnabled == enabled) return;
             string disabledModPath = Path.Combine(ModsPath, mod.FolderName, "disable.it");
             try
@@ -343,7 +346,7 @@ namespace IsaacLauncherGUI
             }
             catch
             {
-                MessageBox.Show("Error setting mod state. Please check your game path and permissions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                message = "Error setting mod state. Please check your game path and permissions.";
             }
         }
     }

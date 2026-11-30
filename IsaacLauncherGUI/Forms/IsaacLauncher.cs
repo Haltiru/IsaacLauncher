@@ -141,7 +141,7 @@ namespace IsaacLauncherGUI
             Activate();
         }
 
-        private void EnsureModManager()
+        private async void EnsureModManager()
         {
             string targetPath = portable.Checked ? Path.Combine(Application.StartupPath, "portable-saac") : pathText.Text;
 
@@ -150,7 +150,8 @@ namespace IsaacLauncherGUI
             if (needsReload)
             {
                 _modManager = new ModManager(targetPath);
-                _modManager.SortMods();
+                _modManager.SortMods(out string message);
+                if (message != null) await PopupManager.ShowAsync(this, "MOD MANAGER ERROR", message, "OK", null, null, SystemSounds.Hand);
             }
         }
 
@@ -575,7 +576,13 @@ namespace IsaacLauncherGUI
             finally { checkForUpdatesButton.Enabled = true; }
         }
 
-        private void ApplyProfile(Profile profile)
+        private void UpdateDeleteProfileButton()
+        {
+            int i = ProfileSelection.SelectedIndex;
+            deleteProfile.Visible = i > 0 && i < ProfileSelection.Items.Count - 1;
+        }
+
+        private async void ApplyProfile(Profile profile)
         {
             if (profile == null) return;
             mods.Checked = profile.ModsEnabled;
@@ -584,16 +591,21 @@ namespace IsaacLauncherGUI
             else repentogonCheckbox.Checked = false;
             EnsureModManager();
             if (_modManager == null) return;
+            string firstError = null;
             foreach (var mod in _modManager.Mods)
             {
                 var savedMod = profile.ModList.FirstOrDefault(m => string.Equals(m.FolderName, mod.FolderName, StringComparison.OrdinalIgnoreCase));
-                if (savedMod != null) _modManager.SetModState(mod, savedMod.IsEnabled);
-                else _modManager.SetModState(mod, false);
+                if (savedMod != null) {
+                    _modManager.SetModState(mod, savedMod.IsEnabled,out string message);
+                    firstError ??= message;
+                }
+                else {
+                    _modManager.SetModState(mod, false, out string message);
+                    firstError ??= message;
+                }
             }
-            if (_modManagerForm != null && !_modManagerForm.IsDisposed)
-            {
-                _modManagerForm.RefreshLists();
-            }
+            if (_modManagerForm != null && !_modManagerForm.IsDisposed) _modManagerForm.RefreshLists();
+            if (firstError != null) await PopupManager.ShowAsync(this, "MOD MANAGER ERROR", firstError, "OK", null, null, SystemSounds.Hand);
         }
 
         private void ProfileComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -611,6 +623,7 @@ namespace IsaacLauncherGUI
                 _lastProfileIndex = selectedIndex;
                 _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
                 ApplyProfile(_activeProfile);
+                UpdateDeleteProfileButton(); 
                 return;
             }
             else
@@ -653,6 +666,34 @@ namespace IsaacLauncherGUI
             }
             else await PopupManager.ShowAsync(this, "PROFILE CREATION ERROR", error, "OK", null, null, SystemSounds.Hand);
             ProfileConfig.Save(_profileManager.Profiles);
+        }
+
+        private async void DeleteProfileButton_Click(object sender, EventArgs e)
+        {
+            int index = ProfileSelection.SelectedIndex;
+            if (index <= 0 || index >= ProfileSelection.Items.Count - 1) return;
+            string name = ProfileSelection.SelectedItem.ToString();
+
+            var choice = await PopupManager.ShowAsync(this, "DELETE PROFILE?", $"Are you sure you want to delete the profile named '{name}'? This action cannot be undone.", "YES", "NO", null, SystemSounds.Exclamation);
+            if (choice == PopupUserControl.PopupChoice.Primary)
+            {
+
+                if (!_profileManager.RemoveProfile(name, out string error))
+                {
+                    await PopupManager.ShowAsync(this, "PROFILE DELETE ERROR", error, "OK", null, null, SystemSounds.Hand);
+                    return;
+                }
+                UpdateDeleteProfileButton();
+                _isUpdatingProfileComboBox = true;
+                ProfileSelection.Items.Remove(name);
+                ProfileSelection.SelectedIndex = 0;
+                _isUpdatingProfileComboBox = false;
+
+                _activeProfile = null;
+                _lastProfileIndex = 0;
+                ProfileConfig.Save(_profileManager.Profiles);
+                await PopupManager.ShowAsync(this, "PROFILE DELETED", $"The profile '{name}' has been deleted.", "OK", null, null, SystemSounds.Asterisk);
+            }
         }
 
         private void NewProfileCreate_click()
@@ -794,6 +835,7 @@ namespace IsaacLauncherGUI
             _loadingSettings = true;
             try { LoadSettings(); }
             finally { _loadingSettings = false; }
+            UpdateDeleteProfileButton();
             _updateManager = new UpdateManager(_settings, this);
             UpdateUI();
         }

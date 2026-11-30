@@ -221,13 +221,14 @@ namespace IsaacLauncherGUI
                 _gifStream = null;
             }
         }
-        private void ChangeState(object sender, EventArgs e)
+        private async void ChangeState(object sender, EventArgs e)
         {
             var mod = ((ListBox)sender).SelectedItem as ModItem;
             _selectedMod = mod;
             if (mod != null)
             {
-                _modManager.ToggleModState(mod);
+                _modManager.ToggleModState(mod, out string message);
+                if (message != null) await PopupManager.ShowAsync(this, "MOD MANAGER ERROR", message, "OK", null, null, SystemSounds.Hand);
                 RefreshLists();
             }
         }
@@ -240,20 +241,36 @@ namespace IsaacLauncherGUI
             }
         }
 
-        private void disableAll_Click(object sender, EventArgs e)
+        private async void disableAll_Click(object sender, EventArgs e)
         {
             string searchText = searchbBox.Text;
             ModItem[] search = _CachedMods.Where(m => m.IsEnabled && (m.DisplayName.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0 || m.Description.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0)).ToArray();
-            foreach (var mod in search) if (mod.IsEnabled) _modManager.ToggleModState(mod);
-            RefreshLists();
+            string firstError = null;
+            foreach (var mod in search)
+            {
+                if (!mod.IsEnabled) continue;
+                {
+                    _modManager.ToggleModState(mod, out string message);
+                    firstError ??= message; 
+                }
+            }
+            RefreshLists(); 
+            if (firstError != null) await PopupManager.ShowAsync(this, "MOD MANAGER ERROR", firstError, "OK", null, null, SystemSounds.Hand);
         }
 
-        private void enableAll_Click(object sender, EventArgs e)
+        private async void enableAll_Click(object sender, EventArgs e)
         {
             string searchText = searchbBox.Text;
             ModItem[] search = _CachedMods.Where(m => !m.IsEnabled && (m.DisplayName.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0 || m.Description.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0)).ToArray();
-            foreach (var mod in search) if (!mod.IsEnabled) _modManager.ToggleModState(mod);
+            string firstError = null;
+            foreach (var mod in search)
+            {
+                if (mod.IsEnabled)  continue;
+                _modManager.ToggleModState(mod, out string message);
+                firstError ??= message;
+            }
             RefreshLists();
+            if (firstError != null) await PopupManager.ShowAsync(this, "MOD MANAGER ERROR", firstError, "OK", null, null, SystemSounds.Hand);
         }
 
         private void SearchChanged(object sender, EventArgs e)

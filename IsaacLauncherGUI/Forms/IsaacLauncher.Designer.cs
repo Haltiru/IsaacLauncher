@@ -44,12 +44,7 @@
             launcherPage = new TabPage();
             panel1 = new Panel();
             panel2 = new Panel();
-            NewProfilePanel = new Panel();
-            ProfileNameTextBox = new TextBox();
-            createProfileButton = new Button();
-            label20 = new Label();
-            cancellProfileButton = new Button();
-            panel13 = new ReaLTaiizor.Controls.Panel();
+            deleteProfile = new Button();
             ProfileSelection = new ComboBox();
             smartStartTooltip = new PictureBox();
             repentogonToolTip = new PictureBox();
@@ -62,6 +57,12 @@
             smart = new CheckBox();
             mods = new CheckBox();
             panel3 = new Panel();
+            NewProfilePanel = new Panel();
+            ProfileNameTextBox = new TextBox();
+            createProfileButton = new Button();
+            label20 = new Label();
+            cancellProfileButton = new Button();
+            panel13 = new ReaLTaiizor.Controls.Panel();
             panel9 = new Panel();
             label26 = new Label();
             label9 = new Label();
@@ -134,12 +135,12 @@
             launcherPage.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
-            NewProfilePanel.SuspendLayout();
             ((ISupportInitialize)smartStartTooltip).BeginInit();
             ((ISupportInitialize)repentogonToolTip).BeginInit();
             ((ISupportInitialize)modsToolTip).BeginInit();
             ((ISupportInitialize)borderlessFullscreenTooltip).BeginInit();
             panel3.SuspendLayout();
+            NewProfilePanel.SuspendLayout();
             panel9.SuspendLayout();
             settingsPage.SuspendLayout();
             panel4.SuspendLayout();
@@ -287,6 +288,7 @@
             // panel2
             // 
             panel2.Controls.Add(NewProfilePanel);
+            panel2.Controls.Add(deleteProfile);
             panel2.Controls.Add(ProfileSelection);
             panel2.Controls.Add(smartStartTooltip);
             panel2.Controls.Add(repentogonToolTip);
@@ -301,66 +303,18 @@
             resources.ApplyResources(panel2, "panel2");
             panel2.Name = "panel2";
             // 
-            // NewProfilePanel
+            // deleteProfile
             // 
-            NewProfilePanel.Controls.Add(ProfileNameTextBox);
-            NewProfilePanel.Controls.Add(createProfileButton);
-            NewProfilePanel.Controls.Add(label20);
-            NewProfilePanel.Controls.Add(cancellProfileButton);
-            NewProfilePanel.Controls.Add(panel13);
-            resources.ApplyResources(NewProfilePanel, "NewProfilePanel");
-            NewProfilePanel.Name = "NewProfilePanel";
-            // 
-            // ProfileNameTextBox
-            // 
-            ProfileNameTextBox.BackColor = Color.FromArgb(109, 67, 56);
-            ProfileNameTextBox.BorderStyle = BorderStyle.None;
-            resources.ApplyResources(ProfileNameTextBox, "ProfileNameTextBox");
-            ProfileNameTextBox.ForeColor = Color.White;
-            ProfileNameTextBox.Name = "ProfileNameTextBox";
-            ProfileNameTextBox.Tag = "KeepComic";
-            ProfileNameTextBox.TextChanged += ProfileNameTextChanged;
-            ProfileNameTextBox.KeyDown += ProfileNameBox_KeyDown;
-            // 
-            // createProfileButton
-            // 
-            createProfileButton.BackColor = Color.Transparent;
-            resources.ApplyResources(createProfileButton, "createProfileButton");
-            createProfileButton.DialogResult = DialogResult.Cancel;
-            createProfileButton.FlatAppearance.BorderSize = 0;
-            createProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
-            createProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            createProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
-            createProfileButton.Name = "createProfileButton";
-            createProfileButton.UseVisualStyleBackColor = false;
-            createProfileButton.Click += createProfileButton_Click;
-            // 
-            // label20
-            // 
-            resources.ApplyResources(label20, "label20");
-            label20.ForeColor = Color.Gold;
-            label20.Name = "label20";
-            // 
-            // cancellProfileButton
-            // 
-            cancellProfileButton.BackColor = Color.Transparent;
-            resources.ApplyResources(cancellProfileButton, "cancellProfileButton");
-            cancellProfileButton.DialogResult = DialogResult.Cancel;
-            cancellProfileButton.FlatAppearance.BorderSize = 0;
-            cancellProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
-            cancellProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            cancellProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
-            cancellProfileButton.Name = "cancellProfileButton";
-            cancellProfileButton.UseVisualStyleBackColor = false;
-            cancellProfileButton.Click += cancellProfileButton_Click;
-            // 
-            // panel13
-            // 
-            panel13.BackColor = Color.FromArgb(233, 218, 223);
-            panel13.EdgeColor = Color.Transparent;
-            resources.ApplyResources(panel13, "panel13");
-            panel13.Name = "panel13";
-            panel13.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            deleteProfile.BackColor = Color.Transparent;
+            resources.ApplyResources(deleteProfile, "deleteProfile");
+            deleteProfile.DialogResult = DialogResult.Cancel;
+            deleteProfile.FlatAppearance.BorderSize = 0;
+            deleteProfile.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            deleteProfile.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            deleteProfile.ForeColor = Color.FromArgb(84, 76, 74);
+            deleteProfile.Name = "deleteProfile";
+            deleteProfile.UseVisualStyleBackColor = false;
+            deleteProfile.Click += DeleteProfileButton_Click;
             // 
             // ProfileSelection
             // 
@@ -459,6 +413,67 @@
             panel3.Controls.Add(button2);
             resources.ApplyResources(panel3, "panel3");
             panel3.Name = "panel3";
+            // 
+            // NewProfilePanel
+            // 
+            NewProfilePanel.Controls.Add(ProfileNameTextBox);
+            NewProfilePanel.Controls.Add(createProfileButton);
+            NewProfilePanel.Controls.Add(label20);
+            NewProfilePanel.Controls.Add(cancellProfileButton);
+            NewProfilePanel.Controls.Add(panel13);
+            resources.ApplyResources(NewProfilePanel, "NewProfilePanel");
+            NewProfilePanel.Name = "NewProfilePanel";
+            // 
+            // ProfileNameTextBox
+            // 
+            ProfileNameTextBox.BackColor = Color.FromArgb(109, 67, 56);
+            ProfileNameTextBox.BorderStyle = BorderStyle.None;
+            resources.ApplyResources(ProfileNameTextBox, "ProfileNameTextBox");
+            ProfileNameTextBox.ForeColor = Color.White;
+            ProfileNameTextBox.Name = "ProfileNameTextBox";
+            ProfileNameTextBox.Tag = "KeepComic";
+            ProfileNameTextBox.TextChanged += ProfileNameTextChanged;
+            ProfileNameTextBox.KeyDown += ProfileNameBox_KeyDown;
+            // 
+            // createProfileButton
+            // 
+            createProfileButton.BackColor = Color.Transparent;
+            resources.ApplyResources(createProfileButton, "createProfileButton");
+            createProfileButton.DialogResult = DialogResult.Cancel;
+            createProfileButton.FlatAppearance.BorderSize = 0;
+            createProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            createProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            createProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
+            createProfileButton.Name = "createProfileButton";
+            createProfileButton.UseVisualStyleBackColor = false;
+            createProfileButton.Click += createProfileButton_Click;
+            // 
+            // label20
+            // 
+            resources.ApplyResources(label20, "label20");
+            label20.ForeColor = Color.Gold;
+            label20.Name = "label20";
+            // 
+            // cancellProfileButton
+            // 
+            cancellProfileButton.BackColor = Color.Transparent;
+            resources.ApplyResources(cancellProfileButton, "cancellProfileButton");
+            cancellProfileButton.DialogResult = DialogResult.Cancel;
+            cancellProfileButton.FlatAppearance.BorderSize = 0;
+            cancellProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            cancellProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            cancellProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
+            cancellProfileButton.Name = "cancellProfileButton";
+            cancellProfileButton.UseVisualStyleBackColor = false;
+            cancellProfileButton.Click += cancellProfileButton_Click;
+            // 
+            // panel13
+            // 
+            panel13.BackColor = Color.FromArgb(233, 218, 223);
+            panel13.EdgeColor = Color.Transparent;
+            resources.ApplyResources(panel13, "panel13");
+            panel13.Name = "panel13";
+            panel13.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             // 
             // panel9
             // 
@@ -1053,13 +1068,13 @@
             launcherPage.PerformLayout();
             panel1.ResumeLayout(false);
             panel2.ResumeLayout(false);
-            NewProfilePanel.ResumeLayout(false);
-            NewProfilePanel.PerformLayout();
             ((ISupportInitialize)smartStartTooltip).EndInit();
             ((ISupportInitialize)repentogonToolTip).EndInit();
             ((ISupportInitialize)modsToolTip).EndInit();
             ((ISupportInitialize)borderlessFullscreenTooltip).EndInit();
             panel3.ResumeLayout(false);
+            NewProfilePanel.ResumeLayout(false);
+            NewProfilePanel.PerformLayout();
             panel9.ResumeLayout(false);
             settingsPage.ResumeLayout(false);
             panel4.ResumeLayout(false);
@@ -1184,6 +1199,7 @@
         private ReaLTaiizor.Controls.Panel panel13;
         private Button createProfileButton;
         private Button cancellProfileButton;
+        private Button deleteProfile;
     }
 }
 
