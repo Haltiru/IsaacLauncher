@@ -13,13 +13,20 @@
 
         public static void Save(IEnumerable<Profile> profiles)
         {
-            string profilePath = GetProfilePath();
-            string tempPath = profilePath + ".tmp";
-            var options = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(profiles, options);
-            File.WriteAllText(tempPath, json);
-            if (File.Exists(profilePath)) File.Replace(tempPath, profilePath, profilePath + ".bak");
-            else File.Move(tempPath, profilePath);
+            try
+            {
+                string profilePath = GetProfilePath();
+                string tempPath = profilePath + ".tmp";
+                var options = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(profiles, options);
+                File.WriteAllText(tempPath, json);
+                if (File.Exists(profilePath)) File.Replace(tempPath, profilePath, profilePath + ".bak");
+                else File.Move(tempPath, profilePath);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save profiles: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         public static List<Profile> Load()

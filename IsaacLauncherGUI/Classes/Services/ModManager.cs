@@ -316,8 +316,16 @@ namespace IsaacLauncherGUI
                     bool modState = mod.IsEnabled;
                     if (modState)
                     {
-                        if (File.Exists(disabledModPath)) File.Delete(disabledModPath);
-                        else File.Create(disabledModPath).Dispose();
+                        if (File.Exists(disabledModPath))
+                        {
+                            File.Delete(disabledModPath);
+                            mod.IsEnabled = true;
+                        }
+                        else
+                        {
+                            File.Create(disabledModPath).Dispose();
+                            mod.IsEnabled = false;
+                        }
                     }
                 }
             }

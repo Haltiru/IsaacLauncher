@@ -2,6 +2,8 @@
 {
     public class Profile
     {
+        public string Format { get; set; } = "isaaclauncher-profile";
+        public int Version { get; set; } = 1;
         public string Name { get; set; }
         public bool ModsEnabled { get; set; }
         public bool SmartStartEnabled { get; set; }

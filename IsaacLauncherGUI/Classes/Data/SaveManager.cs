@@ -28,6 +28,7 @@ namespace IsaacLauncherGUI
         public void Save(bool autoBackup = false)
         {
             string pathToSave = IsPortable ? Path.Combine(Application.StartupPath, "Backups", "Portable") : Path.Combine(Application.StartupPath, "Backups", "Steam");
+            if (!Directory.Exists(pathToSave)) Directory.CreateDirectory(pathToSave);
             if (autoBackup)
             {
                 string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmssfff");

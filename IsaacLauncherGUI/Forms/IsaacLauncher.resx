@@ -11160,7 +11160,7 @@
     <value>4</value>
   </data>
   <data name="NewProfilePanel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 218</value>
+    <value>18, 220</value>
   </data>
   <data name="NewProfilePanel.Size" type="System.Drawing.Size, System.Drawing">
     <value>338, 137</value>
@@ -11182,6 +11182,85 @@
   </data>
   <data name="&gt;&gt;NewProfilePanel.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="exportButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        AAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="exportButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="exportButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="exportButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 20.25pt</value>
+  </data>
+  <data name="exportButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="exportButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>293, 230</value>
+  </data>
+  <data name="exportButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>50, 40</value>
+  </data>
+  <data name="exportButton.TabIndex" type="System.Int32, mscorlib">
+    <value>36</value>
+  </data>
+  <data name="exportButton.Text" xml:space="preserve">
+    <value>📤</value>
+  </data>
+  <data name="&gt;&gt;exportButton.Name" xml:space="preserve">
+    <value>exportButton</value>
+  </data>
+  <data name="&gt;&gt;exportButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;exportButton.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;exportButton.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
   <data name="deleteProfile.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -11239,10 +11318,10 @@
     <value>NoControl</value>
   </data>
   <data name="deleteProfile.Location" type="System.Drawing.Point, System.Drawing">
-    <value>286, 269</value>
+    <value>293, 278</value>
   </data>
   <data name="deleteProfile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>55, 37</value>
+    <value>50, 40</value>
   </data>
   <data name="deleteProfile.TabIndex" type="System.Int32, mscorlib">
     <value>35</value>
@@ -11260,13 +11339,13 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;deleteProfile.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="ProfileSelection.Font" type="System.Drawing.Font, System.Drawing">
     <value>Comic Sans MS, 10pt</value>
   </data>
   <data name="ProfileSelection.Location" type="System.Drawing.Point, System.Drawing">
-    <value>75, 227</value>
+    <value>75, 240</value>
   </data>
   <data name="ProfileSelection.Size" type="System.Drawing.Size, System.Drawing">
     <value>200, 26</value>
@@ -11284,7 +11363,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;ProfileSelection.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="smartStartTooltip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
@@ -11311,7 +11390,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;smartStartTooltip.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="repentogonToolTip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
@@ -11338,7 +11417,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;repentogonToolTip.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="modsToolTip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
@@ -11365,7 +11444,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;modsToolTip.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="label3.Font" type="System.Drawing.Font, System.Drawing">
     <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
@@ -11398,7 +11477,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="borderlessFullscreenTooltip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
@@ -11425,7 +11504,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;borderlessFullscreenTooltip.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="playButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -11483,7 +11562,7 @@
     <value>NoControl</value>
   </data>
   <data name="playButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>75, 264</value>
+    <value>75, 274</value>
   </data>
   <data name="playButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>200, 44</value>
@@ -11504,7 +11583,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;playButton.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <data name="borderless.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -11543,7 +11622,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;borderless.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="repentogonCheckbox.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -11582,7 +11661,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;repentogonCheckbox.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <data name="smart.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -11621,7 +11700,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;smart.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>12</value>
   </data>
   <data name="mods.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -11663,7 +11742,7 @@
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;mods.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>13</value>
   </data>
   <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
     <value>31, 46</value>
@@ -20244,150 +20323,38 @@
   <data name="toolsPage.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Stretch</value>
   </data>
-  <data name="backupBeforePlayToolip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
+  <data name="label2.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
   </data>
-  <data name="backupBeforePlayToolip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="label2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="backupBeforePlayToolip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>310, 214</value>
+  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-3, -3</value>
   </data>
-  <data name="backupBeforePlayToolip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 20</value>
+  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>385, 39</value>
   </data>
-  <data name="backupBeforePlayToolip.TabIndex" type="System.Int32, mscorlib">
-    <value>22</value>
+  <data name="label2.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
   </data>
-  <data name="&gt;&gt;backupBeforePlayToolip.Name" xml:space="preserve">
-    <value>backupBeforePlayToolip</value>
+  <data name="label2.Text" xml:space="preserve">
+    <value>save manager</value>
   </data>
-  <data name="&gt;&gt;backupBeforePlayToolip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="label2.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
   </data>
-  <data name="&gt;&gt;backupBeforePlayToolip.Parent" xml:space="preserve">
-    <value>panel6</value>
+  <data name="&gt;&gt;label2.Name" xml:space="preserve">
+    <value>label2</value>
   </data>
-  <data name="&gt;&gt;backupBeforePlayToolip.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+    <value>panel5</value>
+  </data>
+  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>None</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 18pt</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>56, 215</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
-    <value>No</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.Size" type="System.Drawing.Size, System.Drawing">
-    <value>300, 42</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
-  </data>
-  <data name="backupBeforePlayCheckbox.Text" xml:space="preserve">
-    <value>Backup Before play</value>
-  </data>
-  <data name="&gt;&gt;backupBeforePlayCheckbox.Name" xml:space="preserve">
-    <value>backupBeforePlayCheckbox</value>
-  </data>
-  <data name="&gt;&gt;backupBeforePlayCheckbox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;backupBeforePlayCheckbox.Parent" xml:space="preserve">
-    <value>panel6</value>
-  </data>
-  <data name="&gt;&gt;backupBeforePlayCheckbox.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="button1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        AAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="button1.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Stretch</value>
-  </data>
-  <data name="button1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="button1.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 20pt</value>
-  </data>
-  <data name="button1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="button1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>56, 138</value>
-  </data>
-  <data name="button1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>300, 53</value>
-  </data>
-  <data name="button1.TabIndex" type="System.Int32, mscorlib">
-    <value>20</value>
-  </data>
-  <data name="button1.Text" xml:space="preserve">
-    <value>open backup folder</value>
-  </data>
-  <data name="&gt;&gt;button1.Name" xml:space="preserve">
-    <value>button1</value>
-  </data>
-  <data name="&gt;&gt;button1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;button1.Parent" xml:space="preserve">
-    <value>panel6</value>
-  </data>
-  <data name="&gt;&gt;button1.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <data name="backupButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -20445,7 +20412,7 @@
     <value>NoControl</value>
   </data>
   <data name="backupButton.Location" type="System.Drawing.Point, System.Drawing">
-    <value>56, 62</value>
+    <value>40, 123</value>
   </data>
   <data name="backupButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>300, 53</value>
@@ -20463,43 +20430,309 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;backupButton.Parent" xml:space="preserve">
-    <value>panel6</value>
+    <value>panel5</value>
   </data>
   <data name="&gt;&gt;backupButton.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>1</value>
   </data>
-  <data name="label2.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
+  <data name="backupBeforePlayToolip.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
   </data>
-  <data name="label2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="backupBeforePlayToolip.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>-5, 0</value>
+  <data name="backupBeforePlayToolip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>288, 182</value>
   </data>
-  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>390, 39</value>
+  <data name="backupBeforePlayToolip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>15, 20</value>
   </data>
-  <data name="label2.TabIndex" type="System.Int32, mscorlib">
+  <data name="backupBeforePlayToolip.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayToolip.Name" xml:space="preserve">
+    <value>backupBeforePlayToolip</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayToolip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayToolip.Parent" xml:space="preserve">
+    <value>panel5</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayToolip.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="button1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        AAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="button1.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="button1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="button1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 20pt</value>
+  </data>
+  <data name="button1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="button1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>40, 64</value>
+  </data>
+  <data name="button1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>300, 53</value>
+  </data>
+  <data name="button1.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="button1.Text" xml:space="preserve">
+    <value>open backup folder</value>
+  </data>
+  <data name="&gt;&gt;button1.Name" xml:space="preserve">
+    <value>button1</value>
+  </data>
+  <data name="&gt;&gt;button1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button1.Parent" xml:space="preserve">
+    <value>panel5</value>
+  </data>
+  <data name="&gt;&gt;button1.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.CheckAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 18pt</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.Location" type="System.Drawing.Point, System.Drawing">
+    <value>40, 184</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.Size" type="System.Drawing.Size, System.Drawing">
+    <value>300, 42</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="backupBeforePlayCheckbox.Text" xml:space="preserve">
+    <value>Backup Before play</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayCheckbox.Name" xml:space="preserve">
+    <value>backupBeforePlayCheckbox</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayCheckbox.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayCheckbox.Parent" xml:space="preserve">
+    <value>panel5</value>
+  </data>
+  <data name="&gt;&gt;backupBeforePlayCheckbox.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="panel5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>31, 41</value>
+  </data>
+  <data name="panel5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>382, 301</value>
+  </data>
+  <data name="panel5.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="&gt;&gt;panel5.Name" xml:space="preserve">
+    <value>panel5</value>
+  </data>
+  <data name="&gt;&gt;panel5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel5.Parent" xml:space="preserve">
+    <value>toolsPage</value>
+  </data>
+  <data name="&gt;&gt;panel5.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label21.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
+  </data>
+  <data name="label21.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label21.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, -3</value>
+  </data>
+  <data name="label21.Size" type="System.Drawing.Size, System.Drawing">
+    <value>368, 39</value>
+  </data>
+  <data name="label21.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
   </data>
-  <data name="label2.Text" xml:space="preserve">
-    <value>save manager</value>
+  <data name="label21.Text" xml:space="preserve">
+    <value>profile manager</value>
   </data>
-  <data name="label2.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="label21.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
   </data>
-  <data name="&gt;&gt;label2.Name" xml:space="preserve">
-    <value>label2</value>
+  <data name="&gt;&gt;label21.Name" xml:space="preserve">
+    <value>label21</value>
   </data>
-  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+  <data name="&gt;&gt;label21.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+  <data name="&gt;&gt;label21.Parent" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;label21.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="importButton.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        AAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="importButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="importButton.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="importButton.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Upheaval TT (BRK), 20pt</value>
+  </data>
+  <data name="importButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="importButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>32, 61</value>
+  </data>
+  <data name="importButton.Size" type="System.Drawing.Size, System.Drawing">
+    <value>300, 53</value>
+  </data>
+  <data name="importButton.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="importButton.Text" xml:space="preserve">
+    <value>Import profile</value>
+  </data>
+  <data name="&gt;&gt;importButton.Name" xml:space="preserve">
+    <value>importButton</value>
+  </data>
+  <data name="&gt;&gt;importButton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;importButton.Parent" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;importButton.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="panel14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>391, 22</value>
+  </data>
+  <data name="panel14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>365, 173</value>
+  </data>
+  <data name="panel14.TabIndex" type="System.Int32, mscorlib">
+    <value>24</value>
+  </data>
+  <data name="&gt;&gt;panel14.Name" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;panel14.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel14.Parent" xml:space="preserve">
     <value>panel6</value>
   </data>
-  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
-    <value>4</value>
+  <data name="&gt;&gt;panel14.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="portableCreate.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -20557,7 +20790,7 @@
     <value>NoControl</value>
   </data>
   <data name="portableCreate.Location" type="System.Drawing.Point, System.Drawing">
-    <value>444, 58</value>
+    <value>444, 274</value>
   </data>
   <data name="portableCreate.Size" type="System.Drawing.Size, System.Drawing">
     <value>259, 53</value>
@@ -20578,7 +20811,7 @@
     <value>panel6</value>
   </data>
   <data name="&gt;&gt;portableCreate.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>1</value>
   </data>
   <data name="label6.Font" type="System.Drawing.Font, System.Drawing">
     <value>Upheaval TT (BRK), 21.75pt, style=Underline</value>
@@ -20587,7 +20820,7 @@
     <value>NoControl</value>
   </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>391, 0</value>
+    <value>391, 228</value>
   </data>
   <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
     <value>365, 39</value>
@@ -20611,7 +20844,7 @@
     <value>panel6</value>
   </data>
   <data name="&gt;&gt;label6.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>2</value>
   </data>
   <data name="panel6.Location" type="System.Drawing.Point, System.Drawing">
     <value>28, 22</value>
@@ -20632,7 +20865,7 @@
     <value>toolsPage</value>
   </data>
   <data name="&gt;&gt;panel6.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="label5.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -20668,7 +20901,7 @@
     <value>toolsPage</value>
   </data>
   <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="toolsPage.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 5</value>

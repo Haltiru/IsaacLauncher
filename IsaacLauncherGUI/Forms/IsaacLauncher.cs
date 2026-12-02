@@ -155,6 +155,14 @@ namespace IsaacLauncherGUI
             }
         }
 
+        private string GetUniqueProfileName(string baseName)
+        {
+            if (_profileManager.GetProfile(baseName) == null) return baseName;
+
+            int n = 2;
+            while (_profileManager.GetProfile($"{baseName} ({n})") != null) n++;
+            return $"{baseName} ({n})";
+        }
         private void SessionTimer_Tick(object sender, EventArgs e)
         {
             PlaytimeTracker.UpdateSessionTime(_sessionStopwatch, sessionTime);
@@ -576,10 +584,11 @@ namespace IsaacLauncherGUI
             finally { checkForUpdatesButton.Enabled = true; }
         }
 
-        private void UpdateDeleteProfileButton()
+        private void UpdateProfileButtons()
         {
             int i = ProfileSelection.SelectedIndex;
             deleteProfile.Visible = i > 0 && i < ProfileSelection.Items.Count - 1;
+            exportButton.Visible = i > 0 && i < ProfileSelection.Items.Count - 1;
         }
 
         private async void ApplyProfile(Profile profile)
@@ -595,11 +604,13 @@ namespace IsaacLauncherGUI
             foreach (var mod in _modManager.Mods)
             {
                 var savedMod = profile.ModList.FirstOrDefault(m => string.Equals(m.FolderName, mod.FolderName, StringComparison.OrdinalIgnoreCase));
-                if (savedMod != null) {
-                    _modManager.SetModState(mod, savedMod.IsEnabled,out string message);
+                if (savedMod != null)
+                {
+                    _modManager.SetModState(mod, savedMod.IsEnabled, out string message);
                     firstError ??= message;
                 }
-                else {
+                else
+                {
                     _modManager.SetModState(mod, false, out string message);
                     firstError ??= message;
                 }
@@ -612,7 +623,7 @@ namespace IsaacLauncherGUI
         {
             if (_isUpdatingProfileComboBox) return;
             int selectedIndex = ProfileSelection.SelectedIndex;
-            UpdateDeleteProfileButton();
+            UpdateProfileButtons();
             if (selectedIndex == 0)
             {
                 _lastProfileIndex = 0;
@@ -665,6 +676,7 @@ namespace IsaacLauncherGUI
                 _lastProfileIndex = insertIndex;
             }
             else await PopupManager.ShowAsync(this, "PROFILE CREATION ERROR", error, "OK", null, null, SystemSounds.Hand);
+            UpdateProfileButtons();
             ProfileConfig.Save(_profileManager.Profiles);
         }
 
@@ -686,13 +698,12 @@ namespace IsaacLauncherGUI
                 _isUpdatingProfileComboBox = true;
                 ProfileSelection.Items.Remove(name);
                 ProfileSelection.SelectedIndex = 0;
-                UpdateDeleteProfileButton();
+                UpdateProfileButtons();
                 _isUpdatingProfileComboBox = false;
 
                 _activeProfile = null;
                 _lastProfileIndex = 0;
                 ProfileConfig.Save(_profileManager.Profiles);
-                await PopupManager.ShowAsync(this, "PROFILE DELETED", $"The profile '{name}' has been deleted.", "OK", null, null, SystemSounds.Asterisk);
             }
         }
 
@@ -723,6 +734,70 @@ namespace IsaacLauncherGUI
                 cancellProfileButton_Click(sender, e);
             }
         }
+
+        private static string SanitizeFileName(string name)
+        {
+            foreach (char c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
+            return name;
+        }
+        private async void ExportButton_Clicked(object sender, EventArgs e)
+        {
+            var profile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
+            if (profile == null) return;
+
+            using var dialog = new SaveFileDialog
+            {
+                Filter = "IsaacLauncher profile (*.json)|*.json",
+                FileName = SanitizeFileName(profile.Name) + ".json"
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+
+            if (!ProfileExchange.Export(profile, dialog.FileName, out string error))
+            {
+                await PopupManager.ShowAsync(this, "EXPORT ERROR", error, "OK", null, null, SystemSounds.Hand);
+                return;
+            }
+        }
+
+        private async void ImportButton_Clicked(object sender, EventArgs e)
+        {
+            using var dialog = new OpenFileDialog
+            {
+                Filter = "IsaacLauncher profile (*.json)|*.json"
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+            if (!ProfileExchange.Import(dialog.FileName, out Profile importedProfile, out string error))
+            {
+                await PopupManager.ShowAsync(this, "IMPORT ERROR", error, "OK", null, null, SystemSounds.Hand);
+                return;
+            }
+            importedProfile.Name = GetUniqueProfileName(importedProfile.Name);
+            if (!_profileManager.AddProfile(importedProfile, out error))
+            {
+                await PopupManager.ShowAsync(this, "IMPORT ERROR", error, "OK", null, null, SystemSounds.Hand);
+                return;
+            }
+
+            int insertIndex = ProfileSelection.Items.Count - 1;
+            ProfileSelection.Items.Insert(insertIndex, importedProfile.Name);
+
+            _isUpdatingProfileComboBox = true;
+            ProfileSelection.SelectedIndex = insertIndex;
+            _isUpdatingProfileComboBox = false;
+            _lastProfileIndex = insertIndex;
+            _activeProfile = importedProfile;
+            
+            ProfileConfig.Save(_profileManager.Profiles);
+
+            EnsureModManager();
+            ApplyProfile(_activeProfile);
+            UpdateProfileButtons();
+
+            int missing = _modManager == null ? 0 : importedProfile.ModList.Count(m => !_modManager.Mods.Any(x => string.Equals(x.FolderName, m.FolderName, StringComparison.OrdinalIgnoreCase)));
+            if (missing > 0) await PopupManager.ShowAsync(this, "MISSING MODS", $"{missing} mod from this profile is not installed.", "OK", null, null, SystemSounds.Exclamation);
+            if (missing == 0 && importedProfile.ModList.Count > 0) await PopupManager.ShowAsync(this, "IMPORT COMPLETE", "The profile has been imported successfully!", "OK", null, null, SystemSounds.Asterisk);
+        }
+        
 
         private async void betaUpdatesCheckBox_CheckedChanged(object sender, EventArgs e)
         {
@@ -840,6 +915,7 @@ namespace IsaacLauncherGUI
                 _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
                 ApplyProfile(_activeProfile);
             }
+            UpdateProfileButtons();
             _updateManager = new UpdateManager(_settings, this);
             UpdateUI();
         }

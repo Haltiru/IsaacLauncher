@@ -12,6 +12,11 @@ public class ProfileManager
             error = $"Parameter {nameof(profile)} cannot be null.";
             return false;
         }
+        if (string.IsNullOrWhiteSpace(profile.Name))
+        {
+            error = "Profile name cannot be null or empty.";
+            return false;
+        }
         if (profiles.Any(p => string.Equals(p.Name, profile.Name, StringComparison.OrdinalIgnoreCase)))
         {
             error = $"A profile with the name '{profile.Name}' already exists.";
