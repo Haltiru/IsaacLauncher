@@ -890,26 +890,51 @@ namespace IsaacLauncherGUI
         }
 
 
+
         private async void streakReminderCheckbox_CheckedChanged(object sender, EventArgs e)
         {
             if (_loadingSettings || _settings == null) return;
 
             bool enabled = streakReminderCheckbox.Checked;
+            bool previousValue = _settings.StreakReminder;
+
             streakReminderCheckbox.Enabled = false;
 
-            (bool ok, string error) = await Task.Run(() =>
+            try
             {
-                bool result = ReminderScheduler.Apply(enabled, out string err);
-                return (result, err);
-            });
+                (bool ok, string error) = await Task.Run(() =>
+                {
+                    bool result = ReminderScheduler.Apply(enabled, out string err);
+                    return (result, err);
+                });
 
-            streakReminderCheckbox.Enabled = true;
+                if (!ok)
+                {
+                    _loadingSettings = true;
+                    streakReminderCheckbox.Checked = previousValue;
+                    _loadingSettings = false;
 
-            if (!ok)
+                    await PopupManager.ShowAsync(this,"ERROR",$"Failed to update streak reminder: {error}","OK",null,null,SystemSounds.Hand);
+                    return;
+                }
+
+                _settings.StreakReminder = enabled;
+                AppConfig.Save(_settings);
+            }
+            catch (Exception ex)
             {
-                await PopupManager.ShowAsync(this, "ERROR", $"Failed to update streak reminder: {error}", "OK", null, null, SystemSounds.Hand);
+                _loadingSettings = true;
+                streakReminderCheckbox.Checked = previousValue;
+                _loadingSettings = false;
+
+                await PopupManager.ShowAsync(this,"ERROR",$"Failed to update streak reminder: {ex.Message}","OK",null,null,SystemSounds.Hand);
+            }
+            finally
+            {
+                streakReminderCheckbox.Enabled = true;
             }
         }
+
 
         public void ShowMainWindow()
         {

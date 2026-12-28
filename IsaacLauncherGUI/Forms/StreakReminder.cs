@@ -73,7 +73,7 @@ namespace IsaacLauncherGUI
 
                 if (error == null)
                 {
-                    GameStartupResult result = await GameStartupMonitor.WaitForGameStartupAsync(settings.RepentogonChecked);
+                    GameStartupResult result = await GameStartupMonitor.WaitForGameStartupAsync(launcher.IsRepentogonEnabled);
                     isaac = result.Process;
                     if (isaac != null && settings.Borderless)
                     {
