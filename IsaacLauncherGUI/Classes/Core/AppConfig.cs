@@ -32,6 +32,7 @@ namespace IsaacLauncherGUI
         public string LastUpdateCheck { get; set; } = string.Empty;
         public int DailyStreak { get; set; } = 0;
         public int Streak { get; set; } = 0;
+        public bool StreakReminder { get; set; } = false;
         //tools
         public bool AutoBackupBeforePlay { get; set; } = false;
         //about
@@ -64,14 +65,8 @@ namespace IsaacLauncherGUI
             string json = JsonSerializer.Serialize(settings, options);
 
             File.WriteAllText(tempPath, json);
-            if (File.Exists(filePath))
-            {
-                File.Replace(tempPath, filePath, filePath + ".bak");
-            }
-            else
-            {
-                File.Move(tempPath, filePath);
-            }
+            if (File.Exists(filePath)) File.Replace(tempPath, filePath, filePath + ".bak");
+            else File.Move(tempPath, filePath);
         }
 
         public static AppSettings Load()

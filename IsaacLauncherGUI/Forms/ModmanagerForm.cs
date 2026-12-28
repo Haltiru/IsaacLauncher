@@ -235,9 +235,13 @@ namespace IsaacLauncherGUI
 
         private void WorkshopButton_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(_selectedMod.WorkShopLink))
+            if (!string.IsNullOrWhiteSpace(_selectedMod.WorkShopLink))
             {
-                Process.Start(_selectedMod.WorkShopLink);
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = _selectedMod.WorkShopLink,
+                    UseShellExecute = true
+                });
             }
         }
 

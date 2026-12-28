@@ -4,25 +4,21 @@
 
 IsaacLauncherGUI is an unofficial, fan-made Windows application that makes it easier to launch *The Binding of Isaac: Repentance+*, manage mods, manage profiles, back up saves, and customize how the game starts.
 
-**Latest stable version: `v0.12.0` — Profile Manager**
+**Latest stable version: `v0.12.1` — Profile Export & Import**
 
 [📥 Download Latest Stable Release](https://github.com/Haltiru/IsaacLauncher/releases/latest) · [🧪 All Releases (including Betas)](https://github.com/Haltiru/IsaacLauncher/releases) · [🐛 Report a Bug](https://github.com/Haltiru/IsaacLauncher/issues) · [💡 Suggest a Feature](https://github.com/Haltiru/IsaacLauncher/issues)
 
 ---
 
-## What's New in v0.12.0
+## What's New in v0.12.1
 
-This release introduces the Profile Manager, which lets you save, switch between and delete mod configurations directly from the launcher.
+This release introduces Profile Export & Import, allowing users to back up their profiles and transfer them between installations. It also includes several bug fixes and reliability improvements.
 
-- **Profile Manager**: Create, select and delete profiles from the launcher.
-- **Profile Creation**: Save your current mod configuration, along with your Mods, SmartStart and Repentogon settings.
-- **Profile Selection**: Switch profiles from the dropdown. The selected profile is applied immediately.
-- **Profile Deletion**: A confirmation prompt appears before a profile is removed.
-- **Last Profile Memory**: The launcher remembers the last selected profile after a restart.
-- **Mod Manager**: Mod errors are shown in a single popup instead of one per mod.
-- Migrated to .NET 10.
+- **Profile Export:** Export saved profiles to files for backup or sharing.
+- **Profile Import:** Import previously exported profiles into IsaacLauncher.
+- Various bug fixes and reliability improvements.
 
-See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.0) for more details.
+See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.1) for more details.
 
 ---
 
@@ -65,6 +61,8 @@ See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0
 - Create profiles that save your current mod configuration and launch options.
 - Switch between profiles from the launcher's dropdown.
 - Delete profiles you no longer need, with a confirmation prompt.
+- Export profiles to files for backup or sharing.
+- Import previously exported profiles.
 - The launcher remembers the last selected profile between sessions.
 
 ### 🧩 Mod Manager
@@ -92,7 +90,7 @@ See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0
 
 > [!IMPORTANT]
 > Creating new portable game copies is **not included in public releases**. IsaacLauncherGUI does **not** include or distribute game files.
->
+
 > **Ghost Mode:** Cleanup may remove temporary `options.ini`, logs, and `save_backups` from newly created Isaac folders. Back up anything important before enabling it. Existing Isaac folders are not targeted.
 
 ### ⚙️ Convenience & Customization
@@ -178,15 +176,21 @@ Improved update installation, recovery, configuration reliability, window positi
 - Unified Mod Manager error reporting.
 - Migrated to .NET 10.
 
+### ✅ v0.12.1 — Profile Export & Import
+- Export profiles to files for backup and sharing.
+- Import previously exported profiles.
+- Bug fixes and reliability improvements.
+
 ### 🔧 Future v0.x Releases
 - [ ] Bug fixes and reliability improvements
 - [ ] Performance optimizations
 - [ ] UI/UX polishing
 - [ ] Quality-of-life features
+- [ ] Further Profile Manager improvements
 - [ ] Investigate administrator privilege requirements and request elevation only where necessary
 
 ### 🎯 v1.0.0 — Major Milestone
-- [ ] Extend the Profile Manager with further profile features.
+- [ ] Complete the Profile Manager with further profile features.
 - [ ] Complete major bug fixes and reliability improvements.
 - [ ] Optimize and polish the application and UI.
 - [ ] Thoroughly test the finished release.

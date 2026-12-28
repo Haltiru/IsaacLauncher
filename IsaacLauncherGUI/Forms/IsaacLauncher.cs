@@ -1,4 +1,5 @@
 ﻿//Form1.cs
+using IsaacLauncherGUI.Properties;
 using System.Runtime.InteropServices;
 using static IsaacLauncherGUI.Launcher;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -184,7 +185,8 @@ namespace IsaacLauncherGUI
                 { repentogonToolTip, "If checked the launcher will try to start the Repentogon launcher." },
                 { repentogonPathToolTip, "The path to the Repentogon Launcher exe." },
                 { gamePathToolTip, "The path to the Isaac game folder. The folder must contain the isaac-ng.exe file." },
-                {backupBeforePlayToolip, "If checked the launcher will backup your saves before starting the game." }
+                {backupBeforePlayToolip, "If checked the launcher will backup your saves before starting the game." },
+                {StreakReminderToolTip, "If checked the launcher will remind you to launch Isaac if you haven't launched it today yet."  }
             };
 
             UIHelper.SetToolTips(mainToolTip, tooltips);
@@ -308,11 +310,62 @@ namespace IsaacLauncherGUI
             if (_currentGameStatus == GameStatus.Stopped && _settings != null && !_loadingSettings) UpdateGameInfo();
         }
 
+        public async Task UpdateDailyRunStreak(List<int> changes)
+        {
+            int changedCount = changes.Count(x => x > -1);
+
+            if (changedCount == 0) return;
+            if (changedCount == 1)
+            {
+
+                int change = -1;
+                foreach (var item in changes) if (item > -1) change = item;
+
+                label9.Text = Convert.ToString(change);
+
+                _settings.LastDailyRun = DateTime.UtcNow.ToString("o");
+                AppConfig.Save(_settings);
+            }
+            if (changedCount > 1) 
+            {
+                PopupUserControl.PopupChoice choice = await PopupManager.ShowAsync(
+                 this,
+                 "MULTIPLE DAILY RUNS DETECTED",
+                 "Multiple save files have recorded a Daily Run. Which save file would you like to track for the Dedication achievement?",
+                 changes[0] > -1 ? $"SAVE 1 {changes[0]}/31" : null,
+                 changes[1] > -1 ? $"SAVE 2 {changes[1]}/31" : null,
+                 changes[2] > -1 ? $"SAVE 3 {changes[2]}/31" : null,
+                 SystemSounds.Question
+             );
+
+                switch (choice)
+                {
+                    case PopupUserControl.PopupChoice.Primary:
+                        // SAVE 1
+                        label9.Text = Convert.ToString(changes[0]);
+                        break;
+
+                    case PopupUserControl.PopupChoice.Secondary:
+                        // SAVE 2
+                        label9.Text = Convert.ToString(changes[1]);
+                        break;
+
+                    case PopupUserControl.PopupChoice.Tertiary:
+                        // SAVE 3
+                        label9.Text = Convert.ToString(changes[2]);
+                        break;
+                }
+
+                _settings.LastDailyRun = DateTime.UtcNow.ToString("o");
+                AppConfig.Save(_settings);
+            }
+        }
+
         public async Task<string> FindIsaac(bool enableFullscreen, Launcher launcher, bool ghostMode)
         {
             bool hasExited = false;
             bool isPortable = launcher.CurrentMode == LaunchMode.Portable;
-
+            Dictionary<string, int> before = new Dictionary<string, int>();
             try
             {
                 // 1. Várjuk meg, hogy a játék és a Repentogon elinduljon
@@ -327,6 +380,7 @@ namespace IsaacLauncherGUI
                 }
 
                 StartupLog.Write($"Isaac detected successfully | PID={Isaac.Id}");
+                before = DailyRunTracker.GetSaveSnapshot();
 
 
                 // Most már biztonságosan méretezzük a futó ablakot
@@ -375,6 +429,9 @@ namespace IsaacLauncherGUI
                 StartupLog.Write($"Game monitoring finished | GameExited={hasExited}");
                 SetPlayButtonState(PlayButtonState.Play);
                 SetGameStatus(GameStatus.Stopped);
+
+                List<int> dailyRunChange = new List<int>();
+                if (hasExited) dailyRunChange = DailyRunTracker.CompareSnapshots(before);
 
                 // Ha a játék bezárult, és a Ghost Mode be van kapcsolva, próbáljuk meg kitakarítani a My Games mappát
                 bool cleanupResult = GameCleanupManager.TryCleanup(hasExited, ghostMode, isPortable, launcher);
@@ -677,7 +734,8 @@ namespace IsaacLauncherGUI
             }
             else await PopupManager.ShowAsync(this, "PROFILE CREATION ERROR", error, "OK", null, null, SystemSounds.Hand);
             UpdateProfileButtons();
-            ProfileConfig.Save(_profileManager.Profiles);
+            ProfileConfig.Save(_profileManager.Profiles, out string message);
+            if (message != null) await PopupManager.ShowAsync(this, "PROFILE SAVE ERROR", message, "OK", null, null, SystemSounds.Hand);
         }
 
         private async void DeleteProfileButton_Click(object sender, EventArgs e)
@@ -703,7 +761,8 @@ namespace IsaacLauncherGUI
 
                 _activeProfile = null;
                 _lastProfileIndex = 0;
-                ProfileConfig.Save(_profileManager.Profiles);
+                ProfileConfig.Save(_profileManager.Profiles, out string message);
+                if (message != null) await PopupManager.ShowAsync(this, "PROFILE SAVE ERROR", message, "OK", null, null, SystemSounds.Hand);
             }
         }
 
@@ -786,8 +845,11 @@ namespace IsaacLauncherGUI
             _isUpdatingProfileComboBox = false;
             _lastProfileIndex = insertIndex;
             _activeProfile = importedProfile;
-            
-            ProfileConfig.Save(_profileManager.Profiles);
+
+            ProfileConfig.Save(_profileManager.Profiles, out string message);
+            if (message != null) await PopupManager.ShowAsync(this, "PROFILE SAVE ERROR", message, "OK", null, null, SystemSounds.Hand);
+            else await PopupManager.ShowAsync(this, "PROFILE SAVED", "The imported profile has been saved successfully!", "OK", null, null, SystemSounds.Asterisk);
+
 
             EnsureModManager();
             ApplyProfile(_activeProfile);
@@ -797,7 +859,7 @@ namespace IsaacLauncherGUI
             if (missing > 0) await PopupManager.ShowAsync(this, "MISSING MODS", $"{missing} mod from this profile is not installed.", "OK", null, null, SystemSounds.Exclamation);
             if (missing == 0 && importedProfile.ModList.Count > 0) await PopupManager.ShowAsync(this, "IMPORT COMPLETE", "The profile has been imported successfully!", "OK", null, null, SystemSounds.Asterisk);
         }
-        
+
 
         private async void betaUpdatesCheckBox_CheckedChanged(object sender, EventArgs e)
         {
@@ -821,6 +883,28 @@ namespace IsaacLauncherGUI
 
             try { await _updateManager.CheckForUpdateAsync(true); }
             finally { BetaReleaseCheckbox.Enabled = true; }
+        }
+
+
+        private async void streakReminderCheckbox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (_loadingSettings || _settings == null) return;
+
+            bool enabled = streakReminderCheckbox.Checked;
+            streakReminderCheckbox.Enabled = false;
+
+            (bool ok, string error) = await Task.Run(() =>
+            {
+                bool result = ReminderScheduler.Apply(enabled, out string err);
+                return (result, err);
+            });
+
+            streakReminderCheckbox.Enabled = true;
+
+            if (!ok)
+            {
+                await PopupManager.ShowAsync(this, "ERROR", $"Failed to update streak reminder: {error}", "OK", null, null, SystemSounds.Hand);
+            }
         }
 
         public void ShowMainWindow()
@@ -918,6 +1002,7 @@ namespace IsaacLauncherGUI
             UpdateProfileButtons();
             _updateManager = new UpdateManager(_settings, this);
             UpdateUI();
+            UpdateDailyRunStreak(new List<int> { 5, 12, 20 });
         }
     }
 }

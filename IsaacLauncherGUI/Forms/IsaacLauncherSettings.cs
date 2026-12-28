@@ -19,6 +19,7 @@
             _settings.RepentogonPath = repentogonPathText.Text;
             _settings.AutoBackupBeforePlay = backupBeforePlayCheckbox.Checked;
             _settings.SelectedProfile = (_lastProfileIndex > 0 && _lastProfileIndex < ProfileSelection.Items.Count - 1)? ProfileSelection.Items[_lastProfileIndex].ToString() : "No profile selected";
+            _settings.StreakReminder = streakReminderCheckbox.Checked;
             WindowPositionManager.SaveWindowPosition(this, _settings);
 
             AppConfig.Save(_settings);
@@ -49,6 +50,7 @@
             _isUpdatingProfileComboBox = false;
             _lastProfileIndex = ProfileSelection.SelectedIndex;
             WindowPositionManager.LoadWindowPosition(this, _settings);
+            streakReminderCheckbox.Checked = _settings.StreakReminder;
         }
 
     }

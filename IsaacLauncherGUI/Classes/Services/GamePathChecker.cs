@@ -41,10 +41,9 @@
         }
         private static string GetLibraryfoldersVDFPath()
         {
-            string steamPath = Registry.GetValue("HKEY_CURRENT_USER\\Software\\Valve\\Steam","SteamPath",null) as string;
-            if (string.IsNullOrEmpty(steamPath))steamPath = Registry.GetValue("HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Valve\\Steam","InstallPath",null) as string;
-            if (!string.IsNullOrEmpty(steamPath) && Directory.Exists(steamPath)) return Path.Combine(steamPath, "config", "libraryfolders.vdf");
-            return null;
+            string steamPath = SavePathFinder.GetSteamPath();
+            if (steamPath == null) return null;
+            return Path.Combine(steamPath, "config", "libraryfolders.vdf");
         }
 
         private static List<string> GetSteamLibraryFolders()

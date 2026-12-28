@@ -327,7 +327,7 @@ namespace IsaacLauncherGUI
                     // If the last run was before today, disable mods and launch the game
                     AreModsEnabled = false;
                     IsRepentogonEnabled = false;
-                    settings.LastDailyRun = utcNow.ToString("o");
+
                     settings.DailyStreak++;
                     AppConfig.Save(settings);
                 }
@@ -340,7 +340,6 @@ namespace IsaacLauncherGUI
             }
             else
             {
-                settings.LastDailyRun = utcNow.ToString("o");
                 settings.DailyStreak = 1;
                 AppConfig.Save(settings);
                 AreModsEnabled = false;
@@ -456,6 +455,24 @@ namespace IsaacLauncherGUI
                 {
                     MessageBox.Show("The update failed.\n\n" + ex, "IsaacLauncher updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+                return;
+            }
+
+            if (args.Length > 0 && args[0] == "--reminder")
+            {
+                AppSettings settings = AppConfig.Load();
+
+                bool hasValidLastRun = DateTime.TryParse(settings.LastRun, null, DateTimeStyles.RoundtripKind, out DateTime lastRun);
+                bool playedToday = hasValidLastRun && lastRun.ToLocalTime().Date == DateTime.Today;
+                bool isaacRunning = Process.GetProcessesByName("isaac-ng").Length > 0;
+
+                if (!playedToday && settings.StreakReminder && !isaacRunning)
+                {
+                    Application.EnableVisualStyles();
+                    Application.SetCompatibleTextRenderingDefault(false);
+                    Application.Run(new StreakReminder(settings.Streak, settings));
+                }
+
                 return;
             }
 
