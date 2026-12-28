@@ -1,4 +1,6 @@
-﻿namespace IsaacLauncherGUI
+﻿using static IsaacLauncherGUI.Launcher;
+
+namespace IsaacLauncherGUI
 {
     public static class SavePathFinder
     {
@@ -48,18 +50,25 @@
             return -1;
         }
 
-        public static string GetSaveDirectory(out bool cloudState)
+        public static string GetSaveDirectory(LaunchMode launchmode, out bool cloudState)
         {
             string user = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             string correctPath = null;
             cloudState = false;
 
+            if (launchmode == LaunchMode.Portable)
+            {
+                correctPath = Path.Combine(Application.StartupPath, "portable-saac", "portable_saves", "250900", "remote");
+                cloudState = true;
+                return correctPath;
+            }
+
 
             int steamCloudOption = ReadIniForSaveOption();
             if (steamCloudOption == -1) return null;
 
-            if (steamCloudOption == 0) correctPath = Path.Combine(user, "My Games", "Binding of Isaac Repentance+");
-            if (steamCloudOption == 1)
+            if (steamCloudOption == 0 && launchmode != LaunchMode.Portable) correctPath = Path.Combine(user, "My Games", "Binding of Isaac Repentance+");
+            if (steamCloudOption == 1 && launchmode != LaunchMode.Portable)
             {
                 correctPath = GetSteamRemotePath();
                 cloudState = true;
@@ -69,12 +78,13 @@
             return null;
         }
 
-        public static List<string> GetSaveList()
+        public static List<string> GetSaveList(LaunchMode launchmode)
         {
             List<string> list = new List<string>();
 
             string saveFilename = null;
-            string path = GetSaveDirectory(out bool cloudState);
+
+            string path = GetSaveDirectory(launchmode, out bool cloudState);
 
             if (path == null || !Directory.Exists(path)) return list;
             if (!cloudState) saveFilename = "persistentgamedataX.dat";
@@ -83,6 +93,7 @@
             {
                 string savePath = Path.Combine(path, saveFilename.Replace('X', Convert.ToChar(i)));
                 if (File.Exists(savePath)) list.Add(savePath);
+                else list.Add(null);
             }
             return list;
         }

@@ -318,33 +318,18 @@ namespace IsaacLauncherGUI
 
         public void SmartStart(bool areModsEnabled, bool isRepentogonEnabled, AppSettings settings)
         {
-            DateTime utcNow = DateTime.UtcNow;
-            DateTime lastReset = utcNow.Hour >= 10 ? new DateTime(utcNow.Year, utcNow.Month, utcNow.Day, 10, 0, 0, DateTimeKind.Utc) : new DateTime(utcNow.Year, utcNow.Month, utcNow.Day, 10, 0, 0, DateTimeKind.Utc).AddDays(-1);
-            if (!string.IsNullOrWhiteSpace(settings.LastDailyRun) && DateTime.TryParse(settings.LastDailyRun, null, DateTimeStyles.RoundtripKind, out DateTime content))
+            if (DailyRunHelper.IsDailyRunAvailable(settings))
             {
-                if (content.ToUniversalTime() < lastReset)
-                {
-                    // If the last run was before today, disable mods and launch the game
-                    AreModsEnabled = false;
-                    IsRepentogonEnabled = false;
-
-                    settings.DailyStreak++;
-                    AppConfig.Save(settings);
-                }
-                // If the last run was today, enable mods and launch the game
-                else
-                {
-                    AreModsEnabled = areModsEnabled;
-                    IsRepentogonEnabled = isRepentogonEnabled;
-                }
-            }
-            else
-            {
-                settings.DailyStreak = 1;
-                AppConfig.Save(settings);
+                // If the last run was before today, disable mods and launch the game
                 AreModsEnabled = false;
                 IsRepentogonEnabled = false;
             }
+            // If the last run was today, enable mods and launch the game
+            else
+            {
+                AreModsEnabled = areModsEnabled;
+                IsRepentogonEnabled = isRepentogonEnabled;
+            }     
         }
 
         public async Task<string> InitializeAndLaunch(bool fullscreenEnabled, bool areModsEnabled, bool isRepentogonEnabled, AppSettings settings)
@@ -419,6 +404,26 @@ namespace IsaacLauncherGUI
         [STAThread]
         static void Main(string[] args)
         {
+            string testSave = @"C:\Users\XxHal\Documents\My Games\Binding of Isaac Repentance+\save_backups\20250911.rep+persistentgamedata1.dat";
+
+            byte[] data = SaveFileReader.ReadSaveFile(testSave);
+
+            if (data == null)
+            {
+                MessageBox.Show("Save file could not be read!");
+            }
+            else
+            {
+                string header = Encoding.ASCII.GetString(data, 0, 16);
+                int value = BitConverter.ToInt32(data, 1446);
+
+                MessageBox.Show(
+                    $"Header: {header}\n" +
+                    $"File size: {data.Length}\n" +
+                    $"Counter at 1446: {value}"
+                );
+            }
+
 
             if (args.Length > 0 && args[0] == "--update")
             {

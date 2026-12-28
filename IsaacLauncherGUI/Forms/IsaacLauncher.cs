@@ -211,12 +211,12 @@ namespace IsaacLauncherGUI
 
         private void UpdateStreakUI()
         {
-            bool isSmart = smart.Checked;
+            bool isSmart = smart.Checked && DailyRunHelper.IsDailyRunAvailable(_settings);
 
-            label9.Visible = isSmart;
+            DailyRunCounter.Visible = isSmart;
             label10.Visible = !isSmart;
 
-            label9.Text = _settings.DailyStreak.ToString();
+            DailyRunCounter.Text = _settings.DailyStreak.ToString();
             label10.Text = _settings.Streak.ToString();
         }
 
@@ -317,14 +317,11 @@ namespace IsaacLauncherGUI
             if (changedCount == 0) return;
             if (changedCount == 1)
             {
-
                 int change = -1;
                 foreach (var item in changes) if (item > -1) change = item;
 
-                label9.Text = Convert.ToString(change);
-
-                _settings.LastDailyRun = DateTime.UtcNow.ToString("o");
-                AppConfig.Save(_settings);
+                DailyRunCounter.Text = Convert.ToString(change);
+                _settings.DailyStreak = change;
             }
             if (changedCount > 1) 
             {
@@ -342,23 +339,27 @@ namespace IsaacLauncherGUI
                 {
                     case PopupUserControl.PopupChoice.Primary:
                         // SAVE 1
-                        label9.Text = Convert.ToString(changes[0]);
+                        DailyRunCounter.Text = Convert.ToString(changes[0]);
+                        _settings.DailyStreak = changes[0];
                         break;
 
                     case PopupUserControl.PopupChoice.Secondary:
                         // SAVE 2
-                        label9.Text = Convert.ToString(changes[1]);
+                        DailyRunCounter.Text = Convert.ToString(changes[1]);
+                        _settings.DailyStreak = changes[1];
                         break;
 
                     case PopupUserControl.PopupChoice.Tertiary:
                         // SAVE 3
-                        label9.Text = Convert.ToString(changes[2]);
+                        DailyRunCounter.Text = Convert.ToString(changes[2]);
+                        _settings.DailyStreak = changes[2];
                         break;
                 }
-
-                _settings.LastDailyRun = DateTime.UtcNow.ToString("o");
-                AppConfig.Save(_settings);
             }
+
+            _settings.LastDailyRun = DateTime.UtcNow.ToString("o");
+            AppConfig.Save(_settings);
+            UpdateStreakUI();
         }
 
         public async Task<string> FindIsaac(bool enableFullscreen, Launcher launcher, bool ghostMode)
@@ -368,6 +369,8 @@ namespace IsaacLauncherGUI
             Dictionary<string, int> before = new Dictionary<string, int>();
             try
             {
+                before = DailyRunTracker.GetSaveSnapshot(launcher.CurrentMode);
+
                 // 1. Várjuk meg, hogy a játék és a Repentogon elinduljon
                 StartupLog.Write($"GameStartupMonitor START | Repentogon={launcher.IsRepentogonEnabled}");
                 GameStartupResult gameProcessResult = await Task.Run(() => GameStartupMonitor.WaitForGameStartupAsync(launcher.IsRepentogonEnabled));
@@ -380,7 +383,7 @@ namespace IsaacLauncherGUI
                 }
 
                 StartupLog.Write($"Isaac detected successfully | PID={Isaac.Id}");
-                before = DailyRunTracker.GetSaveSnapshot();
+
 
 
                 // Most már biztonságosan méretezzük a futó ablakot
@@ -431,7 +434,8 @@ namespace IsaacLauncherGUI
                 SetGameStatus(GameStatus.Stopped);
 
                 List<int> dailyRunChange = new List<int>();
-                if (hasExited) dailyRunChange = DailyRunTracker.CompareSnapshots(before);
+                if (hasExited) dailyRunChange = DailyRunTracker.CompareSnapshots(before, launcher.CurrentMode);
+                await UpdateDailyRunStreak(dailyRunChange);
 
                 // Ha a játék bezárult, és a Ghost Mode be van kapcsolva, próbáljuk meg kitakarítani a My Games mappát
                 bool cleanupResult = GameCleanupManager.TryCleanup(hasExited, ghostMode, isPortable, launcher);
@@ -1002,7 +1006,7 @@ namespace IsaacLauncherGUI
             UpdateProfileButtons();
             _updateManager = new UpdateManager(_settings, this);
             UpdateUI();
-            UpdateDailyRunStreak(new List<int> { 5, 12, 20 });
+            //UpdateDailyRunStreak(new List<int> { 5, 12, 20 });
         }
     }
 }

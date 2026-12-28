@@ -1,6 +1,4 @@
-﻿using System.Windows.Media.Animation;
-
-namespace IsaacLauncherGUI
+﻿namespace IsaacLauncherGUI
 {
     public static class SaveFileReader
     {
@@ -10,8 +8,7 @@ namespace IsaacLauncherGUI
         {
             byte[] saveFile = ReadSaveFile(path);
             int? dailyRunCount = ReadDailyRunCount(saveFile);
-
-            return ReadDailyRunCount(saveFile);
+            return dailyRunCount;
         }
 
         public static byte[] ReadSaveFile(string path)

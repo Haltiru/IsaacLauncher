@@ -66,7 +66,7 @@
             panel3 = new Panel();
             panel9 = new Panel();
             label26 = new Label();
-            label9 = new Label();
+            DailyRunCounter = new Label();
             label10 = new Label();
             panel12 = new ReaLTaiizor.Controls.Panel();
             label25 = new Label();
@@ -682,7 +682,7 @@
             panel9.BackgroundImage = Properties.Resources.button;
             panel9.BackgroundImageLayout = ImageLayout.Stretch;
             panel9.Controls.Add(label26);
-            panel9.Controls.Add(label9);
+            panel9.Controls.Add(DailyRunCounter);
             panel9.Controls.Add(label10);
             panel9.Controls.Add(panel12);
             panel9.Controls.Add(label25);
@@ -716,16 +716,16 @@
             // 
             // label9
             // 
-            label9.Font = new Font("Upheaval TT (BRK)", 20.25F);
-            label9.ForeColor = Color.FromArgb(84, 76, 74);
-            label9.ImeMode = ImeMode.NoControl;
-            label9.Location = new Point(140, 155);
-            label9.Name = "label9";
-            label9.RightToLeft = RightToLeft.No;
-            label9.Size = new Size(162, 24);
-            label9.TabIndex = 7;
-            label9.Text = "0";
-            label9.TextAlign = ContentAlignment.MiddleRight;
+            DailyRunCounter.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            DailyRunCounter.ForeColor = Color.FromArgb(84, 76, 74);
+            DailyRunCounter.ImeMode = ImeMode.NoControl;
+            DailyRunCounter.Location = new Point(140, 155);
+            DailyRunCounter.Name = "label9";
+            DailyRunCounter.RightToLeft = RightToLeft.No;
+            DailyRunCounter.Size = new Size(162, 24);
+            DailyRunCounter.TabIndex = 7;
+            DailyRunCounter.Text = "0";
+            DailyRunCounter.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label10
             // 
@@ -1821,7 +1821,7 @@
         private System.Windows.Forms.PictureBox customToolTip;
         private System.Windows.Forms.PictureBox ghostModeTooltip;
         private System.Windows.Forms.CheckBox ghost;
-        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label DailyRunCounter;
         private ReaLTaiizor.Controls.Panel pathLine;
         private System.Windows.Forms.Label pathText;
         private System.Windows.Forms.Label gameExeLabel;
