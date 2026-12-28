@@ -404,27 +404,6 @@ namespace IsaacLauncherGUI
         [STAThread]
         static void Main(string[] args)
         {
-            string testSave = @"C:\Users\XxHal\Documents\My Games\Binding of Isaac Repentance+\save_backups\20250911.rep+persistentgamedata1.dat";
-
-            byte[] data = SaveFileReader.ReadSaveFile(testSave);
-
-            if (data == null)
-            {
-                MessageBox.Show("Save file could not be read!");
-            }
-            else
-            {
-                string header = Encoding.ASCII.GetString(data, 0, 16);
-                int value = BitConverter.ToInt32(data, 1446);
-
-                MessageBox.Show(
-                    $"Header: {header}\n" +
-                    $"File size: {data.Length}\n" +
-                    $"Counter at 1446: {value}"
-                );
-            }
-
-
             if (args.Length > 0 && args[0] == "--update")
             {
                 try

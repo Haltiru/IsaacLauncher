@@ -212,12 +212,20 @@ namespace IsaacLauncherGUI
         private void UpdateStreakUI()
         {
             bool isSmart = smart.Checked && DailyRunHelper.IsDailyRunAvailable(_settings);
+            if (isSmart) label1.Text = "Daily Run Streak";
+            else label1.Text = "Streak";
 
             DailyRunCounter.Visible = isSmart;
             label10.Visible = !isSmart;
 
-            DailyRunCounter.Text = _settings.DailyStreak.ToString();
-            label10.Text = _settings.Streak.ToString();
+            string DailyStreak = _settings.DailyStreak.ToString();
+            string Streak = _settings.Streak.ToString();
+
+            if (isSmart ? DailyStreak == "1" : Streak == "1") label26.Text = "Day";
+            else label26.Text = "Days";
+
+            DailyRunCounter.Text = DailyStreak;
+            label10.Text = Streak;
         }
 
         private void UpdatePortableUI()
