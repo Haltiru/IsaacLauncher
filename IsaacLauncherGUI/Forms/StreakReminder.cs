@@ -84,6 +84,7 @@ namespace IsaacLauncherGUI
 
                     if (isaac == null) error = result.ErrorMessage;
                 }
+
             }
             catch (Exception ex)
             {
@@ -99,15 +100,31 @@ namespace IsaacLauncherGUI
             }
 
             Hide();
-            bool exited = await GameProcessMonitor.WaitForExitAsync(isaac);
+            bool exited = false;
 
-            List<int> dailyRunChange = new List<int>();
-            if (exited) dailyRunChange = DailyRunTracker.CompareSnapshots(before, launcher.CurrentMode);
-            await DailyRunTracker.UpdateDailyRunStreak(dailyRunChange, settings, this);
+            try
+            {
+                exited = await GameProcessMonitor.WaitForExitAsync(isaac);
 
-            GameCleanupManager.TryCleanup(exited, settings.GhostMode, portable, launcher);
-
-            Close();
+                List<int> dailyRunChange = new List<int>();
+                if (exited)dailyRunChange = DailyRunTracker.CompareSnapshots(before, launcher.CurrentMode);
+                await DailyRunTracker.UpdateDailyRunStreak(dailyRunChange, settings, this);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Reminder monitoring error: {ex}");
+            }
+            finally
+            {
+                try
+                {
+                    GameCleanupManager.TryCleanup(exited, settings.GhostMode, portable, launcher);
+                }
+                finally
+                {
+                    Close();
+                }
+            }
         }
 
         private void CloseReminder_Click(object sender, EventArgs e)
