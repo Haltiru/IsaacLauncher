@@ -67,8 +67,15 @@ namespace IsaacLauncherGUI
             Dictionary<string, int> before = new Dictionary<string, int>();
             try
             {
+
+                if (launcher.CurrentMode == Launcher.LaunchMode.Steam) 
+                {
+                    error = await launcher.EnsureSteamRunning();
+                    if (error != null) throw new InvalidOperationException(error);
+                }
                 before = DailyRunTracker.GetSaveSnapshot(launcher.CurrentMode);
-                if (settings.AutoBackupBeforePlay)await Task.Run(() => new SaveManager(portable).Save(true));
+
+                if (settings.AutoBackupBeforePlay) await Task.Run(() => new SaveManager(portable).Save(true));
 
                 error = await Task.Run(() => launcher.InitializeAndLaunch(settings.Borderless, settings.Mods, settings.RepentogonChecked, settings));
 

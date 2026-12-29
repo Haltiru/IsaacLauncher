@@ -52,6 +52,7 @@ namespace IsaacLauncherGUI
                 {
                     if (wasHidden) owner.Hide();
                 }
+            }
 
             settings.LastDailyRun = DateTime.UtcNow.ToString("o");
             AppConfig.Save(settings);
