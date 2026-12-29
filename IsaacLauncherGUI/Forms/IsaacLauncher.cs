@@ -51,9 +51,9 @@ namespace IsaacLauncherGUI
             portableCreate.Dispose();
 
 #elif DEBUG
-                label6.Visible = true;
-                portableCreate.Visible = true;
-                portableCreate.Click += StartPortable;
+            label6.Visible = true;
+            portableCreate.Visible = true;
+            portableCreate.Click += StartPortable;
 #endif
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
             this.UpdateStyles();
@@ -66,30 +66,30 @@ namespace IsaacLauncherGUI
 
 #if DEBUG
 
-    private async void StartPortable(object sender, EventArgs e)
+        private async void StartPortable(object sender, EventArgs e)
+        {
+            portableCreate.Enabled = false;
+            if (string.IsNullOrWhiteSpace(pathText.Text) || !Directory.Exists(pathText.Text))
             {
-                portableCreate.Enabled = false;
-                if (string.IsNullOrWhiteSpace(pathText.Text) || !Directory.Exists(pathText.Text))
-                {
-                    await PopupManager.ShowAsync(this, "INVALID PATH", "Please select a valid Isaac game folder before creating a portable version.", "OK", null, null, SystemSounds.Hand);
-                    portableCreate.Enabled = true;
-                    return;
-                }
-                PortableIsaacLauncher startPortable = new PortableIsaacLauncher(pathText.Text);
-                string err = await Task.Run(() => startPortable.MakeIsaacPortable());
-
-                if (string.IsNullOrEmpty(err))
-                {
-                    await PopupManager.ShowAsync(this, "SUCCESS", "Portable version created successfully!", "OK", null, null, SystemSounds.Asterisk);
-
-                }
-                else
-                {
-                    await PopupManager.ShowAsync(this, "PORTABLE CREATION ERROR", err, "OK", null, null, SystemSounds.Hand);
-                }
+                await PopupManager.ShowAsync(this, "INVALID PATH", "Please select a valid Isaac game folder before creating a portable version.", "OK", null, null, SystemSounds.Hand);
                 portableCreate.Enabled = true;
-        
-            } 
+                return;
+            }
+            PortableIsaacLauncher startPortable = new PortableIsaacLauncher(pathText.Text);
+            string err = await Task.Run(() => startPortable.MakeIsaacPortable());
+
+            if (string.IsNullOrEmpty(err))
+            {
+                await PopupManager.ShowAsync(this, "SUCCESS", "Portable version created successfully!", "OK", null, null, SystemSounds.Asterisk);
+
+            }
+            else
+            {
+                await PopupManager.ShowAsync(this, "PORTABLE CREATION ERROR", err, "OK", null, null, SystemSounds.Hand);
+            }
+            portableCreate.Enabled = true;
+
+        }
 
 #endif
         [DllImport("dwmapi.dll")]
@@ -211,9 +211,18 @@ namespace IsaacLauncherGUI
 
         private void UpdateStreakUI()
         {
-            bool isSmart = smart.Checked && DailyRunHelper.IsDailyRunAvailable(_settings);
-            if (isSmart) label1.Text = "Daily Run Streak";
-            else label1.Text = "Streak";
+            bool isSmart = smart.Checked;
+            if (isSmart)
+            {
+                StreakCounterText.Text = "Daily Streak";
+                panel9.Height = 220;
+                moreRuns.Visible = true;
+            }
+            else { 
+                StreakCounterText.Text = "Streak";
+                panel9.Height = 200;
+                moreRuns.Visible = false;
+            }
 
             DailyRunCounter.Visible = isSmart;
             label10.Visible = !isSmart;
@@ -224,7 +233,8 @@ namespace IsaacLauncherGUI
             if (isSmart ? DailyStreak == "1" : Streak == "1") label26.Text = "Day";
             else label26.Text = "Days";
 
-            DailyRunCounter.Text = DailyStreak;
+            DailyRunCounter.Text = $"{DailyStreak}/31"; ;
+            moreRuns.Text = $"{31 - Convert.ToInt32(DailyStreak)} more {(Convert.ToInt32(DailyStreak) >= 1 ? "runs" : "run")} until Dedication!";
             label10.Text = Streak;
         }
 
@@ -318,57 +328,40 @@ namespace IsaacLauncherGUI
             if (_currentGameStatus == GameStatus.Stopped && _settings != null && !_loadingSettings) UpdateGameInfo();
         }
 
-        public async Task UpdateDailyRunStreak(List<int> changes)
-        {
-            int changedCount = changes.Count(x => x > -1);
+        //private void RefreshDailyRunFromSave(int slot)
+        //{
+        //    List<string> saves = SavePathFinder.GetSaveList(GetLaunchMode());
 
-            if (changedCount == 0) return;
-            if (changedCount == 1)
-            {
-                int change = -1;
-                foreach (var item in changes) if (item > -1) change = item;
+        //    MessageBox.Show(
+        //        $"Launch mode: {GetLaunchMode()}\n" +
+        //        $"Save count: {saves.Count}\n" +
+        //        string.Join("\n", saves.Select((x, i) => $"Slot {i + 1}: {x ?? "NULL"}"))
+        //    );
 
-                DailyRunCounter.Text = Convert.ToString(change);
-                _settings.DailyStreak = change;
-            }
-            if (changedCount > 1) 
-            {
-                PopupUserControl.PopupChoice choice = await PopupManager.ShowAsync(
-                 this,
-                 "MULTIPLE DAILY RUNS DETECTED",
-                 "Multiple save files have recorded a Daily Run. Which save file would you like to track for the Dedication achievement?",
-                 changes[0] > -1 ? $"SAVE 1 {changes[0]}/31" : null,
-                 changes[1] > -1 ? $"SAVE 2 {changes[1]}/31" : null,
-                 changes[2] > -1 ? $"SAVE 3 {changes[2]}/31" : null,
-                 SystemSounds.Question
-             );
+        //    if (slot < 1 || slot > saves.Count)
+        //        return;
 
-                switch (choice)
-                {
-                    case PopupUserControl.PopupChoice.Primary:
-                        // SAVE 1
-                        DailyRunCounter.Text = Convert.ToString(changes[0]);
-                        _settings.DailyStreak = changes[0];
-                        break;
+        //    string savePath = saves[slot - 1];
 
-                    case PopupUserControl.PopupChoice.Secondary:
-                        // SAVE 2
-                        DailyRunCounter.Text = Convert.ToString(changes[1]);
-                        _settings.DailyStreak = changes[1];
-                        break;
+        //    if (savePath == null)
+        //    {
+        //        MessageBox.Show($"Save slot {slot} does not exist.");
+        //        return;
+        //    }
 
-                    case PopupUserControl.PopupChoice.Tertiary:
-                        // SAVE 3
-                        DailyRunCounter.Text = Convert.ToString(changes[2]);
-                        _settings.DailyStreak = changes[2];
-                        break;
-                }
-            }
+        //    int? dailyRunCount = SaveFileReader.GetDailyRunCount(savePath);
 
-            _settings.LastDailyRun = DateTime.UtcNow.ToString("o");
-            AppConfig.Save(_settings);
-            UpdateStreakUI();
-        }
+        //    if (dailyRunCount == null)
+        //    {
+        //        MessageBox.Show("Could not read the Daily Run counter from this save.");
+        //        return;
+        //    }
+
+        //    _settings.DailyStreak = dailyRunCount.Value;
+        //    DailyRunCounter.Text = dailyRunCount.Value.ToString();
+
+        //    UpdateStreakUI();
+        //}
 
         public async Task<string> FindIsaac(bool enableFullscreen, Launcher launcher, bool ghostMode)
         {
@@ -443,7 +436,8 @@ namespace IsaacLauncherGUI
 
                 List<int> dailyRunChange = new List<int>();
                 if (hasExited) dailyRunChange = DailyRunTracker.CompareSnapshots(before, launcher.CurrentMode);
-                await UpdateDailyRunStreak(dailyRunChange);
+                await DailyRunTracker.UpdateDailyRunStreak(dailyRunChange, _settings, this);
+                UpdateStreakUI();
 
                 // Ha a játék bezárult, és a Ghost Mode be van kapcsolva, próbáljuk meg kitakarítani a My Games mappát
                 bool cleanupResult = GameCleanupManager.TryCleanup(hasExited, ghostMode, isPortable, launcher);
@@ -465,7 +459,6 @@ namespace IsaacLauncherGUI
             ShowMainWindow();
             await PopupManager.ShowAsync(this, "LAUNCH ERROR", errorMessage, "OK", null, null, SystemSounds.Hand);
             return true;
-
         }
 
         public async Task StartGame(Launcher launcher)
@@ -922,7 +915,7 @@ namespace IsaacLauncherGUI
                     streakReminderCheckbox.Checked = previousValue;
                     _loadingSettings = false;
 
-                    await PopupManager.ShowAsync(this,"ERROR",$"Failed to update streak reminder: {error}","OK",null,null,SystemSounds.Hand);
+                    await PopupManager.ShowAsync(this, "ERROR", $"Failed to update streak reminder: {error}", "OK", null, null, SystemSounds.Hand);
                     return;
                 }
 
@@ -935,7 +928,7 @@ namespace IsaacLauncherGUI
                 streakReminderCheckbox.Checked = previousValue;
                 _loadingSettings = false;
 
-                await PopupManager.ShowAsync(this,"ERROR",$"Failed to update streak reminder: {ex.Message}","OK",null,null,SystemSounds.Hand);
+                await PopupManager.ShowAsync(this, "ERROR", $"Failed to update streak reminder: {ex.Message}", "OK", null, null, SystemSounds.Hand);
             }
             finally
             {

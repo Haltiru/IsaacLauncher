@@ -65,12 +65,13 @@
             mods = new CheckBox();
             panel3 = new Panel();
             panel9 = new Panel();
+            moreRuns = new Label();
             label26 = new Label();
             DailyRunCounter = new Label();
             label10 = new Label();
             panel12 = new ReaLTaiizor.Controls.Panel();
             label25 = new Label();
-            label1 = new Label();
+            StreakCounterText = new Label();
             label24 = new Label();
             label23 = new Label();
             label22 = new Label();
@@ -181,7 +182,7 @@
             launcherButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             launcherButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             launcherButton.FlatStyle = FlatStyle.Flat;
-            launcherButton.Font = new Font("Upheaval TT (BRK)", 15.75F);
+            launcherButton.Font = new Font("Microsoft Sans Serif", 15.75F);
             launcherButton.ForeColor = Color.FromArgb(84, 76, 74);
             launcherButton.ImeMode = ImeMode.NoControl;
             launcherButton.Location = new Point(1, 4);
@@ -202,7 +203,7 @@
             settingsButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             settingsButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             settingsButton.FlatStyle = FlatStyle.Flat;
-            settingsButton.Font = new Font("Upheaval TT (BRK)", 15.75F);
+            settingsButton.Font = new Font("Microsoft Sans Serif", 15.75F);
             settingsButton.ForeColor = Color.FromArgb(84, 76, 74);
             settingsButton.ImeMode = ImeMode.NoControl;
             settingsButton.Location = new Point(126, 4);
@@ -223,7 +224,7 @@
             toolsButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             toolsButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             toolsButton.FlatStyle = FlatStyle.Flat;
-            toolsButton.Font = new Font("Upheaval TT (BRK)", 15.75F);
+            toolsButton.Font = new Font("Microsoft Sans Serif", 15.75F);
             toolsButton.ForeColor = Color.FromArgb(84, 76, 74);
             toolsButton.ImeMode = ImeMode.NoControl;
             toolsButton.Location = new Point(251, 4);
@@ -237,7 +238,7 @@
             // label7
             // 
             label7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label7.Font = new Font("Upheaval TT (BRK)", 10.8F);
+            label7.Font = new Font("Microsoft Sans Serif", 10.8F);
             label7.ForeColor = Color.Gold;
             label7.ImeMode = ImeMode.NoControl;
             label7.Location = new Point(507, 4);
@@ -300,7 +301,7 @@
             aboutButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             aboutButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             aboutButton.FlatStyle = FlatStyle.Flat;
-            aboutButton.Font = new Font("Upheaval TT (BRK)", 15.75F);
+            aboutButton.Font = new Font("Microsoft Sans Serif", 15.75F);
             aboutButton.ForeColor = Color.FromArgb(84, 76, 74);
             aboutButton.ImeMode = ImeMode.NoControl;
             aboutButton.Location = new Point(376, 4);
@@ -414,7 +415,7 @@
             createProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             createProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             createProfileButton.FlatStyle = FlatStyle.Flat;
-            createProfileButton.Font = new Font("Upheaval TT (BRK)", 15.75F);
+            createProfileButton.Font = new Font("Microsoft Sans Serif", 15.75F);
             createProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
             createProfileButton.ImeMode = ImeMode.NoControl;
             createProfileButton.Location = new Point(175, 88);
@@ -427,7 +428,7 @@
             // 
             // label20
             // 
-            label20.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label20.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label20.ForeColor = Color.Gold;
             label20.ImeMode = ImeMode.NoControl;
             label20.Location = new Point(4, 8);
@@ -447,7 +448,7 @@
             cancellProfileButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             cancellProfileButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             cancellProfileButton.FlatStyle = FlatStyle.Flat;
-            cancellProfileButton.Font = new Font("Upheaval TT (BRK)", 15.75F);
+            cancellProfileButton.Font = new Font("Microsoft Sans Serif", 15.75F);
             cancellProfileButton.ForeColor = Color.FromArgb(84, 76, 74);
             cancellProfileButton.ImeMode = ImeMode.NoControl;
             cancellProfileButton.Location = new Point(44, 87);
@@ -479,7 +480,7 @@
             exportButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             exportButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             exportButton.FlatStyle = FlatStyle.Flat;
-            exportButton.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            exportButton.Font = new Font("Microsoft Sans Serif", 20.25F);
             exportButton.ForeColor = Color.FromArgb(84, 76, 74);
             exportButton.ImeMode = ImeMode.NoControl;
             exportButton.Location = new Point(293, 230);
@@ -500,7 +501,7 @@
             deleteProfile.FlatAppearance.MouseDownBackColor = Color.Transparent;
             deleteProfile.FlatAppearance.MouseOverBackColor = Color.Transparent;
             deleteProfile.FlatStyle = FlatStyle.Flat;
-            deleteProfile.Font = new Font("Upheaval TT (BRK)", 15.75F);
+            deleteProfile.Font = new Font("Microsoft Sans Serif", 15.75F);
             deleteProfile.ForeColor = Color.FromArgb(84, 76, 74);
             deleteProfile.ImeMode = ImeMode.NoControl;
             deleteProfile.Location = new Point(293, 278);
@@ -557,7 +558,7 @@
             // 
             // label3
             // 
-            label3.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label3.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label3.ForeColor = Color.Gold;
             label3.ImeMode = ImeMode.NoControl;
             label3.Location = new Point(0, 0);
@@ -588,7 +589,7 @@
             playButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             playButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             playButton.FlatStyle = FlatStyle.Flat;
-            playButton.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            playButton.Font = new Font("Microsoft Sans Serif", 20.25F);
             playButton.ForeColor = Color.FromArgb(84, 76, 74);
             playButton.ImeMode = ImeMode.NoControl;
             playButton.Location = new Point(75, 274);
@@ -604,7 +605,7 @@
             borderless.Anchor = AnchorStyles.None;
             borderless.CheckAlign = ContentAlignment.MiddleRight;
             borderless.FlatAppearance.BorderSize = 100;
-            borderless.Font = new Font("Upheaval TT (BRK)", 18F);
+            borderless.Font = new Font("Microsoft Sans Serif", 18F);
             borderless.ForeColor = Color.White;
             borderless.ImeMode = ImeMode.NoControl;
             borderless.Location = new Point(18, 186);
@@ -620,7 +621,7 @@
             repentogonCheckbox.Anchor = AnchorStyles.None;
             repentogonCheckbox.CheckAlign = ContentAlignment.MiddleRight;
             repentogonCheckbox.FlatAppearance.BorderSize = 100;
-            repentogonCheckbox.Font = new Font("Upheaval TT (BRK)", 18F);
+            repentogonCheckbox.Font = new Font("Microsoft Sans Serif", 18F);
             repentogonCheckbox.ForeColor = Color.White;
             repentogonCheckbox.ImeMode = ImeMode.NoControl;
             repentogonCheckbox.Location = new Point(18, 92);
@@ -637,7 +638,7 @@
             smart.Anchor = AnchorStyles.None;
             smart.CheckAlign = ContentAlignment.MiddleRight;
             smart.FlatAppearance.BorderSize = 100;
-            smart.Font = new Font("Upheaval TT (BRK)", 18F);
+            smart.Font = new Font("Microsoft Sans Serif", 18F);
             smart.ForeColor = Color.White;
             smart.ImeMode = ImeMode.NoControl;
             smart.Location = new Point(18, 139);
@@ -654,7 +655,7 @@
             mods.Anchor = AnchorStyles.None;
             mods.CheckAlign = ContentAlignment.MiddleRight;
             mods.FlatAppearance.BorderSize = 100;
-            mods.Font = new Font("Upheaval TT (BRK)", 18F);
+            mods.Font = new Font("Microsoft Sans Serif", 18F);
             mods.ForeColor = Color.White;
             mods.ImageAlign = ContentAlignment.MiddleRight;
             mods.ImeMode = ImeMode.NoControl;
@@ -674,19 +675,20 @@
             panel3.Controls.Add(button2);
             panel3.Location = new Point(408, 46);
             panel3.Name = "panel3";
-            panel3.Size = new Size(356, 308);
+            panel3.Size = new Size(356, 340);
             panel3.TabIndex = 22;
             // 
             // panel9
             // 
             panel9.BackgroundImage = Properties.Resources.button;
             panel9.BackgroundImageLayout = ImageLayout.Stretch;
+            panel9.Controls.Add(moreRuns);
             panel9.Controls.Add(label26);
             panel9.Controls.Add(DailyRunCounter);
             panel9.Controls.Add(label10);
             panel9.Controls.Add(panel12);
             panel9.Controls.Add(label25);
-            panel9.Controls.Add(label1);
+            panel9.Controls.Add(StreakCounterText);
             panel9.Controls.Add(label24);
             panel9.Controls.Add(label23);
             panel9.Controls.Add(label22);
@@ -699,12 +701,25 @@
             panel9.Controls.Add(label15);
             panel9.Location = new Point(0, 118);
             panel9.Name = "panel9";
-            panel9.Size = new Size(356, 190);
+            panel9.Size = new Size(356, 220);
             panel9.TabIndex = 15;
+            // 
+            // moreRuns
+            // 
+            moreRuns.Font = new Font("Comic Sans MS", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            moreRuns.ForeColor = Color.FromArgb(120, 120, 120);
+            moreRuns.ImeMode = ImeMode.NoControl;
+            moreRuns.Location = new Point(20, 181);
+            moreRuns.Name = "moreRuns";
+            moreRuns.Size = new Size(309, 28);
+            moreRuns.TabIndex = 39;
+            moreRuns.Tag = "KeepComic";
+            moreRuns.Text = "xx more run til Dedication!";
+            moreRuns.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label26
             // 
-            label26.Font = new Font("Upheaval TT (BRK)", 11.249999F);
+            label26.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label26.ForeColor = Color.FromArgb(84, 76, 74);
             label26.ImeMode = ImeMode.NoControl;
             label26.Location = new Point(296, 157);
@@ -714,28 +729,28 @@
             label26.Text = "days";
             label26.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // label9
+            // DailyRunCounter
             // 
-            DailyRunCounter.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            DailyRunCounter.Font = new Font("Microsoft Sans Serif", 20.25F);
             DailyRunCounter.ForeColor = Color.FromArgb(84, 76, 74);
             DailyRunCounter.ImeMode = ImeMode.NoControl;
-            DailyRunCounter.Location = new Point(140, 155);
-            DailyRunCounter.Name = "label9";
+            DailyRunCounter.Location = new Point(171, 156);
+            DailyRunCounter.Name = "DailyRunCounter";
             DailyRunCounter.RightToLeft = RightToLeft.No;
-            DailyRunCounter.Size = new Size(162, 24);
+            DailyRunCounter.Size = new Size(131, 24);
             DailyRunCounter.TabIndex = 7;
             DailyRunCounter.Text = "0";
             DailyRunCounter.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label10
             // 
-            label10.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            label10.Font = new Font("Microsoft Sans Serif", 20.25F);
             label10.ForeColor = Color.FromArgb(84, 76, 74);
             label10.ImeMode = ImeMode.NoControl;
-            label10.Location = new Point(140, 155);
+            label10.Location = new Point(202, 155);
             label10.Name = "label10";
             label10.RightToLeft = RightToLeft.No;
-            label10.Size = new Size(162, 24);
+            label10.Size = new Size(100, 24);
             label10.TabIndex = 8;
             label10.Text = "0";
             label10.TextAlign = ContentAlignment.MiddleRight;
@@ -754,7 +769,7 @@
             // 
             // label25
             // 
-            label25.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            label25.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             label25.ForeColor = Color.FromArgb(84, 76, 74);
             label25.ImeMode = ImeMode.NoControl;
             label25.Location = new Point(171, 124);
@@ -764,21 +779,21 @@
             label25.Text = "OFF / OFF";
             label25.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // label1
+            // StreakCounterText
             // 
-            label1.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
-            label1.ForeColor = Color.FromArgb(84, 76, 74);
-            label1.ImeMode = ImeMode.NoControl;
-            label1.Location = new Point(17, 155);
-            label1.Name = "label1";
-            label1.Size = new Size(162, 24);
-            label1.TabIndex = 6;
-            label1.Text = "Streak";
-            label1.TextAlign = ContentAlignment.MiddleLeft;
+            StreakCounterText.Font = new Font("Upheaval TT (BRK)", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            StreakCounterText.ForeColor = Color.FromArgb(84, 76, 74);
+            StreakCounterText.ImeMode = ImeMode.NoControl;
+            StreakCounterText.Location = new Point(17, 155);
+            StreakCounterText.Name = "StreakCounterText";
+            StreakCounterText.Size = new Size(179, 24);
+            StreakCounterText.TabIndex = 6;
+            StreakCounterText.Text = "Daily Streak";
+            StreakCounterText.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label24
             // 
-            label24.Font = new Font("Upheaval TT (BRK)", 11.249999F);
+            label24.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label24.ForeColor = Color.FromArgb(84, 76, 74);
             label24.ImeMode = ImeMode.NoControl;
             label24.Location = new Point(171, 101);
@@ -790,7 +805,7 @@
             // 
             // label23
             // 
-            label23.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            label23.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             label23.ForeColor = Color.FromArgb(84, 76, 74);
             label23.ImeMode = ImeMode.NoControl;
             label23.Location = new Point(17, 124);
@@ -802,7 +817,7 @@
             // 
             // label22
             // 
-            label22.Font = new Font("Upheaval TT (BRK)", 11.249999F);
+            label22.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label22.ForeColor = Color.FromArgb(84, 76, 74);
             label22.ImeMode = ImeMode.NoControl;
             label22.Location = new Point(17, 101);
@@ -814,7 +829,7 @@
             // 
             // totalTime
             // 
-            totalTime.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            totalTime.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             totalTime.ForeColor = Color.FromArgb(84, 76, 74);
             totalTime.ImeMode = ImeMode.NoControl;
             totalTime.Location = new Point(171, 67);
@@ -826,7 +841,7 @@
             // 
             // sessionTime
             // 
-            sessionTime.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            sessionTime.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             sessionTime.ForeColor = Color.FromArgb(84, 76, 74);
             sessionTime.ImeMode = ImeMode.NoControl;
             sessionTime.Location = new Point(17, 67);
@@ -838,7 +853,7 @@
             // 
             // label19
             // 
-            label19.Font = new Font("Upheaval TT (BRK)", 11.249999F);
+            label19.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label19.ForeColor = Color.FromArgb(84, 76, 74);
             label19.ImeMode = ImeMode.NoControl;
             label19.Location = new Point(171, 43);
@@ -850,7 +865,7 @@
             // 
             // label18
             // 
-            label18.Font = new Font("Upheaval TT (BRK)", 11.249999F);
+            label18.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label18.ForeColor = Color.FromArgb(84, 76, 74);
             label18.ImeMode = ImeMode.NoControl;
             label18.Location = new Point(17, 43);
@@ -874,7 +889,7 @@
             // 
             // label17
             // 
-            label17.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            label17.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             label17.ForeColor = Color.FromArgb(84, 76, 74);
             label17.ImeMode = ImeMode.NoControl;
             label17.Location = new Point(216, 12);
@@ -886,7 +901,7 @@
             // 
             // label15
             // 
-            label15.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            label15.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             label15.ForeColor = Color.FromArgb(84, 76, 74);
             label15.ImeMode = ImeMode.NoControl;
             label15.Location = new Point(17, 12);
@@ -898,7 +913,7 @@
             // 
             // label11
             // 
-            label11.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label11.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label11.ForeColor = Color.Gold;
             label11.ImeMode = ImeMode.NoControl;
             label11.Location = new Point(0, 0);
@@ -918,7 +933,7 @@
             button2.FlatAppearance.MouseDownBackColor = Color.Transparent;
             button2.FlatAppearance.MouseOverBackColor = Color.Transparent;
             button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            button2.Font = new Font("Microsoft Sans Serif", 20.25F);
             button2.ForeColor = Color.FromArgb(84, 76, 74);
             button2.ImeMode = ImeMode.NoControl;
             button2.Location = new Point(0, 45);
@@ -990,7 +1005,7 @@
             streakReminderCheckbox.Anchor = AnchorStyles.None;
             streakReminderCheckbox.CheckAlign = ContentAlignment.MiddleRight;
             streakReminderCheckbox.FlatAppearance.BorderSize = 100;
-            streakReminderCheckbox.Font = new Font("Upheaval TT (BRK)", 18F);
+            streakReminderCheckbox.Font = new Font("Microsoft Sans Serif", 18F);
             streakReminderCheckbox.ForeColor = Color.White;
             streakReminderCheckbox.ImeMode = ImeMode.NoControl;
             streakReminderCheckbox.Location = new Point(405, 146);
@@ -1043,7 +1058,7 @@
             // 
             // repentogonExePathLabel
             // 
-            repentogonExePathLabel.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            repentogonExePathLabel.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             repentogonExePathLabel.ForeColor = Color.Gold;
             repentogonExePathLabel.ImeMode = ImeMode.NoControl;
             repentogonExePathLabel.Location = new Point(369, 248);
@@ -1066,7 +1081,7 @@
             // 
             // gameExeLabel
             // 
-            gameExeLabel.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            gameExeLabel.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             gameExeLabel.ForeColor = Color.Gold;
             gameExeLabel.ImeMode = ImeMode.NoControl;
             gameExeLabel.Location = new Point(19, 248);
@@ -1092,7 +1107,7 @@
             ghost.Anchor = AnchorStyles.None;
             ghost.CheckAlign = ContentAlignment.MiddleRight;
             ghost.FlatAppearance.BorderSize = 100;
-            ghost.Font = new Font("Upheaval TT (BRK)", 18F);
+            ghost.Font = new Font("Microsoft Sans Serif", 18F);
             ghost.ForeColor = Color.White;
             ghost.ImeMode = ImeMode.NoControl;
             ghost.Location = new Point(19, 193);
@@ -1164,7 +1179,7 @@
             startTray.Anchor = AnchorStyles.None;
             startTray.CheckAlign = ContentAlignment.MiddleRight;
             startTray.FlatAppearance.BorderSize = 100;
-            startTray.Font = new Font("Upheaval TT (BRK)", 18F);
+            startTray.Font = new Font("Microsoft Sans Serif", 18F);
             startTray.ForeColor = Color.White;
             startTray.ImeMode = ImeMode.NoControl;
             startTray.Location = new Point(405, 99);
@@ -1180,7 +1195,7 @@
             trayBox.Anchor = AnchorStyles.None;
             trayBox.CheckAlign = ContentAlignment.MiddleRight;
             trayBox.FlatAppearance.BorderSize = 100;
-            trayBox.Font = new Font("Upheaval TT (BRK)", 18F);
+            trayBox.Font = new Font("Microsoft Sans Serif", 18F);
             trayBox.ForeColor = Color.White;
             trayBox.ImeMode = ImeMode.NoControl;
             trayBox.Location = new Point(405, 52);
@@ -1193,7 +1208,7 @@
             // 
             // label8
             // 
-            label8.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label8.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label8.ForeColor = Color.Gold;
             label8.ImeMode = ImeMode.NoControl;
             label8.Location = new Point(405, 8);
@@ -1208,7 +1223,7 @@
             portable.Anchor = AnchorStyles.None;
             portable.CheckAlign = ContentAlignment.MiddleRight;
             portable.FlatAppearance.BorderSize = 100;
-            portable.Font = new Font("Upheaval TT (BRK)", 18F);
+            portable.Font = new Font("Microsoft Sans Serif", 18F);
             portable.ForeColor = Color.White;
             portable.ImeMode = ImeMode.NoControl;
             portable.Location = new Point(19, 99);
@@ -1225,7 +1240,7 @@
             instantLaunch.Anchor = AnchorStyles.None;
             instantLaunch.CheckAlign = ContentAlignment.MiddleRight;
             instantLaunch.FlatAppearance.BorderSize = 100;
-            instantLaunch.Font = new Font("Upheaval TT (BRK)", 18F);
+            instantLaunch.Font = new Font("Microsoft Sans Serif", 18F);
             instantLaunch.ForeColor = Color.White;
             instantLaunch.ImeMode = ImeMode.NoControl;
             instantLaunch.Location = new Point(19, 146);
@@ -1238,7 +1253,7 @@
             // 
             // label4
             // 
-            label4.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label4.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label4.ForeColor = Color.Gold;
             label4.ImeMode = ImeMode.NoControl;
             label4.Location = new Point(19, 8);
@@ -1265,7 +1280,7 @@
             custom.Anchor = AnchorStyles.None;
             custom.CheckAlign = ContentAlignment.MiddleRight;
             custom.FlatAppearance.BorderSize = 100;
-            custom.Font = new Font("Upheaval TT (BRK)", 18F);
+            custom.Font = new Font("Microsoft Sans Serif", 18F);
             custom.ForeColor = Color.White;
             custom.ImeMode = ImeMode.NoControl;
             custom.Location = new Point(19, 52);
@@ -1321,7 +1336,7 @@
             // 
             // label2
             // 
-            label2.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label2.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label2.ForeColor = Color.Gold;
             label2.ImeMode = ImeMode.NoControl;
             label2.Location = new Point(-3, -3);
@@ -1341,7 +1356,7 @@
             backupButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             backupButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             backupButton.FlatStyle = FlatStyle.Flat;
-            backupButton.Font = new Font("Upheaval TT (BRK)", 20F);
+            backupButton.Font = new Font("Microsoft Sans Serif", 20F);
             backupButton.ForeColor = Color.FromArgb(84, 76, 74);
             backupButton.ImeMode = ImeMode.NoControl;
             backupButton.Location = new Point(40, 123);
@@ -1373,7 +1388,7 @@
             button1.FlatAppearance.MouseDownBackColor = Color.Transparent;
             button1.FlatAppearance.MouseOverBackColor = Color.Transparent;
             button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Upheaval TT (BRK)", 20F);
+            button1.Font = new Font("Microsoft Sans Serif", 20F);
             button1.ForeColor = Color.FromArgb(84, 76, 74);
             button1.ImeMode = ImeMode.NoControl;
             button1.Location = new Point(40, 64);
@@ -1389,7 +1404,7 @@
             backupBeforePlayCheckbox.Anchor = AnchorStyles.None;
             backupBeforePlayCheckbox.CheckAlign = ContentAlignment.MiddleRight;
             backupBeforePlayCheckbox.FlatAppearance.BorderSize = 100;
-            backupBeforePlayCheckbox.Font = new Font("Upheaval TT (BRK)", 18F);
+            backupBeforePlayCheckbox.Font = new Font("Microsoft Sans Serif", 18F);
             backupBeforePlayCheckbox.ForeColor = Color.White;
             backupBeforePlayCheckbox.ImeMode = ImeMode.NoControl;
             backupBeforePlayCheckbox.Location = new Point(40, 184);
@@ -1422,7 +1437,7 @@
             // 
             // label21
             // 
-            label21.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label21.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label21.ForeColor = Color.Gold;
             label21.ImeMode = ImeMode.NoControl;
             label21.Location = new Point(0, -3);
@@ -1442,7 +1457,7 @@
             importButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             importButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             importButton.FlatStyle = FlatStyle.Flat;
-            importButton.Font = new Font("Upheaval TT (BRK)", 20F);
+            importButton.Font = new Font("Microsoft Sans Serif", 20F);
             importButton.ForeColor = Color.FromArgb(84, 76, 74);
             importButton.ImeMode = ImeMode.NoControl;
             importButton.Location = new Point(32, 61);
@@ -1463,7 +1478,7 @@
             portableCreate.FlatAppearance.MouseDownBackColor = Color.Transparent;
             portableCreate.FlatAppearance.MouseOverBackColor = Color.Transparent;
             portableCreate.FlatStyle = FlatStyle.Flat;
-            portableCreate.Font = new Font("Upheaval TT (BRK)", 20F);
+            portableCreate.Font = new Font("Microsoft Sans Serif", 20F);
             portableCreate.ForeColor = Color.FromArgb(84, 76, 74);
             portableCreate.ImeMode = ImeMode.NoControl;
             portableCreate.Location = new Point(444, 274);
@@ -1475,7 +1490,7 @@
             // 
             // label6
             // 
-            label6.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label6.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label6.ForeColor = Color.Gold;
             label6.ImeMode = ImeMode.NoControl;
             label6.Location = new Point(391, 228);
@@ -1538,7 +1553,7 @@
             // 
             // label13
             // 
-            label13.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label13.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label13.ForeColor = Color.Gold;
             label13.ImeMode = ImeMode.NoControl;
             label13.Location = new Point(0, 272);
@@ -1569,7 +1584,7 @@
             button6.FlatAppearance.MouseDownBackColor = Color.Transparent;
             button6.FlatAppearance.MouseOverBackColor = Color.Transparent;
             button6.FlatStyle = FlatStyle.Flat;
-            button6.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            button6.Font = new Font("Microsoft Sans Serif", 20.25F);
             button6.ForeColor = Color.FromArgb(84, 76, 74);
             button6.ImeMode = ImeMode.NoControl;
             button6.Location = new Point(38, 155);
@@ -1591,7 +1606,7 @@
             button5.FlatAppearance.MouseDownBackColor = Color.Transparent;
             button5.FlatAppearance.MouseOverBackColor = Color.Transparent;
             button5.FlatStyle = FlatStyle.Flat;
-            button5.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            button5.Font = new Font("Microsoft Sans Serif", 20.25F);
             button5.ForeColor = Color.FromArgb(84, 76, 74);
             button5.ImeMode = ImeMode.NoControl;
             button5.Location = new Point(38, 100);
@@ -1605,7 +1620,7 @@
             // 
             // label12
             // 
-            label12.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label12.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label12.ForeColor = Color.Gold;
             label12.ImeMode = ImeMode.NoControl;
             label12.Location = new Point(0, 0);
@@ -1625,7 +1640,7 @@
             button3.FlatAppearance.MouseDownBackColor = Color.Transparent;
             button3.FlatAppearance.MouseOverBackColor = Color.Transparent;
             button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            button3.Font = new Font("Microsoft Sans Serif", 20.25F);
             button3.ForeColor = Color.FromArgb(84, 76, 74);
             button3.ImeMode = ImeMode.NoControl;
             button3.Location = new Point(38, 45);
@@ -1666,7 +1681,7 @@
             BetaReleaseCheckbox.Anchor = AnchorStyles.None;
             BetaReleaseCheckbox.CheckAlign = ContentAlignment.MiddleRight;
             BetaReleaseCheckbox.FlatAppearance.BorderSize = 100;
-            BetaReleaseCheckbox.Font = new Font("Upheaval TT (BRK)", 18F);
+            BetaReleaseCheckbox.Font = new Font("Microsoft Sans Serif", 18F);
             BetaReleaseCheckbox.ForeColor = Color.White;
             BetaReleaseCheckbox.ImageAlign = ContentAlignment.MiddleRight;
             BetaReleaseCheckbox.ImeMode = ImeMode.NoControl;
@@ -1681,7 +1696,7 @@
             // 
             // label16
             // 
-            label16.Font = new Font("Upheaval TT (BRK)", 21.75F, FontStyle.Underline);
+            label16.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Underline);
             label16.ForeColor = Color.Gold;
             label16.ImeMode = ImeMode.NoControl;
             label16.Location = new Point(0, 0);
@@ -1701,7 +1716,7 @@
             checkForUpdatesButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
             checkForUpdatesButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
             checkForUpdatesButton.FlatStyle = FlatStyle.Flat;
-            checkForUpdatesButton.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            checkForUpdatesButton.Font = new Font("Microsoft Sans Serif", 20.25F);
             checkForUpdatesButton.ForeColor = Color.FromArgb(84, 76, 74);
             checkForUpdatesButton.ImeMode = ImeMode.NoControl;
             checkForUpdatesButton.Location = new Point(38, 45);
@@ -1726,7 +1741,6 @@
             Controls.Add(tabControl1);
             Controls.Add(launcherButton);
             DoubleBuffered = true;
-            Font = new Font("Upheaval TT (BRK)", 8.25F);
             ForeColor = Color.Transparent;
             FormBorderStyle = FormBorderStyle.Fixed3D;
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -1788,7 +1802,7 @@
         private System.Windows.Forms.Button launcherButton;
         private System.Windows.Forms.Button playButton;
         private System.Windows.Forms.CheckBox custom;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label StreakCounterText;
         private System.Windows.Forms.Button settingsButton;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label label3;
@@ -1887,6 +1901,7 @@
         private Button importButton;
         private PictureBox StreakReminderToolTip;
         private CheckBox streakReminderCheckbox;
+        private Label moreRuns;
     }
 }
 

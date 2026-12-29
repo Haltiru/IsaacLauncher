@@ -91,7 +91,7 @@ namespace IsaacLauncherGUI
             else if (cloudState) saveFilename = "rep+persistentgamedataX.dat";
             for (int i = 1; i < 4; i++)
             {
-                string savePath = Path.Combine(path, saveFilename.Replace('X', Convert.ToChar(i)));
+                string savePath = Path.Combine(path, saveFilename.Replace("X", i.ToString()));
                 if (File.Exists(savePath)) list.Add(savePath);
                 else list.Add(null);
             }

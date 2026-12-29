@@ -64,9 +64,10 @@ namespace IsaacLauncherGUI
 
             string error = null;
             Process isaac = null;
-
+            Dictionary<string, int> before = new Dictionary<string, int>();
             try
             {
+                before = DailyRunTracker.GetSaveSnapshot(launcher.CurrentMode);
                 if (settings.AutoBackupBeforePlay)await Task.Run(() => new SaveManager(portable).Save(true));
 
                 error = await Task.Run(() => launcher.InitializeAndLaunch(settings.Borderless, settings.Mods, settings.RepentogonChecked, settings));
@@ -99,6 +100,11 @@ namespace IsaacLauncherGUI
 
             Hide();
             bool exited = await GameProcessMonitor.WaitForExitAsync(isaac);
+
+            List<int> dailyRunChange = new List<int>();
+            if (exited) dailyRunChange = DailyRunTracker.CompareSnapshots(before, launcher.CurrentMode);
+            await DailyRunTracker.UpdateDailyRunStreak(dailyRunChange, settings, this);
+
             GameCleanupManager.TryCleanup(exited, settings.GhostMode, portable, launcher);
 
             Close();
