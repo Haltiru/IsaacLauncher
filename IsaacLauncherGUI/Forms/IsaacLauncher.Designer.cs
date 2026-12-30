@@ -756,7 +756,7 @@
             moreRuns.Font = new Font("Upheaval TT (BRK)", 20.25F);
             moreRuns.ForeColor = Color.FromArgb(84, 76, 74);
             moreRuns.ImeMode = ImeMode.NoControl;
-            moreRuns.Location = new Point(207, 166);
+            moreRuns.Location = new Point(205, 166);
             moreRuns.Name = "moreRuns";
             moreRuns.Size = new Size(89, 28);
             moreRuns.TabIndex = 39;
@@ -794,7 +794,7 @@
             DailyRunCounter.Font = new Font("Microsoft Sans Serif", 20.25F);
             DailyRunCounter.ForeColor = Color.FromArgb(84, 76, 74);
             DailyRunCounter.ImeMode = ImeMode.NoControl;
-            DailyRunCounter.Location = new Point(165, 142);
+            DailyRunCounter.Location = new Point(163, 142);
             DailyRunCounter.Name = "DailyRunCounter";
             DailyRunCounter.RightToLeft = RightToLeft.No;
             DailyRunCounter.Size = new Size(131, 24);
@@ -807,7 +807,7 @@
             label10.Font = new Font("Microsoft Sans Serif", 20.25F);
             label10.ForeColor = Color.FromArgb(84, 76, 74);
             label10.ImeMode = ImeMode.NoControl;
-            label10.Location = new Point(165, 142);
+            label10.Location = new Point(163, 142);
             label10.Name = "label10";
             label10.RightToLeft = RightToLeft.No;
             label10.Size = new Size(131, 24);
