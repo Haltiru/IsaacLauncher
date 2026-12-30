@@ -28,6 +28,7 @@ namespace IsaacLauncherGUI
         ToolTip mainToolTip = new ToolTip();
         private readonly Timer _sessionTimer = new Timer();
         private readonly Stopwatch _sessionStopwatch = new Stopwatch();
+        private readonly Timer _dailyRunTimer = new Timer();
         private enum PlayButtonState { Play, Stop, Starting }
         private enum GameStatus { Stopped, Starting, Running, Stopping }
         private GameStatus _currentGameStatus = GameStatus.Stopped;
@@ -38,6 +39,8 @@ namespace IsaacLauncherGUI
 
             _sessionTimer.Interval = 1000;
             _sessionTimer.Tick += SessionTimer_Tick;
+
+            _dailyRunTimer.Tick += DailyRunTimer_Tick;
 
             buttonTabPages.Add(launcherButton, launcherPage);
             buttonTabPages.Add(settingsButton, settingsPage);
@@ -142,6 +145,11 @@ namespace IsaacLauncherGUI
             Activate();
         }
 
+        private int GetRealSeconds()
+        {
+            return 1000 - (int)(DateTime.UtcNow.Ticks % TimeSpan.TicksPerSecond / TimeSpan.TicksPerMillisecond);
+        }
+
         private async void EnsureModManager()
         {
             string targetPath = portable.Checked ? Path.Combine(Application.StartupPath, "portable-saac") : pathText.Text;
@@ -209,22 +217,60 @@ namespace IsaacLauncherGUI
             SetCheckBoxEnabled(repentogonCheckbox, isSteam);
         }
 
+        private void DailyRunTimer_Tick(object sender, EventArgs e)
+        {
+            _dailyRunTimer.Interval = GetRealSeconds();
+            bool isDailyRunAvailable = DailyRunHelper.IsDailyRunAvailable(_settings);
+            ChangeNextDailyRunTimeState(isDailyRunAvailable);
+        }
+
+        private void ChangeNextDailyRunTimeState(bool isDailyRunAvailable)
+        {
+            if (isDailyRunAvailable)
+            {
+                NextDailyRunTime.Text = "AVAILABLE!";
+                NextDailyRunTime.ForeColor = Color.FromArgb(142, 170, 126);
+                _dailyRunTimer.Stop();
+                return;
+            }
+            else
+            {
+                string nextDailyRunTime = PlaytimeTracker.FormatTime(DailyRunHelper.GetTimeUntilNextReset(), true);
+                NextDailyRunTime.ForeColor = Color.FromArgb(84, 76, 74);
+                NextDailyRunTime.Text = nextDailyRunTime;
+            }
+        }
+
         private void UpdateStreakUI()
         {
             bool isSmart = smart.Checked;
+
             if (isSmart)
-            {
+            {     
                 StreakCounterText.Text = "Daily Streak";
                 panel9.Height = 228;
-                moreRuns.Visible = true;
+
+                bool isDailyRunAvailable = DailyRunHelper.IsDailyRunAvailable(_settings);
+                ChangeNextDailyRunTimeState(isDailyRunAvailable);
+                if (!isDailyRunAvailable)
+                {
+                    _dailyRunTimer.Interval = GetRealSeconds();
+                    _dailyRunTimer.Start();
+                }
             }
-            else { 
+            else {
                 StreakCounterText.Text = "Streak";
                 panel9.Height = 180;
-                moreRuns.Visible = false;
+                _dailyRunTimer.Stop();
             }
 
             DailyRunCounter.Visible = isSmart;
+            moreRuns.Visible = isSmart;
+            Runs.Visible = isSmart;
+            label9.Visible = isSmart;
+            NextDailyRunTime.Visible = isSmart;
+            NextDailyRunCounterLabel.Visible = isSmart;
+
             label10.Visible = !isSmart;
 
             string dailyStreak = _settings.DailyStreak.ToString();
@@ -985,7 +1031,11 @@ namespace IsaacLauncherGUI
                 e.Cancel = true;
                 MinimizeToTray();
             }
-            else SaveSettings();
+            else
+            {
+                SaveSettings();
+                _dailyRunTimer.Stop();
+            }
         }
 
         private async void IsaacLauncher_Shown(object sender, EventArgs e)

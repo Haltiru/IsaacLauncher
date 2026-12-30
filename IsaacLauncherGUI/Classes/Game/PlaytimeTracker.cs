@@ -6,15 +6,17 @@
         public static void UpdateSessionTime(Stopwatch stopwatch, Label label)
         {
             TimeSpan elapsed = stopwatch.Elapsed;
-            label.Text = FormatSessionTime(elapsed);
+            label.Text = FormatTime(elapsed);
         }
-        public static string FormatSessionTime(TimeSpan elapsed)
+        public static string FormatTime(TimeSpan elapsed, bool alwaysShowHours = false)
         {
+            elapsed = TimeSpan.FromSeconds(Math.Ceiling(elapsed.TotalSeconds));
             int hours = (int)elapsed.TotalHours;
             int minutes = elapsed.Minutes;
             int seconds = elapsed.Seconds;
+            //int milliseconds = elapsed.Milliseconds;
 
-            if (hours == 0) return $"{minutes:00}:{seconds:00}";
+            if (!alwaysShowHours && hours == 0) return $"{minutes:00}:{seconds:00}";
             return $"{hours:00}:{minutes:00}:{seconds:00}";
         }
 

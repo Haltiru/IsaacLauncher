@@ -41,7 +41,7 @@
             repentogonCheckbox.Checked = _settings.RepentogonChecked;
             repentogonPathText.Text = _settings.RepentogonPath;
             backupBeforePlayCheckbox.Checked = _settings.AutoBackupBeforePlay;
-            sessionTime.Text = PlaytimeTracker.FormatSessionTime(TimeSpan.FromSeconds(_settings.LastSessionSeconds));
+            sessionTime.Text = PlaytimeTracker.FormatTime(TimeSpan.FromSeconds(_settings.LastSessionSeconds));
             totalTime.Text = PlaytimeTracker.FormatTotalPlaytime(_settings.LauncherPlaytimeSeconds);
             BetaReleaseCheckbox.Checked = _settings.UpdateChannel == UpdateChannel.Beta;
             int idx = ProfileSelection.Items.IndexOf(_settings.SelectedProfile);
