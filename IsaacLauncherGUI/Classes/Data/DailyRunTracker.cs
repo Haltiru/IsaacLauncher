@@ -69,7 +69,7 @@ namespace IsaacLauncherGUI
             {
 
 
-                if (save == null) snapshot.Add(Convert.ToString(index), -1);
+                if (save == null) snapshot.Add(Convert.ToString(index), -2);
                 else
                 {
                     dailyRunCount = SaveFileReader.GetDailyRunCount(save);
@@ -90,7 +90,9 @@ namespace IsaacLauncherGUI
 
             foreach (var save in after)
             {
-                if ((before.ContainsKey(save.Key) && (before[save.Key] < save.Value)) && (before[save.Key] > -1 && save.Value > -1)) changedSaves.Add(save.Value);
+                if (!before.ContainsKey(save.Key)) changedSaves.Add(-1);
+                else if (before[save.Key] < save.Value && before[save.Key] > -1 && save.Value > -1) changedSaves.Add(save.Value);
+                else if (before[save.Key] == -2 && save.Value > -1) changedSaves.Add(save.Value);
                 else changedSaves.Add(-1);
             }
             return changedSaves;

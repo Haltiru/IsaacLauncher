@@ -86,7 +86,11 @@ namespace IsaacLauncherGUI
 
             string path = GetSaveDirectory(launchmode, out bool cloudState);
 
-            if (path == null || !Directory.Exists(path)) return list;
+            if (path == null || !Directory.Exists(path))
+            {
+                for (int i = 0; i < 3; i++) list.Add(null);
+                return list;
+            }
             if (!cloudState) saveFilename = "persistentgamedataX.dat";
             else if (cloudState) saveFilename = "rep+persistentgamedataX.dat";
             for (int i = 1; i < 4; i++)
