@@ -18,6 +18,7 @@ namespace IsaacLauncherGUI
         public long LastSessionSeconds { get; set; } = 0;
         public long LauncherPlaytimeSeconds { get; set; } = 0;
         public string SelectedProfile { get; set; } = "No profile selected";
+        public bool DailyRunProgressInitialized { get; set; } = false;
         //settings
         public UpdateChannel UpdateChannel { get; set; } = UpdateChannel.Stable;
         public bool InstantLaunch { get; set; } = false;

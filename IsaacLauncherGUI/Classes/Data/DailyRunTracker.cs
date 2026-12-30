@@ -4,59 +4,88 @@ namespace IsaacLauncherGUI
 {
     public static class DailyRunTracker
     {
+
+        private static async Task<int?> SelectDailyRunSave(List<(int Slot, int Count)> saves, Form owner)
+        {
+            if (saves.Count == 0) return null;
+            if (saves.Count == 1) return saves[0].Count;
+            PopupUserControl.PopupChoice choice = await PopupManager.ShowAsync(
+            owner,
+            "MULTIPLE DAILY RUNS DETECTED",
+            "Multiple save files have recorded a Daily Run. Which save file would you like to track for the Dedication achievement?",
+            saves.Count > 0 ? $"SAVE {saves[0].Slot} {saves[0].Count}/31" : null,
+            saves.Count > 1 ? $"SAVE {saves[1].Slot} {saves[1].Count}/31" : null,
+            saves.Count > 2 ? $"SAVE {saves[2].Slot} {saves[2].Count}/31" : null,
+            SystemSounds.Question
+            );
+
+            switch (choice)
+            {
+                case PopupUserControl.PopupChoice.Primary:
+                    return saves[0].Count;
+
+                case PopupUserControl.PopupChoice.Secondary:
+                    return saves[1].Count;
+
+                case PopupUserControl.PopupChoice.Tertiary:
+                    return saves[2].Count;
+
+                default: return null;
+            }
+        }
+
+        public static async Task StartDailyRunProgressInitializing(AppSettings settings, LaunchMode launchMode, Form owner)
+        {
+            List<(int Slot, int Count)> validSaves = new List<(int, int)>();
+            List<string> saves = SavePathFinder.GetSaveList(launchMode);
+
+            for (int i = 0; i < saves.Count; i++)
+            {
+                int? dailyRunCount = SaveFileReader.GetDailyRunCount(saves[i]);
+
+                if (dailyRunCount.HasValue) validSaves.Add((i + 1, dailyRunCount.Value));
+            }
+            
+            int? selectedCount = await SelectDailyRunSave(validSaves, owner);
+            if (!selectedCount.HasValue) return;
+
+            settings.DailyStreak = selectedCount.Value;
+            settings.DailyRunProgressInitialized = true;
+            AppConfig.Save(settings);
+            return;
+        }
+
         public static async Task UpdateDailyRunStreak(List<int> changes, AppSettings settings, Form owner)
         {
             List<(int Slot, int Count)> changedSaves = new List<(int, int)>();
             for (int i = 0; i < changes.Count; i++) if (changes[i] > -1) changedSaves.Add((i + 1, changes[i]));
 
             if (changedSaves.Count == 0) return;
-            if (changedSaves.Count == 1) settings.DailyStreak = changedSaves[0].Count;
-            if (changedSaves.Count > 1)
+
+            bool wasHidden = !owner.Visible;
+
+            if (changedSaves.Count > 1 && wasHidden)
             {
-                bool wasHidden = !owner.Visible;
-
-                if (wasHidden)
-                {
-                    owner.Show();
-                    owner.Activate();
-                }
-
-                try
-                {
-                    PopupUserControl.PopupChoice choice = await PopupManager.ShowAsync(
-                    owner,
-                    "MULTIPLE DAILY RUNS DETECTED",
-                    "Multiple save files have recorded a Daily Run. Which save file would you like to track for the Dedication achievement?",
-                    changedSaves.Count > 0 ? $"SAVE {changedSaves[0].Slot} {changedSaves[0].Count}/31" : null,
-                    changedSaves.Count > 1 ? $"SAVE {changedSaves[1].Slot} {changedSaves[1].Count}/31" : null,
-                    changedSaves.Count > 2 ? $"SAVE {changedSaves[2].Slot} {changedSaves[2].Count}/31" : null,
-                    SystemSounds.Question
-                    );
-
-                    switch (choice)
-                    {
-                        case PopupUserControl.PopupChoice.Primary:
-                            settings.DailyStreak = changedSaves[0].Count;
-                            break;
-
-                        case PopupUserControl.PopupChoice.Secondary:
-                            settings.DailyStreak = changedSaves[1].Count;
-                            break;
-
-                        case PopupUserControl.PopupChoice.Tertiary:
-                            settings.DailyStreak = changedSaves[2].Count;
-                            break;
-                    }
-                }
-                finally
-                {
-                    if (wasHidden) owner.Hide();
-                }
+                owner.Show();
+                owner.Activate();
             }
 
+            int? selectedCount;
+
+            try
+            {
+                selectedCount = await SelectDailyRunSave(changedSaves, owner);
+            }
+            finally
+            {
+                if (changedSaves.Count > 1 && wasHidden) owner.Hide();
+            }
+
+            if (!selectedCount.HasValue) return;
+
+            settings.DailyStreak = selectedCount.Value;
             settings.LastDailyRun = DateTime.UtcNow.ToString("o");
             AppConfig.Save(settings);
-            return;
         }
 
         public static Dictionary<string, int> GetSaveSnapshot(LaunchMode launchmode)
@@ -67,8 +96,6 @@ namespace IsaacLauncherGUI
             int? dailyRunCount = null;
             foreach (var save in saves)
             {
-
-
                 if (save == null) snapshot.Add(Convert.ToString(index), -2);
                 else
                 {

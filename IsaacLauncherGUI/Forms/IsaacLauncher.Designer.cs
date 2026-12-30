@@ -635,7 +635,7 @@
             repentogonCheckbox.TabIndex = 19;
             repentogonCheckbox.Text = "start with repentogon";
             repentogonCheckbox.UseVisualStyleBackColor = true;
-            repentogonCheckbox.CheckedChanged += CheckBox_CheckedChanged;
+            repentogonCheckbox.CheckedChanged += smart_CheckedChanged;
             // 
             // smart
             // 
@@ -652,7 +652,7 @@
             smart.TabIndex = 4;
             smart.Text = "Auto Start Daily";
             smart.UseVisualStyleBackColor = true;
-            smart.CheckedChanged += CheckBox_CheckedChanged;
+            smart.CheckedChanged += smart_CheckedChanged;
             // 
             // mods
             // 
@@ -670,7 +670,7 @@
             mods.TabIndex = 2;
             mods.Text = "Start with mods";
             mods.UseVisualStyleBackColor = true;
-            mods.CheckedChanged += CheckBox_CheckedChanged;
+            mods.CheckedChanged += smart_CheckedChanged;
             // 
             // panel3
             // 
@@ -1293,7 +1293,7 @@
             portable.TabIndex = 15;
             portable.Text = "Use Portable version";
             portable.UseVisualStyleBackColor = true;
-            portable.CheckedChanged += CheckBox_CheckedChanged;
+            portable.CheckedChanged += smart_CheckedChanged;
             // 
             // instantLaunch
             // 
@@ -1350,7 +1350,7 @@
             custom.TabIndex = 3;
             custom.Text = "Use Custom version";
             custom.UseVisualStyleBackColor = true;
-            custom.CheckedChanged += CheckBox_CheckedChanged;
+            custom.CheckedChanged += smart_CheckedChanged;
             // 
             // pathText
             // 

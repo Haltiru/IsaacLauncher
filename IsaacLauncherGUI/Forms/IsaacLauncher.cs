@@ -644,12 +644,14 @@ namespace IsaacLauncherGUI
             label25.Text = $"{(repentogonEnabled ? "ON" : "OFF")} / {(modsEnabled ? "ON" : "OFF")}";
         }
 
-        private void CheckBox_CheckedChanged(object sender, EventArgs e)
+        private async void smart_CheckedChanged(object sender, EventArgs e)
         {
             if (_loadingSettings || _settings == null) return;
 
             if (sender == portable || sender == custom) UpdateModeUI();
             else if (sender == smart) UpdateStreakUI();
+
+            if (smart.Checked && !_settings.DailyRunProgressInitialized) await DailyRunTracker.StartDailyRunProgressInitializing(_settings, GetLaunchMode(), this);
 
             UpdateGameInfo();
         }
@@ -701,11 +703,13 @@ namespace IsaacLauncherGUI
             exportButton.Visible = i > 0 && i < ProfileSelection.Items.Count - 1;
         }
 
-        private async void ApplyProfile(Profile profile)
+        private async void ApplyProfile(Profile profile, AppSettings settings)
         {
             if (profile == null) return;
             mods.Checked = profile.ModsEnabled;
             smart.Checked = profile.SmartStartEnabled;
+            if (smart.Checked && !settings.DailyRunProgressInitialized) await DailyRunTracker.StartDailyRunProgressInitializing(settings, GetLaunchMode(), this);
+
             if (profile.RepentogonEnabled && GetLaunchMode() == LaunchMode.Steam) repentogonCheckbox.Checked = true;
             else repentogonCheckbox.Checked = false;
             EnsureModManager();
@@ -744,7 +748,7 @@ namespace IsaacLauncherGUI
             {
                 _lastProfileIndex = selectedIndex;
                 _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
-                ApplyProfile(_activeProfile);
+                ApplyProfile(_activeProfile, _settings);
                 return;
             }
             else
@@ -905,7 +909,7 @@ namespace IsaacLauncherGUI
 
 
             EnsureModManager();
-            ApplyProfile(_activeProfile);
+            ApplyProfile(_activeProfile, _settings);
             UpdateProfileButtons();
 
             int missing = _modManager == null ? 0 : importedProfile.ModList.Count(m => !_modManager.Mods.Any(x => string.Equals(x.FolderName, m.FolderName, StringComparison.OrdinalIgnoreCase)));
@@ -1086,7 +1090,7 @@ namespace IsaacLauncherGUI
             if (ProfileSelection.SelectedIndex > 0 && ProfileSelection.SelectedIndex < ProfileSelection.Items.Count - 1)
             {
                 _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
-                ApplyProfile(_activeProfile);
+                ApplyProfile(_activeProfile, _settings);
             }
             UpdateProfileButtons();
             _updateManager = new UpdateManager(_settings, this);
