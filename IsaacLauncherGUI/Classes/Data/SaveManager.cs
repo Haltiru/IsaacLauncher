@@ -42,13 +42,13 @@ namespace IsaacLauncherGUI
             for (int i = 1; i <= 3; i++)
             {
 
-                string today = DateTime.Now.ToString("yyyyMMdd");
-                DateTime todayInt = DateTime.ParseExact(today, "yyyyMMdd", null);
+                string today = DateTime.Now.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+                DateTime todayInt = DateTime.ParseExact(today, "yyyyMMdd", CultureInfo.InvariantCulture);
                 string saveFileName = "";
                 if (IsPortable) saveFileName = $"rep+persistentgamedata{i}.dat";
                 else
                 {
-                    while ((todayInt > DateTime.ParseExact("20241118", "yyyyMMdd", null)))
+                    while ((todayInt > DateTime.ParseExact("20241118", "yyyyMMdd", CultureInfo.InvariantCulture)))
                     {
                         saveFileName = $"{today}.rep+persistentgamedata{i}.dat";
                         if (File.Exists(Path.Combine(correctedPath, saveFileName)))
@@ -56,7 +56,7 @@ namespace IsaacLauncherGUI
                             break;
                         }
                         todayInt = todayInt.AddDays(-1);
-                        today = todayInt.ToString("yyyyMMdd");
+                        today = todayInt.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
                     }
                 }
 

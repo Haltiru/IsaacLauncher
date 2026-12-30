@@ -55,7 +55,7 @@ namespace IsaacLauncherGUI
             if (_settings.Reminder) return true;
             if (string.IsNullOrEmpty(_settings.LastUpdateCheck)) return true;
             DateTime lastCheck;
-            if (DateTime.TryParse(_settings.LastUpdateCheck, out lastCheck))
+            if (DateTime.TryParse(_settings.LastUpdateCheck, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out lastCheck))
             {
                 TimeSpan timeSinceLastCheck = DateTime.Now - lastCheck;
                 if (timeSinceLastCheck.TotalHours < 0.01) return false;

@@ -10,7 +10,7 @@
         }
         public static string FormatTime(TimeSpan elapsed, bool alwaysShowHours = false)
         {
-            elapsed = TimeSpan.FromSeconds(Math.Ceiling(elapsed.TotalSeconds));
+            if (!alwaysShowHours) elapsed = TimeSpan.FromSeconds(Math.Ceiling(elapsed.TotalSeconds));
             int hours = (int)elapsed.TotalHours;
             int minutes = elapsed.Minutes;
             int seconds = elapsed.Seconds;

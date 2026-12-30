@@ -302,7 +302,7 @@ namespace IsaacLauncherGUI
         public void StreakChecker(AppSettings settings)
         {
             DateTime now = DateTime.Now;
-            bool hasValidLastRun = DateTime.TryParse(settings.LastRun,null,DateTimeStyles.RoundtripKind,out DateTime lastRun);
+            bool hasValidLastRun = DateTime.TryParse(settings.LastRun, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind,out DateTime lastRun);
             DateTime today = now.Date;
             DateTime yesterday = today.AddDays(-1);
             if (!hasValidLastRun) settings.Streak = 1;

@@ -80,7 +80,7 @@ namespace IsaacLauncherGUI
             }
             catch (JsonException ex)
             {
-                string backupPath = filePath + ".corrupted-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff") + ".bak";
+                string backupPath = filePath + ".corrupted-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff", CultureInfo.InvariantCulture) + ".bak";
 
                 File.Copy(filePath, backupPath);
 
