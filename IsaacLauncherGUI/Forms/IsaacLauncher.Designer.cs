@@ -65,7 +65,11 @@
             mods = new CheckBox();
             panel3 = new Panel();
             panel9 = new Panel();
+            Runs = new Label();
+            label9 = new Label();
+            NextDailyRunTime = new Label();
             moreRuns = new Label();
+            NextDailyRunCounterLabel = new Label();
             label26 = new Label();
             DailyRunCounter = new Label();
             label10 = new Label();
@@ -682,7 +686,11 @@
             // 
             panel9.BackgroundImage = Properties.Resources.button;
             panel9.BackgroundImageLayout = ImageLayout.Stretch;
+            panel9.Controls.Add(Runs);
+            panel9.Controls.Add(label9);
+            panel9.Controls.Add(NextDailyRunTime);
             panel9.Controls.Add(moreRuns);
+            panel9.Controls.Add(NextDailyRunCounterLabel);
             panel9.Controls.Add(label26);
             panel9.Controls.Add(DailyRunCounter);
             panel9.Controls.Add(label10);
@@ -699,30 +707,82 @@
             panel9.Controls.Add(panel11);
             panel9.Controls.Add(label17);
             panel9.Controls.Add(label15);
-            panel9.Location = new Point(0, 118);
+            panel9.Location = new Point(0, 102);
             panel9.Name = "panel9";
-            panel9.Size = new Size(356, 220);
+            panel9.Size = new Size(356, 228);
             panel9.TabIndex = 15;
+            // 
+            // Runs
+            // 
+            Runs.Font = new Font("Microsoft Sans Serif", 11.249999F);
+            Runs.ForeColor = Color.FromArgb(84, 76, 74);
+            Runs.ImeMode = ImeMode.NoControl;
+            Runs.Location = new Point(296, 168);
+            Runs.Name = "Runs";
+            Runs.Size = new Size(45, 24);
+            Runs.TabIndex = 42;
+            Runs.Text = "runs";
+            Runs.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // label9
+            // 
+            label9.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            label9.ForeColor = Color.FromArgb(84, 76, 74);
+            label9.ImeMode = ImeMode.NoControl;
+            label9.Location = new Point(17, 166);
+            label9.Name = "label9";
+            label9.Size = new Size(179, 24);
+            label9.TabIndex = 40;
+            label9.Tag = "KeepComic";
+            label9.Text = "until Dedication";
+            label9.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // NextDailyRunTime
+            // 
+            NextDailyRunTime.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            NextDailyRunTime.ForeColor = Color.FromArgb(84, 76, 74);
+            NextDailyRunTime.ImageAlign = ContentAlignment.MiddleRight;
+            NextDailyRunTime.ImeMode = ImeMode.NoControl;
+            NextDailyRunTime.Location = new Point(135, 190);
+            NextDailyRunTime.Name = "NextDailyRunTime";
+            NextDailyRunTime.Size = new Size(194, 28);
+            NextDailyRunTime.TabIndex = 41;
+            NextDailyRunTime.Tag = "";
+            NextDailyRunTime.Text = "HH:MM:SS";
+            NextDailyRunTime.TextAlign = ContentAlignment.MiddleRight;
             // 
             // moreRuns
             // 
-            moreRuns.Font = new Font("Comic Sans MS", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            moreRuns.ForeColor = Color.FromArgb(120, 120, 120);
+            moreRuns.Font = new Font("Upheaval TT (BRK)", 20.25F);
+            moreRuns.ForeColor = Color.FromArgb(84, 76, 74);
             moreRuns.ImeMode = ImeMode.NoControl;
-            moreRuns.Location = new Point(20, 181);
+            moreRuns.Location = new Point(205, 166);
             moreRuns.Name = "moreRuns";
-            moreRuns.Size = new Size(309, 28);
+            moreRuns.Size = new Size(97, 28);
             moreRuns.TabIndex = 39;
-            moreRuns.Tag = "KeepComic";
-            moreRuns.Text = "xx more run til Dedication!";
-            moreRuns.TextAlign = ContentAlignment.MiddleCenter;
+            moreRuns.Tag = "";
+            moreRuns.Text = "xx/31";
+            moreRuns.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // NextDailyRunCounterLabel
+            // 
+            NextDailyRunCounterLabel.Font = new Font("Upheaval TT (BRK)", 14.2499981F);
+            NextDailyRunCounterLabel.ForeColor = Color.FromArgb(84, 76, 74);
+            NextDailyRunCounterLabel.ImeMode = ImeMode.NoControl;
+            NextDailyRunCounterLabel.Location = new Point(17, 190);
+            NextDailyRunCounterLabel.Name = "NextDailyRunCounterLabel";
+            NextDailyRunCounterLabel.Size = new Size(126, 24);
+            NextDailyRunCounterLabel.TabIndex = 40;
+            NextDailyRunCounterLabel.Tag = "";
+            NextDailyRunCounterLabel.Text = "next Daily";
+            NextDailyRunCounterLabel.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label26
             // 
             label26.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label26.ForeColor = Color.FromArgb(84, 76, 74);
             label26.ImeMode = ImeMode.NoControl;
-            label26.Location = new Point(296, 157);
+            label26.Location = new Point(296, 142);
             label26.Name = "label26";
             label26.Size = new Size(45, 24);
             label26.TabIndex = 38;
@@ -734,7 +794,7 @@
             DailyRunCounter.Font = new Font("Microsoft Sans Serif", 20.25F);
             DailyRunCounter.ForeColor = Color.FromArgb(84, 76, 74);
             DailyRunCounter.ImeMode = ImeMode.NoControl;
-            DailyRunCounter.Location = new Point(171, 156);
+            DailyRunCounter.Location = new Point(171, 142);
             DailyRunCounter.Name = "DailyRunCounter";
             DailyRunCounter.RightToLeft = RightToLeft.No;
             DailyRunCounter.Size = new Size(131, 24);
@@ -747,7 +807,7 @@
             label10.Font = new Font("Microsoft Sans Serif", 20.25F);
             label10.ForeColor = Color.FromArgb(84, 76, 74);
             label10.ImeMode = ImeMode.NoControl;
-            label10.Location = new Point(202, 155);
+            label10.Location = new Point(202, 142);
             label10.Name = "label10";
             label10.RightToLeft = RightToLeft.No;
             label10.Size = new Size(100, 24);
@@ -759,7 +819,7 @@
             // 
             panel12.BackColor = Color.FromArgb(84, 76, 74);
             panel12.EdgeColor = Color.Transparent;
-            panel12.Location = new Point(20, 152);
+            panel12.Location = new Point(20, 140);
             panel12.Name = "panel12";
             panel12.Padding = new Padding(5);
             panel12.Size = new Size(309, 2);
@@ -772,7 +832,7 @@
             label25.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             label25.ForeColor = Color.FromArgb(84, 76, 74);
             label25.ImeMode = ImeMode.NoControl;
-            label25.Location = new Point(171, 124);
+            label25.Location = new Point(171, 112);
             label25.Name = "label25";
             label25.Size = new Size(162, 24);
             label25.TabIndex = 37;
@@ -784,7 +844,7 @@
             StreakCounterText.Font = new Font("Upheaval TT (BRK)", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
             StreakCounterText.ForeColor = Color.FromArgb(84, 76, 74);
             StreakCounterText.ImeMode = ImeMode.NoControl;
-            StreakCounterText.Location = new Point(17, 155);
+            StreakCounterText.Location = new Point(17, 142);
             StreakCounterText.Name = "StreakCounterText";
             StreakCounterText.Size = new Size(179, 24);
             StreakCounterText.TabIndex = 6;
@@ -796,7 +856,7 @@
             label24.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label24.ForeColor = Color.FromArgb(84, 76, 74);
             label24.ImeMode = ImeMode.NoControl;
-            label24.Location = new Point(171, 101);
+            label24.Location = new Point(171, 88);
             label24.Name = "label24";
             label24.Size = new Size(162, 24);
             label24.TabIndex = 36;
@@ -808,7 +868,7 @@
             label23.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             label23.ForeColor = Color.FromArgb(84, 76, 74);
             label23.ImeMode = ImeMode.NoControl;
-            label23.Location = new Point(17, 124);
+            label23.Location = new Point(17, 112);
             label23.Name = "label23";
             label23.Size = new Size(162, 24);
             label23.TabIndex = 35;
@@ -820,7 +880,7 @@
             label22.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label22.ForeColor = Color.FromArgb(84, 76, 74);
             label22.ImeMode = ImeMode.NoControl;
-            label22.Location = new Point(17, 101);
+            label22.Location = new Point(17, 88);
             label22.Name = "label22";
             label22.Size = new Size(162, 24);
             label22.TabIndex = 34;
@@ -832,7 +892,7 @@
             totalTime.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             totalTime.ForeColor = Color.FromArgb(84, 76, 74);
             totalTime.ImeMode = ImeMode.NoControl;
-            totalTime.Location = new Point(171, 67);
+            totalTime.Location = new Point(171, 64);
             totalTime.Name = "totalTime";
             totalTime.Size = new Size(162, 24);
             totalTime.TabIndex = 33;
@@ -844,7 +904,7 @@
             sessionTime.Font = new Font("Microsoft Sans Serif", 14.2499981F);
             sessionTime.ForeColor = Color.FromArgb(84, 76, 74);
             sessionTime.ImeMode = ImeMode.NoControl;
-            sessionTime.Location = new Point(17, 67);
+            sessionTime.Location = new Point(17, 64);
             sessionTime.Name = "sessionTime";
             sessionTime.Size = new Size(162, 24);
             sessionTime.TabIndex = 32;
@@ -1902,6 +1962,10 @@
         private PictureBox StreakReminderToolTip;
         private CheckBox streakReminderCheckbox;
         private Label moreRuns;
+        private Label NextDailyRunCounterLabel;
+        private Label NextDailyRunTime;
+        private Label label9;
+        private Label Runs;
     }
 }
 

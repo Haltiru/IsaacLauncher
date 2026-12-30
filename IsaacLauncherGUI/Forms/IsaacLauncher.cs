@@ -215,27 +215,29 @@ namespace IsaacLauncherGUI
             if (isSmart)
             {
                 StreakCounterText.Text = "Daily Streak";
-                panel9.Height = 220;
+                panel9.Height = 228;
                 moreRuns.Visible = true;
             }
             else { 
                 StreakCounterText.Text = "Streak";
-                panel9.Height = 200;
+                panel9.Height = 180;
                 moreRuns.Visible = false;
             }
 
             DailyRunCounter.Visible = isSmart;
             label10.Visible = !isSmart;
 
-            string DailyStreak = _settings.DailyStreak.ToString();
-            string Streak = _settings.Streak.ToString();
+            string dailyStreak = _settings.DailyStreak.ToString();
+            string streak = _settings.Streak.ToString();
+            int runsNeeded = 31 - Convert.ToInt32(dailyStreak);
 
-            if (isSmart ? DailyStreak == "1" : Streak == "1") label26.Text = "Day";
+            if (isSmart ? dailyStreak == "1" : streak == "1") label26.Text = "Day";
             else label26.Text = "Days";
 
-            DailyRunCounter.Text = $"{DailyStreak}/31"; ;
-            moreRuns.Text = $"{31 - Convert.ToInt32(DailyStreak)} more {(Convert.ToInt32(DailyStreak) >= 1 ? "runs" : "run")} until Dedication!";
-            label10.Text = Streak;
+            DailyRunCounter.Text = $"{dailyStreak}/31"; ;
+            moreRuns.Text = $"{runsNeeded}";
+            Runs.Text = runsNeeded == 1 ? "run" : "runs";
+            label10.Text = streak;
         }
 
         private void UpdatePortableUI()
