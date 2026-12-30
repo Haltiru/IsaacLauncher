@@ -6,33 +6,22 @@ IsaacLauncher is an unofficial, fan-made Windows application that makes it easie
 
 **Latest stable version: `v0.12.1` — Profile Export & Import**
 
-**Latest beta version: `v0.12.2-beta.2` — Daily Run Tracker & Reminder Improvements**
-
 [📥 Download Latest Stable Release](https://github.com/Haltiru/IsaacLauncher/releases/latest) · [🧪 All Releases (including Betas)](https://github.com/Haltiru/IsaacLauncher/releases) · [🐛 Report a Bug](https://github.com/Haltiru/IsaacLauncher/issues) · [💡 Suggest a Feature](https://github.com/Haltiru/IsaacLauncher/issues)
 
 ---
 
-## What's New in v0.12.1
+## What's New in v0.12.2
 
-This release introduces Profile Export & Import, allowing users to back up their profiles and transfer them between installations. It also includes several bug fixes and reliability improvements.
+This release introduces Daily Run tracking and improves the Streak Reminder experience, alongside several bug fixes and reliability improvements.
 
-- **Profile Export:** Export saved profiles to files for backup or sharing.
-- **Profile Import:** Import previously exported profiles into IsaacLauncher.
+- **Daily Run Tracker:** Track Daily Run participation toward the Dedication achievement.
+- **Three Save Slots:** Detect Daily Run progress across all three save slots.
+- **Daily Run Progress:** Display the tracked Daily Run progress.
+- **Multiple Save Slot Handling:** When multiple save files record new Daily Run progress, choose which save slot should be tracked.
+- **Streak Reminder:** Optionally schedule a daily reminder at 20:00.
+- **Reminder Integration:** When the main launcher is already running, a game launch requested through the Streak Reminder is forwarded to the existing launcher instance.
+- **Portable Save Detection:** Improved save slot filename handling for compatible portable installations.
 - Various bug fixes and reliability improvements.
-
-See the [release notes](https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.1) for more details.
-
-## What's New in v0.12.2-beta.2
-
-This beta improves Daily Run tracking and integrates it into the Streak Reminder launch flow.
-
-- **Streak Reminder Integration:** Daily Run progress is now checked when a game launched through the Streak Reminder closes.
-- **Multiple Save Slot Handling:** When multiple save files record Daily Run progress, the launcher asks which save file should be tracked.
-- **Reminder Improvements:** Improved error handling and cleanup during the game monitoring process.
-- **Portable Save Detection:** Fixed save slot filename handling for portable installations.
-
-> [!WARNING]
-> This is a beta release. Features may be unfinished and bugs may occur. Please report any issues you encounter.
 
 ---
 
@@ -50,9 +39,9 @@ This beta improves Daily Run tracking and integrates it into the Streak Reminder
 
 ![Tools tab showing save backup controls](docs/screenshots/tools-tab.png)
 
-###  About — Updates & Links
+### About — Updates & Links
 
-![About tab showing beta update option and project links](docs/screenshots/about-tab.png)
+![About tab showing update options and project links](docs/screenshots/about-tab.png)
 
 ### Mod Manager
 
@@ -223,7 +212,7 @@ Improved update installation, recovery, configuration reliability, window positi
 - Daily Run progress display.
 - Optional scheduled Streak Reminder.
 - Daily Run Tracker integration into the Streak Reminder launch flow.
-- Improved handling of multiple save slots.
+- Improved handling of multiple save slots and portable save detection.
 - Bug fixes and reliability improvements.
 
 ### Future v0.x Releases
