@@ -4,7 +4,7 @@
 
 IsaacLauncher is an unofficial, fan-made Windows application that makes it easier to launch *The Binding of Isaac: Repentance+*, manage mods and profiles, back up saves, and customize how the game starts.
 
-**Latest stable version: `v0.12.1` — Profile Export & Import**
+**Latest stable version: `v0.12.2` — Reminder & Daily Run Tracker-**
 
 [📥 Download Latest Stable Release](https://github.com/Haltiru/IsaacLauncher/releases/latest) · [🧪 All Releases (including Betas)](https://github.com/Haltiru/IsaacLauncher/releases) · [🐛 Report a Bug](https://github.com/Haltiru/IsaacLauncher/issues) · [💡 Suggest a Feature](https://github.com/Haltiru/IsaacLauncher/issues)
 

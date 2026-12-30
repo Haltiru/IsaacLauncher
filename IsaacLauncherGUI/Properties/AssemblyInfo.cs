@@ -28,5 +28,5 @@
 //
 [assembly: AssemblyVersion("0.12.2")]
 [assembly: AssemblyFileVersion("0.12.2")]
-[assembly: AssemblyInformationalVersion("0.12.2-beta.2")]
+[assembly: AssemblyInformationalVersion("0.12.2")]
 [assembly: System.Runtime.Versioning.SupportedOSPlatform("windows")]
