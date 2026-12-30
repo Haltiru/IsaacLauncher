@@ -241,46 +241,64 @@ namespace IsaacLauncherGUI
             }
         }
 
+        private void UpdateDailyRunTimerUI()
+        {
+            bool isDailyRunAvailable = DailyRunHelper.IsDailyRunAvailable(_settings);
+            ChangeNextDailyRunTimeState(isDailyRunAvailable);
+            if (!isDailyRunAvailable)
+            {
+                _dailyRunTimer.Interval = GetRealSeconds();
+                _dailyRunTimer.Start();
+            }
+        }
+
         private void UpdateStreakUI()
         {
             bool isSmart = smart.Checked;
+            bool dedicationCompleted = _settings.DailyStreak >= 31;
+            string dailyStreak = _settings.DailyStreak.ToString();
+            string streak = _settings.Streak.ToString();
+            int runsNeeded = Math.Max(0, 31 - _settings.DailyStreak);
 
-            if (isSmart)
-            {     
-                StreakCounterText.Text = "Daily Streak";
+            StreakCounterText.Text = isSmart ? "Daily Streak" : "Streak";
+
+            if (isSmart && !dedicationCompleted)
+            {
                 panel9.Height = 228;
-
-                bool isDailyRunAvailable = DailyRunHelper.IsDailyRunAvailable(_settings);
-                ChangeNextDailyRunTimeState(isDailyRunAvailable);
-                if (!isDailyRunAvailable)
-                {
-                    _dailyRunTimer.Interval = GetRealSeconds();
-                    _dailyRunTimer.Start();
-                }
+                DailyRunCounter.Text = $"{dailyStreak}/31";
+                NextDailyRunCounterLabel.Location = new Point(17, 190);
+                NextDailyRunTime.Location = new Point(139, 190);
+                UpdateDailyRunTimerUI(); 
+            }     
+            else if (isSmart && dedicationCompleted) 
+            {
+                panel9.Height = 205;
+                NextDailyRunCounterLabel.Location = new Point(17, 166);
+                NextDailyRunTime.Location = new Point(139, 166);
+                DailyRunCounter.Text = $"{dailyStreak}";
+                UpdateDailyRunTimerUI();
             }
-            else {
-                StreakCounterText.Text = "Streak";
+            else if (!isSmart)
+            {
                 panel9.Height = 180;
                 _dailyRunTimer.Stop();
+                NextDailyRunCounterLabel.Location = new Point(17, 190);
+                NextDailyRunTime.Location = new Point(139, 190);
             }
 
             DailyRunCounter.Visible = isSmart;
-            moreRuns.Visible = isSmart;
-            Runs.Visible = isSmart;
-            label9.Visible = isSmart;
+            moreRuns.Visible = isSmart && !dedicationCompleted;
+            Runs.Visible = isSmart && !dedicationCompleted;
+            label9.Visible = isSmart && !dedicationCompleted;
             NextDailyRunTime.Visible = isSmart;
             NextDailyRunCounterLabel.Visible = isSmart;
 
             label10.Visible = !isSmart;
 
-            string dailyStreak = _settings.DailyStreak.ToString();
-            string streak = _settings.Streak.ToString();
-            int runsNeeded = 31 - Convert.ToInt32(dailyStreak);
-
             if (isSmart ? dailyStreak == "1" : streak == "1") label26.Text = "Day";
             else label26.Text = "Days";
 
-            DailyRunCounter.Text = $"{dailyStreak}/31"; ;
+            
             moreRuns.Text = $"{runsNeeded}";
             Runs.Text = runsNeeded == 1 ? "run" : "runs";
             label10.Text = streak;
@@ -651,7 +669,11 @@ namespace IsaacLauncherGUI
             if (sender == portable || sender == custom) UpdateModeUI();
             else if (sender == smart) UpdateStreakUI();
 
-            if (smart.Checked && !_settings.DailyRunProgressInitialized) await DailyRunTracker.StartDailyRunProgressInitializing(_settings, GetLaunchMode(), this);
+            if (smart.Checked && !_settings.DailyRunProgressInitialized)
+            {
+                await DailyRunTracker.StartDailyRunProgressInitializing(_settings, GetLaunchMode(), this);
+                UpdateStreakUI();
+            }
 
             UpdateGameInfo();
         }
@@ -703,12 +725,11 @@ namespace IsaacLauncherGUI
             exportButton.Visible = i > 0 && i < ProfileSelection.Items.Count - 1;
         }
 
-        private async void ApplyProfile(Profile profile, AppSettings settings)
+        private async void ApplyProfile(Profile profile)
         {
             if (profile == null) return;
             mods.Checked = profile.ModsEnabled;
             smart.Checked = profile.SmartStartEnabled;
-            if (smart.Checked && !settings.DailyRunProgressInitialized) await DailyRunTracker.StartDailyRunProgressInitializing(settings, GetLaunchMode(), this);
 
             if (profile.RepentogonEnabled && GetLaunchMode() == LaunchMode.Steam) repentogonCheckbox.Checked = true;
             else repentogonCheckbox.Checked = false;
@@ -748,7 +769,7 @@ namespace IsaacLauncherGUI
             {
                 _lastProfileIndex = selectedIndex;
                 _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
-                ApplyProfile(_activeProfile, _settings);
+                ApplyProfile(_activeProfile);
                 return;
             }
             else
@@ -909,7 +930,7 @@ namespace IsaacLauncherGUI
 
 
             EnsureModManager();
-            ApplyProfile(_activeProfile, _settings);
+            ApplyProfile(_activeProfile);
             UpdateProfileButtons();
 
             int missing = _modManager == null ? 0 : importedProfile.ModList.Count(m => !_modManager.Mods.Any(x => string.Equals(x.FolderName, m.FolderName, StringComparison.OrdinalIgnoreCase)));
@@ -1090,7 +1111,7 @@ namespace IsaacLauncherGUI
             if (ProfileSelection.SelectedIndex > 0 && ProfileSelection.SelectedIndex < ProfileSelection.Items.Count - 1)
             {
                 _activeProfile = _profileManager.GetProfile(ProfileSelection.SelectedItem.ToString());
-                ApplyProfile(_activeProfile, _settings);
+                ApplyProfile(_activeProfile);
             }
             UpdateProfileButtons();
             _updateManager = new UpdateManager(_settings, this);

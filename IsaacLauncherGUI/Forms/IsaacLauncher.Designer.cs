@@ -717,9 +717,9 @@
             Runs.Font = new Font("Microsoft Sans Serif", 11.249999F);
             Runs.ForeColor = Color.FromArgb(84, 76, 74);
             Runs.ImeMode = ImeMode.NoControl;
-            Runs.Location = new Point(296, 168);
+            Runs.Location = new Point(288, 166);
             Runs.Name = "Runs";
-            Runs.Size = new Size(45, 24);
+            Runs.Size = new Size(45, 28);
             Runs.TabIndex = 42;
             Runs.Text = "runs";
             Runs.TextAlign = ContentAlignment.MiddleRight;
@@ -743,7 +743,7 @@
             NextDailyRunTime.ForeColor = Color.FromArgb(84, 76, 74);
             NextDailyRunTime.ImageAlign = ContentAlignment.MiddleRight;
             NextDailyRunTime.ImeMode = ImeMode.NoControl;
-            NextDailyRunTime.Location = new Point(135, 190);
+            NextDailyRunTime.Location = new Point(139, 190);
             NextDailyRunTime.Name = "NextDailyRunTime";
             NextDailyRunTime.Size = new Size(194, 28);
             NextDailyRunTime.TabIndex = 41;
@@ -756,9 +756,9 @@
             moreRuns.Font = new Font("Upheaval TT (BRK)", 20.25F);
             moreRuns.ForeColor = Color.FromArgb(84, 76, 74);
             moreRuns.ImeMode = ImeMode.NoControl;
-            moreRuns.Location = new Point(205, 166);
+            moreRuns.Location = new Point(207, 166);
             moreRuns.Name = "moreRuns";
-            moreRuns.Size = new Size(97, 28);
+            moreRuns.Size = new Size(89, 28);
             moreRuns.TabIndex = 39;
             moreRuns.Tag = "";
             moreRuns.Text = "xx/31";
@@ -782,7 +782,7 @@
             label26.Font = new Font("Microsoft Sans Serif", 11.249999F);
             label26.ForeColor = Color.FromArgb(84, 76, 74);
             label26.ImeMode = ImeMode.NoControl;
-            label26.Location = new Point(296, 142);
+            label26.Location = new Point(288, 142);
             label26.Name = "label26";
             label26.Size = new Size(45, 24);
             label26.TabIndex = 38;
@@ -794,7 +794,7 @@
             DailyRunCounter.Font = new Font("Microsoft Sans Serif", 20.25F);
             DailyRunCounter.ForeColor = Color.FromArgb(84, 76, 74);
             DailyRunCounter.ImeMode = ImeMode.NoControl;
-            DailyRunCounter.Location = new Point(171, 142);
+            DailyRunCounter.Location = new Point(165, 142);
             DailyRunCounter.Name = "DailyRunCounter";
             DailyRunCounter.RightToLeft = RightToLeft.No;
             DailyRunCounter.Size = new Size(131, 24);
@@ -807,10 +807,10 @@
             label10.Font = new Font("Microsoft Sans Serif", 20.25F);
             label10.ForeColor = Color.FromArgb(84, 76, 74);
             label10.ImeMode = ImeMode.NoControl;
-            label10.Location = new Point(202, 142);
+            label10.Location = new Point(165, 142);
             label10.Name = "label10";
             label10.RightToLeft = RightToLeft.No;
-            label10.Size = new Size(100, 24);
+            label10.Size = new Size(131, 24);
             label10.TabIndex = 8;
             label10.Text = "0";
             label10.TextAlign = ContentAlignment.MiddleRight;
