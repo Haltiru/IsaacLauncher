@@ -549,7 +549,7 @@ namespace IsaacLauncherGUI
             if (await CheckForErrors(hiba)) return;
         }
 
-        private async Task LaunchGameAsync(bool isInstantLaunch)
+        private async Task LaunchGameAsync(bool isInstantLaunch, bool isReminderLaunch = false)
         {
             try
             {
@@ -562,7 +562,7 @@ namespace IsaacLauncherGUI
                 Process[] Isaac = Process.GetProcessesByName("isaac-ng");
                 if (Isaac.Length > 0)
                 {
-                    if (isInstantLaunch) return;
+                    if (isInstantLaunch || isReminderLaunch) return;
 
                     try
                     {
@@ -990,6 +990,13 @@ namespace IsaacLauncherGUI
             WindowActivationManager.TryBringToForeground(this);
             notifyIcon1.Visible = false;
         }
+
+        public async void LaunchFromReminder()
+        {
+            ShowMainWindow();
+            if (_currentGameStatus != GameStatus.Stopped) return;
+            await LaunchGameAsync(false, true);
+        }
         private void ShowApp(object sender, EventArgs e)
         {
             if (e is MouseEventArgs mouseEvent && mouseEvent.Button != MouseButtons.Left) return;
@@ -1084,7 +1091,6 @@ namespace IsaacLauncherGUI
             UpdateProfileButtons();
             _updateManager = new UpdateManager(_settings, this);
             UpdateUI();
-            //UpdateDailyRunStreak(new List<int> { 5, 12, 20 });
         }
     }
 }

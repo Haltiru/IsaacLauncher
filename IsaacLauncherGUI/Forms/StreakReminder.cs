@@ -1,8 +1,4 @@
-﻿using System;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using System.Runtime.InteropServices;
 
 namespace IsaacLauncherGUI
 {
@@ -56,6 +52,12 @@ namespace IsaacLauncherGUI
         {
             RemindLaunch.Enabled = false;
             CloseReminder.Enabled = false;
+
+            if (await SingleInstanceManager.RequestLaunchFromReminderAsync())
+            {
+                Close();
+                return;
+            }
 
             bool portable = settings.Portable;
             Launcher.LaunchMode mode =portable ? Launcher.LaunchMode.Portable :settings.Custom ? Launcher.LaunchMode.Custom :Launcher.LaunchMode.Steam;

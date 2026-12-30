@@ -498,6 +498,7 @@ namespace IsaacLauncherGUI
 
                 IsaacLauncher form = new IsaacLauncher();
                 manager.ShowWindowRequested += () => { if (!form.IsDisposed && form.IsHandleCreated) form.BeginInvoke(new Action(() => form.ShowMainWindow())); };
+                manager.LaunchFromReminderRequested += () =>{ if (!form.IsDisposed && form.IsHandleCreated)form.BeginInvoke(new Action(() => form.LaunchFromReminder()));};
 
                 var handle = form.Handle;
                 manager.StartListening();

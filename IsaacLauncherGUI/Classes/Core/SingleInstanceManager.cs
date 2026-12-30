@@ -16,6 +16,7 @@ namespace IsaacLauncherGUI.Classes
         private bool _ownsMutex = false;
         private bool _disposed = false;
         public event Action ShowWindowRequested;
+        public event Action LaunchFromReminderRequested;
         private CancellationTokenSource _cts = new CancellationTokenSource();
         private NamedPipeServerStream _activePipe;
         private Task _listeningTask;
@@ -77,8 +78,8 @@ namespace IsaacLauncherGUI.Classes
                     {
                         string message = await reader.ReadLineAsync().ConfigureAwait(false);
 
-                        if (message == "SHOW_WINDOW" && !_cts.IsCancellationRequested)
-                            ShowWindowRequested?.Invoke();
+                        if (message == "SHOW_WINDOW") ShowWindowRequested?.Invoke();
+                        else if (message == "LAUNCH_FROM_REMINDER") LaunchFromReminderRequested?.Invoke();
                     }
                 }
                 catch (ObjectDisposedException) when (_cts.IsCancellationRequested)
@@ -107,6 +108,31 @@ namespace IsaacLauncherGUI.Classes
 
                     pipe?.Dispose();
                 }
+            }
+        }
+
+        public static async Task<bool> RequestLaunchFromReminderAsync()
+        {
+            try
+            {
+                using (var pipe = new NamedPipeClientStream(".", PipeName, PipeDirection.Out, PipeOptions.Asynchronous))
+                {
+                    await pipe.ConnectAsync(500).ConfigureAwait(false);
+                    AllowSetForegroundWindow(ASFW_ANY);
+
+                    using (var writer = new StreamWriter(pipe))
+                    {
+                        writer.AutoFlush = true;
+                        await writer.WriteLineAsync("LAUNCH_FROM_REMINDER").ConfigureAwait(false);
+                    }
+                }
+
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is TimeoutException || ex is UnauthorizedAccessException)
+            {
+                Debug.WriteLine($"Failed to request launch from reminder: {ex}");
+                return false;
             }
         }
 
