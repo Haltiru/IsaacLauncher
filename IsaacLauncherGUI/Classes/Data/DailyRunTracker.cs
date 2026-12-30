@@ -120,9 +120,11 @@ namespace IsaacLauncherGUI
                 if (!before.ContainsKey(save.Key)) changedSaves.Add(-1);
                 else if (before[save.Key] < save.Value && before[save.Key] > -1 && save.Value > -1) changedSaves.Add(save.Value);
                 else if (before[save.Key] == -2 && save.Value > -1) changedSaves.Add(save.Value);
+                else if (before[save.Key] == -1 && save.Value >= 0) changedSaves.Add(save.Value);
                 else changedSaves.Add(-1);
             }
             return changedSaves;
         }
+
     }
 }
