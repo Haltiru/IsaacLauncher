@@ -16,11 +16,11 @@ This release introduces Daily Run tracking and improves the Streak Reminder expe
 
 - **Daily Run Tracker:** Track Daily Run participation toward the Dedication achievement.
 - **Three Save Slots:** Detect Daily Run progress across all three save slots.
-- **Daily Run Progress:** Display the tracked Daily Run progress.
+- **Daily Run Progress:** Display tracked Daily Run progress and the time until the next Daily Run becomes available.
 - **Multiple Save Slot Handling:** When multiple save files record new Daily Run progress, choose which save slot should be tracked.
+- **Existing Save Initialization:** Initialize Daily Run progress from existing save data when Smart Start is first enabled.
 - **Streak Reminder:** Optionally schedule a daily reminder at 20:00.
 - **Reminder Integration:** When the main launcher is already running, a game launch requested through the Streak Reminder is forwarded to the existing launcher instance.
-- **Portable Save Detection:** Improved save slot filename handling for compatible portable installations.
 - Various bug fixes and reliability improvements.
 
 ---
@@ -61,16 +61,16 @@ This release introduces Daily Run tracking and improves the Streak Reminder expe
 
 ### Game Launcher & Monitoring
 
-- **Multiple Launch Modes** - Launch through Steam, use a custom executable, or start an existing compatible portable installation.
-- **REPENTOGON Support** - Launch with a configured REPENTOGON executable.
+- **Multiple Launch Modes** - Launch through Steam, use a custom game installation folder, or start an existing compatible portable installation.
+- **REPENTOGON Support** - Launch with a configured REPENTOGON executable in supported Steam launch mode.
 - **Mod Toggle** - Enable or disable mods before launching.
 - **Borderless Fullscreen** - Play in a borderless window.
 - **Instant Launch** - Start the game automatically when opening the launcher.
-- **Smart Start** - Adjust launch options around daily challenge availability.
+- **Smart Start** - Adjust launch options around Daily Run availability. When a new Daily Run is available, the first launch starts without mods and REPENTOGON; subsequent launches restore the configured options.
 - **Steam Readiness** - Help ensure Steam is available before Steam-mode launches.
 - **Live Game Status** - See whether the game is stopped, starting, running, or stopping.
 - **Session Timer & Total Playtime** - Track the current session and accumulated launcher-tracked playtime.
-- **Play/Stop Controls** - Monitor and stop the running game from the launcher.
+- **Play/Stop Controls** - Launch, monitor, and stop the running game from the launcher.
 
 ### Profile Manager
 
@@ -86,9 +86,11 @@ This release introduces Daily Run tracking and improves the Streak Reminder expe
 ### Daily Run Tracker
 
 - Track Daily Run participation toward the Dedication achievement.
-- Monitor Daily Run progress across all three save slots.
-- Choose which save slot to track when multiple slots have new Daily Run progress.
-
+- Initialize progress from existing save files when Smart Start is first enabled.
+- Monitor Daily Run progress across all three save slots during launcher-monitored game sessions.
+- Choose which save slot to track when multiple slots record new Daily Run progress.
+- Include games launched through the Streak Reminder.
+- Display tracked Daily Run progress and the countdown until the next Daily Run becomes available.
 
 ### Mod Manager
 
@@ -121,11 +123,11 @@ This release introduces Daily Run tracking and improves the Streak Reminder expe
 ### Convenience & Customization
 
 - Remember settings and window position between sessions.
-- Config recovery backups for damaged configuration files.
+- Back up corrupted configuration files before loading default settings.
 - Minimize to the system tray or start minimized.
-- Custom game and REPENTOGON executable paths.
-- Daily play streak tracking.
-- Optional scheduled Streak Reminder.
+- Configure custom game and REPENTOGON executable paths.
+- Track launcher-recorded daily play streaks.
+- Optionally schedule a daily Streak Reminder.
 - Custom pixel-inspired interface.
 
 ### Automatic Updates - Stable & Beta
@@ -223,7 +225,8 @@ Improved update installation, recovery, configuration reliability, window positi
 
 - Daily Run participation tracking toward the Dedication achievement.
 - Detection of progress across all three save slots.
-- Daily Run progress display.
+- Initialization from existing save data.
+- Daily Run progress display and next-run countdown.
 - Optional scheduled Streak Reminder.
 - Daily Run Tracker integration into the Streak Reminder launch flow.
 - Improved handling of multiple save slots and portable save detection.
