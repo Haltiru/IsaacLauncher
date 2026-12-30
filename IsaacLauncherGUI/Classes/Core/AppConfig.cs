@@ -18,6 +18,7 @@ namespace IsaacLauncherGUI
         public long LastSessionSeconds { get; set; } = 0;
         public long LauncherPlaytimeSeconds { get; set; } = 0;
         public string SelectedProfile { get; set; } = "No profile selected";
+        public bool DailyRunProgressInitialized { get; set; } = false;
         //settings
         public UpdateChannel UpdateChannel { get; set; } = UpdateChannel.Stable;
         public bool InstantLaunch { get; set; } = false;
@@ -32,6 +33,7 @@ namespace IsaacLauncherGUI
         public string LastUpdateCheck { get; set; } = string.Empty;
         public int DailyStreak { get; set; } = 0;
         public int Streak { get; set; } = 0;
+        public bool StreakReminder { get; set; } = false;
         //tools
         public bool AutoBackupBeforePlay { get; set; } = false;
         //about
@@ -64,14 +66,8 @@ namespace IsaacLauncherGUI
             string json = JsonSerializer.Serialize(settings, options);
 
             File.WriteAllText(tempPath, json);
-            if (File.Exists(filePath))
-            {
-                File.Replace(tempPath, filePath, filePath + ".bak");
-            }
-            else
-            {
-                File.Move(tempPath, filePath);
-            }
+            if (File.Exists(filePath)) File.Replace(tempPath, filePath, filePath + ".bak");
+            else File.Move(tempPath, filePath);
         }
 
         public static AppSettings Load()
@@ -85,7 +81,7 @@ namespace IsaacLauncherGUI
             }
             catch (JsonException ex)
             {
-                string backupPath = filePath + ".corrupted-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff") + ".bak";
+                string backupPath = filePath + ".corrupted-" + DateTime.Now.ToString("yyyyMMdd-HHmmssfff", CultureInfo.InvariantCulture) + ".bak";
 
                 File.Copy(filePath, backupPath);
 

@@ -11,8 +11,9 @@
 
         }
 
-        public static void Save(IEnumerable<Profile> profiles)
+        public static bool Save(IEnumerable<Profile> profiles, out string error)
         {
+            error = null;
             try
             {
                 string profilePath = GetProfilePath();
@@ -22,10 +23,12 @@
                 File.WriteAllText(tempPath, json);
                 if (File.Exists(profilePath)) File.Replace(tempPath, profilePath, profilePath + ".bak");
                 else File.Move(tempPath, profilePath);
+                return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to save profiles: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                error = $"Failed to save profile: {ex.Message}";
+                return false;
             }
         }
 
@@ -54,6 +57,23 @@
 
                 return new List<Profile>();
             }
+        }
+
+        public static List<Profile> Clone()
+        {
+            var profiles = Load();
+            return profiles.Select(p => new Profile
+            {
+                Name = p.Name,
+                ModsEnabled = p.ModsEnabled,
+                SmartStartEnabled = p.SmartStartEnabled,
+                RepentogonEnabled = p.RepentogonEnabled,
+                ModList = p.ModList.Select(m => new ModItem
+                {
+                    FolderName = m.FolderName,
+                    IsEnabled = m.IsEnabled
+                }).ToList()
+            }).ToList();
         }
     }
 }

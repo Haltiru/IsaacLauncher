@@ -19,7 +19,7 @@ namespace IsaacLauncherGUI
             this.message.Text = message;
 
             this.primaryButton.Text = primaryText;
-            this.primaryButton.Visible = true;
+            this.primaryButton.Visible = !string.IsNullOrWhiteSpace(primaryText);
 
             if (!string.IsNullOrWhiteSpace(secondaryText))
             {

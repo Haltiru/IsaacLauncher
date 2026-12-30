@@ -28,179 +28,176 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PopupUserControl));
-            this.title = new System.Windows.Forms.Label();
-            this.message = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.primaryButton = new System.Windows.Forms.Button();
-            this.secondaryButton = new System.Windows.Forms.Button();
-            this.tertiaryButton = new System.Windows.Forms.Button();
-            this.panel1.SuspendLayout();
-            this.tableLayoutPanel1.SuspendLayout();
-            this.flowLayoutPanel1.SuspendLayout();
-            this.SuspendLayout();
+            ComponentResourceManager resources = new ComponentResourceManager(typeof(PopupUserControl));
+            title = new Label();
+            message = new Label();
+            panel1 = new Panel();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            flowLayoutPanel1 = new FlowLayoutPanel();
+            primaryButton = new Button();
+            secondaryButton = new Button();
+            tertiaryButton = new Button();
+            panel1.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            flowLayoutPanel1.SuspendLayout();
+            SuspendLayout();
             // 
             // title
             // 
-            this.title.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(95)))), ((int)(((byte)(58)))), ((int)(((byte)(48)))));
-            this.title.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.title.Font = new System.Drawing.Font("Upheaval TT (BRK)", 26.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.title.ForeColor = System.Drawing.Color.Gold;
-            this.title.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.title.Location = new System.Drawing.Point(0, 0);
-            this.title.Margin = new System.Windows.Forms.Padding(0);
-            this.title.Name = "title";
-            this.title.Size = new System.Drawing.Size(520, 55);
-            this.title.TabIndex = 14;
-            this.title.Text = "    placeholder   ";
-            this.title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            title.BackColor = Color.FromArgb(95, 58, 48);
+            title.Dock = DockStyle.Fill;
+            title.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Underline, GraphicsUnit.Point, 0);
+            title.ForeColor = Color.Gold;
+            title.ImeMode = ImeMode.NoControl;
+            title.Location = new Point(0, 0);
+            title.Margin = new Padding(0);
+            title.Name = "title";
+            title.Size = new Size(520, 55);
+            title.TabIndex = 14;
+            title.Text = "    placeholder   ";
+            title.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // message
             // 
-            this.message.AutoSize = true;
-            this.message.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            this.message.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.message.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.message.ForeColor = System.Drawing.Color.White;
-            this.message.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.message.Location = new System.Drawing.Point(0, 55);
-            this.message.Margin = new System.Windows.Forms.Padding(0);
-            this.message.MaximumSize = new System.Drawing.Size(520, 1000);
-            this.message.Name = "message";
-            this.message.Padding = new System.Windows.Forms.Padding(20, 5, 20, 10);
-            this.message.Size = new System.Drawing.Size(520, 44);
-            this.message.TabIndex = 15;
-            this.message.Tag = "KeepComic";
-            this.message.Text = "placeHolderText";
-            this.message.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            message.AutoSize = true;
+            message.BackColor = Color.FromArgb(109, 67, 56);
+            message.Dock = DockStyle.Fill;
+            message.Font = new Font("Comic Sans MS", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            message.ForeColor = Color.White;
+            message.ImeMode = ImeMode.NoControl;
+            message.Location = new Point(0, 55);
+            message.Margin = new Padding(0);
+            message.MaximumSize = new Size(520, 1000);
+            message.Name = "message";
+            message.Padding = new Padding(20, 5, 20, 10);
+            message.Size = new Size(520, 44);
+            message.TabIndex = 15;
+            message.Tag = "KeepComic";
+            message.Text = "placeHolderText";
+            message.TextAlign = ContentAlignment.TopCenter;
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(95)))), ((int)(((byte)(58)))), ((int)(((byte)(48)))));
-            this.panel1.Controls.Add(this.tableLayoutPanel1);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(520, 300);
-            this.panel1.TabIndex = 16;
+            panel1.BackColor = Color.FromArgb(95, 58, 48);
+            panel1.Controls.Add(tableLayoutPanel1);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(520, 300);
+            panel1.TabIndex = 16;
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.AutoSize = true;
-            this.tableLayoutPanel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.tableLayoutPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            this.tableLayoutPanel1.ColumnCount = 1;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Controls.Add(this.title, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.flowLayoutPanel1, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.message, 0, 1);
-            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 3;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 55F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(520, 169);
-            this.tableLayoutPanel1.TabIndex = 20;
+            tableLayoutPanel1.AutoSize = true;
+            tableLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            tableLayoutPanel1.BackColor = Color.FromArgb(109, 67, 56);
+            tableLayoutPanel1.ColumnCount = 1;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.Controls.Add(title, 0, 0);
+            tableLayoutPanel1.Controls.Add(flowLayoutPanel1, 0, 2);
+            tableLayoutPanel1.Controls.Add(message, 0, 1);
+            tableLayoutPanel1.Dock = DockStyle.Top;
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 3;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 55F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle());
+            tableLayoutPanel1.RowStyles.Add(new RowStyle());
+            tableLayoutPanel1.Size = new Size(520, 169);
+            tableLayoutPanel1.TabIndex = 20;
             // 
             // flowLayoutPanel1
             // 
-            this.flowLayoutPanel1.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.flowLayoutPanel1.AutoSize = true;
-            this.flowLayoutPanel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.flowLayoutPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            this.flowLayoutPanel1.Controls.Add(this.primaryButton);
-            this.flowLayoutPanel1.Controls.Add(this.secondaryButton);
-            this.flowLayoutPanel1.Controls.Add(this.tertiaryButton);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 109);
-            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(0, 10, 0, 10);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(520, 50);
-            this.flowLayoutPanel1.TabIndex = 19;
-            this.flowLayoutPanel1.WrapContents = false;
+            flowLayoutPanel1.Anchor = AnchorStyles.None;
+            flowLayoutPanel1.AutoSize = true;
+            flowLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowLayoutPanel1.BackColor = Color.FromArgb(109, 67, 56);
+            flowLayoutPanel1.Controls.Add(primaryButton);
+            flowLayoutPanel1.Controls.Add(secondaryButton);
+            flowLayoutPanel1.Controls.Add(tertiaryButton);
+            flowLayoutPanel1.Location = new Point(0, 109);
+            flowLayoutPanel1.Margin = new Padding(0, 10, 0, 10);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(520, 50);
+            flowLayoutPanel1.TabIndex = 19;
+            flowLayoutPanel1.WrapContents = false;
             // 
             // primaryButton
             // 
-            this.primaryButton.BackColor = System.Drawing.Color.Transparent;
-            this.primaryButton.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("primaryButton.BackgroundImage")));
-            this.primaryButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.primaryButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.primaryButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.primaryButton.FlatAppearance.BorderSize = 0;
-            this.primaryButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.primaryButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.primaryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.primaryButton.Font = new System.Drawing.Font("Upheaval TT (BRK)", 20.25F);
-            this.primaryButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.primaryButton.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.primaryButton.Location = new System.Drawing.Point(3, 3);
-            this.primaryButton.Name = "primaryButton";
-            this.primaryButton.Size = new System.Drawing.Size(170, 44);
-            this.primaryButton.TabIndex = 16;
-            this.primaryButton.Text = "Update";
-            this.primaryButton.UseVisualStyleBackColor = false;
-            this.primaryButton.Click += new System.EventHandler(this.PrimaryButton_click);
+            primaryButton.BackColor = Color.Transparent;
+            primaryButton.BackgroundImage = (Image)resources.GetObject("primaryButton.BackgroundImage");
+            primaryButton.BackgroundImageLayout = ImageLayout.Stretch;
+            primaryButton.DialogResult = DialogResult.Cancel;
+            primaryButton.FlatAppearance.BorderSize = 0;
+            primaryButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            primaryButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            primaryButton.FlatStyle = FlatStyle.Flat;
+            primaryButton.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            primaryButton.ForeColor = Color.FromArgb(84, 76, 74);
+            primaryButton.ImeMode = ImeMode.NoControl;
+            primaryButton.Location = new Point(3, 3);
+            primaryButton.Name = "primaryButton";
+            primaryButton.Size = new Size(170, 44);
+            primaryButton.TabIndex = 16;
+            primaryButton.Text = "Update";
+            primaryButton.UseVisualStyleBackColor = false;
+            primaryButton.Click += PrimaryButton_click;
             // 
             // secondaryButton
             // 
-            this.secondaryButton.BackColor = System.Drawing.Color.Transparent;
-            this.secondaryButton.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("secondaryButton.BackgroundImage")));
-            this.secondaryButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.secondaryButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.secondaryButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.secondaryButton.FlatAppearance.BorderSize = 0;
-            this.secondaryButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.secondaryButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.secondaryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.secondaryButton.Font = new System.Drawing.Font("Upheaval TT (BRK)", 20.25F);
-            this.secondaryButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.secondaryButton.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.secondaryButton.Location = new System.Drawing.Point(179, 3);
-            this.secondaryButton.Name = "secondaryButton";
-            this.secondaryButton.Size = new System.Drawing.Size(170, 44);
-            this.secondaryButton.TabIndex = 17;
-            this.secondaryButton.Text = "later";
-            this.secondaryButton.UseVisualStyleBackColor = false;
-            this.secondaryButton.Click += new System.EventHandler(this.SecondaryButton_click);
+            secondaryButton.BackColor = Color.Transparent;
+            secondaryButton.BackgroundImage = (Image)resources.GetObject("secondaryButton.BackgroundImage");
+            secondaryButton.BackgroundImageLayout = ImageLayout.Stretch;
+            secondaryButton.DialogResult = DialogResult.Cancel;
+            secondaryButton.FlatAppearance.BorderSize = 0;
+            secondaryButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            secondaryButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            secondaryButton.FlatStyle = FlatStyle.Flat;
+            secondaryButton.Font = new Font("Microsoft Sans Serif", 12F);
+            secondaryButton.ForeColor = Color.FromArgb(84, 76, 74);
+            secondaryButton.ImeMode = ImeMode.NoControl;
+            secondaryButton.Location = new Point(179, 3);
+            secondaryButton.Name = "secondaryButton";
+            secondaryButton.Size = new Size(170, 44);
+            secondaryButton.TabIndex = 17;
+            secondaryButton.Text = "later";
+            secondaryButton.UseVisualStyleBackColor = false;
+            secondaryButton.Click += SecondaryButton_click;
             // 
             // tertiaryButton
             // 
-            this.tertiaryButton.BackColor = System.Drawing.Color.Transparent;
-            this.tertiaryButton.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("tertiaryButton.BackgroundImage")));
-            this.tertiaryButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.tertiaryButton.Cursor = System.Windows.Forms.Cursors.Default;
-            this.tertiaryButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.tertiaryButton.FlatAppearance.BorderSize = 0;
-            this.tertiaryButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.tertiaryButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.tertiaryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.tertiaryButton.Font = new System.Drawing.Font("Upheaval TT (BRK)", 20.25F);
-            this.tertiaryButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(84)))), ((int)(((byte)(76)))), ((int)(((byte)(74)))));
-            this.tertiaryButton.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.tertiaryButton.Location = new System.Drawing.Point(355, 3);
-            this.tertiaryButton.Name = "tertiaryButton";
-            this.tertiaryButton.Size = new System.Drawing.Size(170, 44);
-            this.tertiaryButton.TabIndex = 18;
-            this.tertiaryButton.Text = "skip";
-            this.tertiaryButton.UseVisualStyleBackColor = false;
-            this.tertiaryButton.Click += new System.EventHandler(this.TertiaryButton_click);
+            tertiaryButton.BackColor = Color.Transparent;
+            tertiaryButton.BackgroundImage = (Image)resources.GetObject("tertiaryButton.BackgroundImage");
+            tertiaryButton.BackgroundImageLayout = ImageLayout.Stretch;
+            tertiaryButton.DialogResult = DialogResult.Cancel;
+            tertiaryButton.FlatAppearance.BorderSize = 0;
+            tertiaryButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            tertiaryButton.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            tertiaryButton.FlatStyle = FlatStyle.Flat;
+            tertiaryButton.Font = new Font("Microsoft Sans Serif", 12F);
+            tertiaryButton.ForeColor = Color.FromArgb(84, 76, 74);
+            tertiaryButton.ImeMode = ImeMode.NoControl;
+            tertiaryButton.Location = new Point(355, 3);
+            tertiaryButton.Name = "tertiaryButton";
+            tertiaryButton.Size = new Size(170, 44);
+            tertiaryButton.TabIndex = 18;
+            tertiaryButton.Text = "skip";
+            tertiaryButton.UseVisualStyleBackColor = false;
+            tertiaryButton.Click += TertiaryButton_click;
             // 
             // PopupUserControl
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(67)))), ((int)(((byte)(56)))));
-            this.Controls.Add(this.panel1);
-            this.Name = "PopupUserControl";
-            this.Size = new System.Drawing.Size(520, 300);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.tableLayoutPanel1.ResumeLayout(false);
-            this.tableLayoutPanel1.PerformLayout();
-            this.flowLayoutPanel1.ResumeLayout(false);
-            this.ResumeLayout(false);
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.FromArgb(109, 67, 56);
+            Controls.Add(panel1);
+            Name = "PopupUserControl";
+            Size = new Size(520, 300);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
+            flowLayoutPanel1.ResumeLayout(false);
+            ResumeLayout(false);
 
         }
 

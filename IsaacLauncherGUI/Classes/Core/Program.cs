@@ -302,7 +302,7 @@ namespace IsaacLauncherGUI
         public void StreakChecker(AppSettings settings)
         {
             DateTime now = DateTime.Now;
-            bool hasValidLastRun = DateTime.TryParse(settings.LastRun,null,DateTimeStyles.RoundtripKind,out DateTime lastRun);
+            bool hasValidLastRun = DateTime.TryParse(settings.LastRun, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind,out DateTime lastRun);
             DateTime today = now.Date;
             DateTime yesterday = today.AddDays(-1);
             if (!hasValidLastRun) settings.Streak = 1;
@@ -318,34 +318,18 @@ namespace IsaacLauncherGUI
 
         public void SmartStart(bool areModsEnabled, bool isRepentogonEnabled, AppSettings settings)
         {
-            DateTime utcNow = DateTime.UtcNow;
-            DateTime lastReset = utcNow.Hour >= 10 ? new DateTime(utcNow.Year, utcNow.Month, utcNow.Day, 10, 0, 0, DateTimeKind.Utc) : new DateTime(utcNow.Year, utcNow.Month, utcNow.Day, 10, 0, 0, DateTimeKind.Utc).AddDays(-1);
-            if (!string.IsNullOrWhiteSpace(settings.LastDailyRun) && DateTime.TryParse(settings.LastDailyRun, null, DateTimeStyles.RoundtripKind, out DateTime content))
+            if (DailyRunHelper.IsDailyRunAvailable(settings))
             {
-                if (content.ToUniversalTime() < lastReset)
-                {
-                    // If the last run was before today, disable mods and launch the game
-                    AreModsEnabled = false;
-                    IsRepentogonEnabled = false;
-                    settings.LastDailyRun = utcNow.ToString("o");
-                    settings.DailyStreak++;
-                    AppConfig.Save(settings);
-                }
-                // If the last run was today, enable mods and launch the game
-                else
-                {
-                    AreModsEnabled = areModsEnabled;
-                    IsRepentogonEnabled = isRepentogonEnabled;
-                }
-            }
-            else
-            {
-                settings.LastDailyRun = utcNow.ToString("o");
-                settings.DailyStreak = 1;
-                AppConfig.Save(settings);
+                // If the last run was before today, disable mods and launch the game
                 AreModsEnabled = false;
                 IsRepentogonEnabled = false;
             }
+            // If the last run was today, enable mods and launch the game
+            else
+            {
+                AreModsEnabled = areModsEnabled;
+                IsRepentogonEnabled = isRepentogonEnabled;
+            }     
         }
 
         public async Task<string> InitializeAndLaunch(bool fullscreenEnabled, bool areModsEnabled, bool isRepentogonEnabled, AppSettings settings)
@@ -420,7 +404,6 @@ namespace IsaacLauncherGUI
         [STAThread]
         static void Main(string[] args)
         {
-
             if (args.Length > 0 && args[0] == "--update")
             {
                 try
@@ -456,6 +439,24 @@ namespace IsaacLauncherGUI
                 {
                     MessageBox.Show("The update failed.\n\n" + ex, "IsaacLauncher updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+                return;
+            }
+
+            if (args.Length > 0 && args[0] == "--reminder")
+            {
+                AppSettings settings = AppConfig.Load();
+
+                bool hasValidLastRun = DateTime.TryParse(settings.LastRun, null, DateTimeStyles.RoundtripKind, out DateTime lastRun);
+                bool playedToday = hasValidLastRun && lastRun.ToLocalTime().Date == DateTime.Today;
+                bool isaacRunning = Process.GetProcessesByName("isaac-ng").Length > 0;
+
+                if (!playedToday && settings.StreakReminder && !isaacRunning)
+                {
+                    Application.EnableVisualStyles();
+                    Application.SetCompatibleTextRenderingDefault(false);
+                    Application.Run(new StreakReminder(settings.Streak, settings));
+                }
+
                 return;
             }
 
@@ -497,6 +498,7 @@ namespace IsaacLauncherGUI
 
                 IsaacLauncher form = new IsaacLauncher();
                 manager.ShowWindowRequested += () => { if (!form.IsDisposed && form.IsHandleCreated) form.BeginInvoke(new Action(() => form.ShowMainWindow())); };
+                manager.LaunchFromReminderRequested += () =>{ if (!form.IsDisposed && form.IsHandleCreated)form.BeginInvoke(new Action(() => form.LaunchFromReminder()));};
 
                 var handle = form.Handle;
                 manager.StartListening();

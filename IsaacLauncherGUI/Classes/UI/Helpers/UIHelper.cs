@@ -5,17 +5,30 @@
         public static void MouseHovered(object sender, EventArgs e)
         {
             Button btn = sender as Button;
-            if (btn != null && btn.Text != "Stop") btn.BackgroundImage = Properties.Resources.hoverbutton;
-            else if (btn.ForeColor == Color.White && btn.Text != "Stop") btn.BackgroundImage = Properties.Resources.blackbutton;
-            else if (btn.Text == "Stop") { btn.BackgroundImage = Properties.Resources.redbuttonhover; btn.ForeColor = Color.White; }
+            if (btn == null) return;
+
+            if (btn.Text == "Stop" || btn.Text == "Close")
+            {
+                btn.BackgroundImage = Properties.Resources.redbuttonhover;
+                btn.ForeColor = Color.White;
+            }
+            else if (btn.ForeColor == Color.White)btn.BackgroundImage = Properties.Resources.hoverbutton;
+            else btn.BackgroundImage = Properties.Resources.hoverbutton;
+            
         }
 
         public static void MouseLeft(object sender, EventArgs e)
         {
             Button btn = sender as Button;
-            if (btn.ForeColor != Color.White && btn.Text != "Stop") btn.BackgroundImage = Properties.Resources.button;
-            else if (btn.ForeColor == Color.White && btn.Text != "Stop") btn.BackgroundImage = Properties.Resources.blackbutton;
-            else if (btn.Text == "Stop") { btn.BackgroundImage = Properties.Resources.redbutton; btn.ForeColor = Color.White; }
+            if (btn == null) return;
+
+            if (btn.Text == "Stop" || btn.Text == "Close")
+            {
+                btn.BackgroundImage = Properties.Resources.redbutton;
+                btn.ForeColor = Color.White;
+            }
+            else if (btn.ForeColor == Color.White) btn.BackgroundImage = Properties.Resources.blackbutton;
+            else btn.BackgroundImage = Properties.Resources.button;
         }
 
         public static void ApplyCustomFont(Control parentControl, FontFamily customFamily)

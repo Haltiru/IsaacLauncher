@@ -26,7 +26,7 @@
 //      Minor Version
 //      Build Number
 //
-[assembly: AssemblyVersion("0.12.1")]
-[assembly: AssemblyFileVersion("0.12.1")]
-[assembly: AssemblyInformationalVersion("0.12.1")]
+[assembly: AssemblyVersion("0.12.2")]
+[assembly: AssemblyFileVersion("0.12.2")]
+[assembly: AssemblyInformationalVersion("0.12.2")]
 [assembly: System.Runtime.Versioning.SupportedOSPlatform("windows")]

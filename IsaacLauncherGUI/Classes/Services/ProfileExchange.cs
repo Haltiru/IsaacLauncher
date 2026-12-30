@@ -71,6 +71,12 @@
 
                 profile.Name = profile.Name.Trim();
                 profile.ModList ??= new List<ModItem>();
+                if (profile.ModList.Any(mod => mod == null))
+                {
+                    profile = null;
+                    error = "The imported profile contains an invalid mod entry.";
+                    return false;
+                }
 
                 return true;
             }

@@ -19,6 +19,7 @@
             _settings.RepentogonPath = repentogonPathText.Text;
             _settings.AutoBackupBeforePlay = backupBeforePlayCheckbox.Checked;
             _settings.SelectedProfile = (_lastProfileIndex > 0 && _lastProfileIndex < ProfileSelection.Items.Count - 1)? ProfileSelection.Items[_lastProfileIndex].ToString() : "No profile selected";
+            _settings.StreakReminder = streakReminderCheckbox.Checked;
             WindowPositionManager.SaveWindowPosition(this, _settings);
 
             AppConfig.Save(_settings);
@@ -40,7 +41,7 @@
             repentogonCheckbox.Checked = _settings.RepentogonChecked;
             repentogonPathText.Text = _settings.RepentogonPath;
             backupBeforePlayCheckbox.Checked = _settings.AutoBackupBeforePlay;
-            sessionTime.Text = PlaytimeTracker.FormatSessionTime(TimeSpan.FromSeconds(_settings.LastSessionSeconds));
+            sessionTime.Text = PlaytimeTracker.FormatTime(TimeSpan.FromSeconds(_settings.LastSessionSeconds));
             totalTime.Text = PlaytimeTracker.FormatTotalPlaytime(_settings.LauncherPlaytimeSeconds);
             BetaReleaseCheckbox.Checked = _settings.UpdateChannel == UpdateChannel.Beta;
             int idx = ProfileSelection.Items.IndexOf(_settings.SelectedProfile);
@@ -49,6 +50,7 @@
             _isUpdatingProfileComboBox = false;
             _lastProfileIndex = ProfileSelection.SelectedIndex;
             WindowPositionManager.LoadWindowPosition(this, _settings);
+            streakReminderCheckbox.Checked = _settings.StreakReminder;
         }
 
     }
