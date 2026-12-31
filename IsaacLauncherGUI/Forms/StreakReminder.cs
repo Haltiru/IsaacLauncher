@@ -61,7 +61,6 @@ namespace IsaacLauncherGUI
 
             bool portable = settings.Portable;
             Launcher.LaunchMode mode =portable ? Launcher.LaunchMode.Portable :settings.Custom ? Launcher.LaunchMode.Custom :Launcher.LaunchMode.Steam;
-
             var launcher = new Launcher(mode,settings.Mods,settings.GamePath,settings.RepentogonChecked,settings.RepentogonPath,settings.SmartStart);
 
             string error = null;
@@ -69,8 +68,7 @@ namespace IsaacLauncherGUI
             Dictionary<string, int> before = new Dictionary<string, int>();
             try
             {
-
-                if (launcher.CurrentMode == Launcher.LaunchMode.Steam) 
+                if (launcher.CurrentMode == Launcher.LaunchMode.Steam)
                 {
                     error = await launcher.EnsureSteamRunning();
                     if (error != null) throw new InvalidOperationException(error);
@@ -95,10 +93,7 @@ namespace IsaacLauncherGUI
                 }
 
             }
-            catch (Exception ex)
-            {
-                error = ex.Message;
-            }
+            catch (Exception ex) { error = ex.Message; }
 
             if (error != null)
             {
@@ -107,32 +102,12 @@ namespace IsaacLauncherGUI
                 CloseReminder.Enabled = true;
                 return;
             }
-
             Hide();
-            bool exited = false;
-
-            try
-            {
-                exited = await GameProcessMonitor.WaitForExitAsync(isaac);
-
-                List<int> dailyRunChange = new List<int>();
-                if (exited)dailyRunChange = DailyRunTracker.CompareSnapshots(before, launcher.CurrentMode);
-                await DailyRunTracker.UpdateDailyRunStreak(dailyRunChange, settings, this);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Reminder monitoring error: {ex}");
-            }
+            try { await GameProcessMonitor.WaitForExitAsync(isaac); }
             finally
             {
-                try
-                {
-                    GameCleanupManager.TryCleanup(exited, settings.GhostMode, portable, launcher);
-                }
-                finally
-                {
-                    Close();
-                }
+                try { await GameSessionManager.FinalizeGameSessionAsync(isaac, before, launcher, settings, this, settings.GhostMode, portable); }
+                finally { Close(); }
             }
         }
 

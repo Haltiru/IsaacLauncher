@@ -117,14 +117,19 @@ namespace IsaacLauncherGUI
 
             foreach (var save in after)
             {
-                if (!before.ContainsKey(save.Key)) changedSaves.Add(-1);
-                else if (before[save.Key] < save.Value && before[save.Key] > -1 && save.Value > -1) changedSaves.Add(save.Value);
-                else if (before[save.Key] == -2 && save.Value > -1) changedSaves.Add(save.Value);
-                else if (before[save.Key] == -1 && save.Value >= 0) changedSaves.Add(save.Value);
-                else changedSaves.Add(-1);
+                int current = save.Value;
+                int previous = -1;
+
+                if (!before.ContainsKey(save.Key)) changedSaves.Add(previous);
+                else
+                {
+                    previous = before[save.Key];
+                    if (previous < current && previous > -1) changedSaves.Add(current);
+                    else if (previous == -2 && current > 0) changedSaves.Add(current);
+                    else changedSaves.Add(-1);
+                }
             }
             return changedSaves;
         }
-
     }
 }

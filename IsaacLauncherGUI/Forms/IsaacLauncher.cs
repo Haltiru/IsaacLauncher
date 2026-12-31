@@ -180,23 +180,22 @@ namespace IsaacLauncherGUI
         private void InitializeToolTips()
         {
             var tooltips = new Dictionary<Control, string>
-            {
-                { modsToolTip, "If checked Isaac is going to start with mods." },
-                { smartStartTooltip, "If checked the launcher will try to start Isaac according to the daily challenge timer. (without mods and repentogon when a new daily is available on the first start)" },
-                { borderlessFullscreenTooltip, "If checked Isaac will start in borderless fullscreen mode." },
-                { customToolTip, "If checked the launcher will try to start the custom version of Isaac." },
-                { portableToolTip, "If checked the launcher will try to start the portable version of Isaac." },
-                { instantLaunchToolTip, "If checked Isaac will start instantly when starting the app." },
-                { ghostModeTooltip, "If checked the launcher will delete My Games and/or Binding of Isaac Repentance+ folders if they did not exist before. (only works with portable version)" },
-                { systemTrayToolTip, "If checked the launcher will minimize to tray instead of closing." },
-                { startInSystemTrayToolTip, "If checked the launcher will start minimized to tray." },
-                { repentogonToolTip, "If checked the launcher will try to start the Repentogon launcher." },
-                { repentogonPathToolTip, "The path to the Repentogon Launcher exe." },
-                { gamePathToolTip, "The path to the Isaac game folder. The folder must contain the isaac-ng.exe file." },
-                {backupBeforePlayToolip, "If checked the launcher will backup your saves before starting the game." },
-                {StreakReminderToolTip, "If checked the launcher will remind you to launch Isaac if you haven't launched it today yet."  }
-            };
-
+        {
+            { modsToolTip, "If checked, Isaac starts with mods enabled.\nSmart Start can override this setting while a Daily Run is available." },
+            { smartStartTooltip, "While IsaacLauncher has not recorded a completed Daily Run for the current cycle (resets at 10:00 UTC), Smart Start launches Isaac without mods and REPENTOGON.\nAfter you complete a Daily Run in a monitored session, IsaacLauncher checks your save data when the game closes.\nOnce the completion is detected, your normal launch settings are restored until the next reset.\nIsaacLauncher must remain running while you play." },
+            { borderlessFullscreenTooltip, "If checked, Isaac starts in borderless fullscreen mode." },
+            { customToolTip, "If checked, the launcher starts Isaac from the game folder specified below.\n(Custom installation)" },
+            { portableToolTip, "If checked, the launcher starts the portable copy of Isaac from the portable-saac folder next to the launcher." },
+            { instantLaunchToolTip, "If checked, Isaac starts automatically when the launcher opens.\nIf the game is already running, no additional instance is started." },
+            { ghostModeTooltip, "If checked, Ghost Mode automatically deletes the My Games\\Binding of Isaac Repentance+ folder after the portable game closes, but only if the folder did not exist before the session.\nALL contents of this folder will be deleted, including save files, backups, logs, and options.ini.\nThe My Games folder itself is deleted only if it was created during the session and is empty.\nOnly works with a supported portable installation." },
+            { systemTrayToolTip, "If checked, the launcher minimizes to the system tray instead of closing." },
+            { startInSystemTrayToolTip, "If checked, the launcher starts minimized to the system tray." },
+            { repentogonToolTip, "If checked, the launcher attempts to start REPENTOGON.\n(Steam launch mode only)" },
+            { repentogonPathToolTip, "The path to REPENTOGONLauncher.exe.\nOnly used in Steam launch mode." },
+            { gamePathToolTip, "The path to the Isaac game folder.\nThe folder must contain isaac-ng.exe.\nUsed by the Mod Manager, Custom launch mode, and REPENTOGON in Steam launch mode." },
+            { backupBeforePlayToolip, "If checked, the launcher creates a backup of your save files before starting Isaac." },
+            { StreakReminderToolTip, "If checked, a daily reminder is scheduled for 20:00 using Windows Task Scheduler.\nIt appears only if no launch request has been recorded by IsaacLauncher today and Isaac is not already running." }
+        };
             UIHelper.SetToolTips(mainToolTip, tooltips);
         }
 
@@ -260,7 +259,7 @@ namespace IsaacLauncherGUI
             string streak = _settings.Streak.ToString();
             int runsNeeded = Math.Max(0, 31 - _settings.DailyStreak);
 
-            StreakCounterText.Text = isSmart ? "Daily Streak" : "Streak";
+            StreakCounterText.Text = isSmart ? "Daily Runs" : "Streak";
 
             if (isSmart && !dedicationCompleted)
             {
@@ -295,10 +294,10 @@ namespace IsaacLauncherGUI
 
             label10.Visible = !isSmart;
 
-            if (isSmart ? dailyStreak == "1" : streak == "1") label26.Text = "Day";
-            else label26.Text = "Days";
+            if (isSmart) label26.Text = dailyStreak == "1" ? "Run" : "Runs";
+            else label26.Text = streak == "1" ? "Day" : "Days";
 
-            
+
             moreRuns.Text = $"{runsNeeded}";
             Runs.Text = runsNeeded == 1 ? "run" : "runs";
             label10.Text = streak;
@@ -431,37 +430,32 @@ namespace IsaacLauncherGUI
 
         public async Task<string> FindIsaac(bool enableFullscreen, Launcher launcher, bool ghostMode)
         {
-            bool hasExited = false;
+            Process isaac = null;
             bool isPortable = launcher.CurrentMode == LaunchMode.Portable;
             Dictionary<string, int> before = new Dictionary<string, int>();
             try
             {
                 before = DailyRunTracker.GetSaveSnapshot(launcher.CurrentMode);
 
-                // 1. Várjuk meg, hogy a játék és a Repentogon elinduljon
                 StartupLog.Write($"GameStartupMonitor START | Repentogon={launcher.IsRepentogonEnabled}");
                 GameStartupResult gameProcessResult = await Task.Run(() => GameStartupMonitor.WaitForGameStartupAsync(launcher.IsRepentogonEnabled));
-                Process Isaac = gameProcessResult.Process;
+                isaac = gameProcessResult.Process;
 
-                if (Isaac == null)
+                if (isaac == null)
                 {
                     StartupLog.Write($"GameStartupMonitor FAILED: {gameProcessResult.ErrorMessage}");
                     return gameProcessResult.ErrorMessage;
                 }
 
-                StartupLog.Write($"Isaac detected successfully | PID={Isaac.Id}");
+                StartupLog.Write($"Isaac detected successfully | PID={isaac.Id}");
 
-
-
-                // Most már biztonságosan méretezzük a futó ablakot
                 if (enableFullscreen)
                 {
-                    bool result = GameWindowManager.ApplyBorderlessFullscreen(Isaac);
+                    bool result = GameWindowManager.ApplyBorderlessFullscreen(isaac);
                     if (!result) Debug.WriteLine("Failed to apply borderless fullscreen.");
                 }
 
-                // Megvárjuk, amíg a játék bezáródik (ez is háttérben megy)
-                if (!Isaac.HasExited)
+                if (!isaac.HasExited)
                 {
                     SetPlayButtonState(PlayButtonState.Stop);
                     SetGameStatus(GameStatus.Running);
@@ -469,11 +463,7 @@ namespace IsaacLauncherGUI
                     PlaytimeTracker.UpdateSessionTime(_sessionStopwatch, sessionTime);
                     _sessionTimer.Start();
                 }
-
-                // Várjuk meg, amíg a játék bezáródik, és ha a Ghost Mode be van kapcsolva, próbáljuk meg kitakarítani a My Games mappát
-                bool exitResult = await GameProcessMonitor.WaitForExitAsync(Isaac);
-                if (!exitResult) Debug.WriteLine("Failed to wait for Isaac process exit.");
-                else hasExited = true;
+                await GameProcessMonitor.WaitForExitAsync(isaac);
             }
             catch (Exception ex)
             {
@@ -489,25 +479,19 @@ namespace IsaacLauncherGUI
                     _sessionStopwatch.Stop();
                     _settings.LastSessionSeconds = (long)_sessionStopwatch.Elapsed.TotalSeconds;
                     _settings.LauncherPlaytimeSeconds += (long)_sessionStopwatch.Elapsed.TotalSeconds;
-
                     AppConfig.Save(_settings);
 
                     PlaytimeTracker.UpdateSessionTime(_sessionStopwatch, sessionTime);
                     PlaytimeTracker.UpdateTotalPlaytime(_sessionStopwatch, totalTime, _settings);
 
                 }
-                StartupLog.Write($"Game monitoring finished | GameExited={hasExited}");
                 SetPlayButtonState(PlayButtonState.Play);
                 SetGameStatus(GameStatus.Stopped);
 
-                List<int> dailyRunChange = new List<int>();
-                if (hasExited) dailyRunChange = DailyRunTracker.CompareSnapshots(before, launcher.CurrentMode);
-                await DailyRunTracker.UpdateDailyRunStreak(dailyRunChange, _settings, this);
-                UpdateStreakUI();
+                bool hasExited = await GameSessionManager.FinalizeGameSessionAsync(isaac, before, launcher,_settings, this, ghostMode, isPortable);
+                StartupLog.Write($"Game monitoring finished | GameExited={hasExited}");
 
-                // Ha a játék bezárult, és a Ghost Mode be van kapcsolva, próbáljuk meg kitakarítani a My Games mappát
-                bool cleanupResult = GameCleanupManager.TryCleanup(hasExited, ghostMode, isPortable, launcher);
-                if (!cleanupResult && ghostMode && isPortable && Process.GetProcessesByName("isaac-ng").Length == 0) Debug.WriteLine("Failed to cleanup after Isaac.");
+                UpdateStreakUI();
             }
             return null;
         }
@@ -640,7 +624,14 @@ namespace IsaacLauncherGUI
         {
             if (!ghost.Checked || _loadingSettings) return;
 
-            var choice = await PopupManager.ShowAsync(this, "ENABLE GHOST MODE?", "Ghost Mode automatically deletes temporary Isaac files from the My Games folder after the portable game closes.\n\n" + "This includes options.ini, logs, and save backups stored in that folder.\n\n" + "IMPORTANT: Only use Ghost Mode with a supported portable installation. Make sure your saves are backed up!", "YES", "NO", null, SystemSounds.Exclamation);
+            var choice = await PopupManager.ShowAsync(
+            this,
+            "ENABLE GHOST MODE?",
+            "Ghost Mode automatically deletes the My Games\\Binding of Isaac Repentance+ folder after the portable game closes, if the folder did not exist before the session.\n\n" +
+            "IMPORTANT: ALL contents of this folder will be permanently deleted, including save files, backups, logs, and options.ini. Make sure you have backups of anything you want to keep!\n\n" +
+            "Only use Ghost Mode with a supported portable installation.",
+            "YES", "NO", null, SystemSounds.Exclamation);
+
             if (choice != PopupUserControl.PopupChoice.Primary) ghost.Checked = false;
         }
 

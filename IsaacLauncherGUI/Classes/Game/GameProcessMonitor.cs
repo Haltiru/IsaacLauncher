@@ -84,5 +84,19 @@
                 return false;
             }
         }
+
+        public static bool HasProcessExited(Process process)
+        {
+            try
+            {
+                if (process == null) return false;
+                return process.HasExited;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Exception in HasProcessExited: {ex.Message}");
+                return false;
+            }
+        }
     }
 }

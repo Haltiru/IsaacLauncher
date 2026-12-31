@@ -532,7 +532,7 @@
             smartStartTooltip.BackgroundImage = Properties.Resources.hdsecretroom;
             smartStartTooltip.BackgroundImageLayout = ImageLayout.Zoom;
             smartStartTooltip.ImeMode = ImeMode.NoControl;
-            smartStartTooltip.Location = new Point(230, 134);
+            smartStartTooltip.Location = new Point(174, 134);
             smartStartTooltip.Name = "smartStartTooltip";
             smartStartTooltip.Size = new Size(15, 20);
             smartStartTooltip.TabIndex = 17;
@@ -609,7 +609,7 @@
             borderless.Anchor = AnchorStyles.None;
             borderless.CheckAlign = ContentAlignment.MiddleRight;
             borderless.FlatAppearance.BorderSize = 100;
-            borderless.Font = new Font("Microsoft Sans Serif", 18F);
+            borderless.Font = new Font("Upheaval TT (BRK)", 18F);
             borderless.ForeColor = Color.White;
             borderless.ImeMode = ImeMode.NoControl;
             borderless.Location = new Point(18, 186);
@@ -625,7 +625,7 @@
             repentogonCheckbox.Anchor = AnchorStyles.None;
             repentogonCheckbox.CheckAlign = ContentAlignment.MiddleRight;
             repentogonCheckbox.FlatAppearance.BorderSize = 100;
-            repentogonCheckbox.Font = new Font("Microsoft Sans Serif", 18F);
+            repentogonCheckbox.Font = new Font("Upheaval TT (BRK)", 18F);
             repentogonCheckbox.ForeColor = Color.White;
             repentogonCheckbox.ImeMode = ImeMode.NoControl;
             repentogonCheckbox.Location = new Point(18, 92);
@@ -642,7 +642,7 @@
             smart.Anchor = AnchorStyles.None;
             smart.CheckAlign = ContentAlignment.MiddleRight;
             smart.FlatAppearance.BorderSize = 100;
-            smart.Font = new Font("Microsoft Sans Serif", 18F);
+            smart.Font = new Font("Upheaval TT (BRK)", 18F);
             smart.ForeColor = Color.White;
             smart.ImeMode = ImeMode.NoControl;
             smart.Location = new Point(18, 139);
@@ -650,7 +650,7 @@
             smart.RightToLeft = RightToLeft.No;
             smart.Size = new Size(318, 42);
             smart.TabIndex = 4;
-            smart.Text = "Auto Start Daily";
+            smart.Text = "Smart Start";
             smart.UseVisualStyleBackColor = true;
             smart.CheckedChanged += smart_CheckedChanged;
             // 
@@ -659,7 +659,7 @@
             mods.Anchor = AnchorStyles.None;
             mods.CheckAlign = ContentAlignment.MiddleRight;
             mods.FlatAppearance.BorderSize = 100;
-            mods.Font = new Font("Microsoft Sans Serif", 18F);
+            mods.Font = new Font("Upheaval TT (BRK)", 18F);
             mods.ForeColor = Color.White;
             mods.ImageAlign = ContentAlignment.MiddleRight;
             mods.ImeMode = ImeMode.NoControl;
@@ -848,7 +848,7 @@
             StreakCounterText.Name = "StreakCounterText";
             StreakCounterText.Size = new Size(179, 24);
             StreakCounterText.TabIndex = 6;
-            StreakCounterText.Text = "Daily Streak";
+            StreakCounterText.Text = "§";
             StreakCounterText.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label24
