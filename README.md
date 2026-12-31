@@ -66,7 +66,7 @@ This release introduces Daily Run tracking and improves the Streak Reminder expe
 - **Mod Toggle** - Enable or disable mods before launching.
 - **Borderless Fullscreen** - Play in a borderless window.
 - **Instant Launch** - Start the game automatically when opening the launcher.
-- **Smart Start** - Adjust launch options around Daily Run availability. When a new Daily Run is available, the first launch starts without mods and REPENTOGON; subsequent launches restore the configured options.
+-- **Smart Start** - Automatically adjusts launch settings while a Daily Run is available. IsaacLauncher starts the game without mods and REPENTOGON until it detects a completed Daily Run in a monitored session. Once the completion is recorded, your normal launch settings are restored until the next Daily Run cycle.
 - **Steam Readiness** - Help ensure Steam is available before Steam-mode launches.
 - **Live Game Status** - See whether the game is stopped, starting, running, or stopping.
 - **Session Timer & Total Playtime** - Track the current session and accumulated launcher-tracked playtime.
