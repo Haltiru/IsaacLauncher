@@ -848,7 +848,7 @@
             StreakCounterText.Name = "StreakCounterText";
             StreakCounterText.Size = new Size(179, 24);
             StreakCounterText.TabIndex = 6;
-            StreakCounterText.Text = "§";
+            StreakCounterText.Text = "Daily Runs";
             StreakCounterText.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label24
