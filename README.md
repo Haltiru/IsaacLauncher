@@ -4,11 +4,11 @@ A free, unofficial Windows launcher for **The Binding of Isaac: Repentance+**. P
 
 **[Download for Windows](https://github.com/Haltiru/IsaacLauncher/releases/latest/download/IsaacLauncher_Setup.exe)** · [Website](https://haltiru.hu/isaaclauncher/) · [Guide](https://haltiru.hu/isaaclauncher/guide.html) · [Changelog](https://haltiru.hu/isaaclauncher/changelog.html) · [All releases](https://github.com/Haltiru/IsaacLauncher/releases)
 
-![IsaacLauncher's Launcher tab with launch options, profile selection and live game status](docs/screenshots/launcher-tab.png)
+![IsaacLauncher's Launcher tab with launch options, profile selection and live game status](https://raw.githubusercontent.com/Haltiru/Haltiru.github.io/main/isaaclauncher/screenshots/launcher-tab.png)
 
 | Mod Manager | Smart Start and Daily Runs |
 |---|---|
-| ![Mod Manager with a mod thumbnail, description and the enabled and disabled lists](docs/screenshots/mod-manager.png) | ![Daily Run progress, runs left for Dedication and the next reset](docs/screenshots/smart-start.png) |
+| ![Mod Manager with a mod thumbnail, description and the enabled and disabled lists](https://raw.githubusercontent.com/Haltiru/Haltiru.github.io/main/isaaclauncher/screenshots/mod-manager.png) | ![Daily Run progress, runs left for Dedication and the next reset](https://raw.githubusercontent.com/Haltiru/Haltiru.github.io/main/isaaclauncher/screenshots/smart-start.png) |
 
 ## Features
 
