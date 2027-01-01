@@ -69,6 +69,12 @@ Every feature is free. If you want to support the project anyway, you can [buy m
 
 Made by [Haltiru](https://github.com/Haltiru). Thanks to Edmund McMillen for The Binding of Isaac, and to the [REPENTOGON Team](https://repentogon.com/), whose work strongly inspired the Mod Manager's design and workflow. It was developed independently in C#.
 
+## License
+
+IsaacLauncher's source code is licensed under the [GNU General Public License v3.0](LICENSE). Copyright (C) 2026-2027 Haltiru.
+
+The license does not cover third-party material: the Upheaval font (Brian Kent, Ænigma Fonts), artwork taken from or modeled on The Binding of Isaac, mod artwork shown in screenshots, and the names and trademarks of the game. These belong to their respective owners. The NuGet packages (ReaLTaiizor, NuGet.Versioning) keep their own licenses.
+
 ## Disclaimer
 
 IsaacLauncher is an independent fan-made project. It is not affiliated with or endorsed by Edmund McMillen, the developers or publishers of The Binding of Isaac, or the REPENTOGON Team. It does not contain or distribute the game.
